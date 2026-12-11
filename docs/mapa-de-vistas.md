@@ -44,20 +44,44 @@ Mensaje de SweetAlert2 para el menor (enunciado M1): titulo "Acercate a la ofici
 
 Casos que la maquetacion ya contempla: cumple 18 hoy (mayor), cumple 18 manana (menor), fecha futura.
 
-## Paginas privadas (PERP-16)
+## pages/dashboard.html · Inicio (PERP-15)
 
-Las paginas `dashboard.html`, `cuentas.html`, `operaciones.html`, `historial.html` y `perfil.html` deben iniciar con el cuerpo oculto para no mostrar contenido antes de comprobar la sesion. Al final del `body`, cada una carga el guard compartido:
+Layout de paginas privadas: sidebar fijo en desktop (260px), drawer en movil con overlay. Header superior con titulo y nombre de usuario.
 
-```html
-<body hidden>
-  <!-- Contenido de la vista privada -->
-  <script type="module" src="../src/modules/auth/proteger-ruta.js"></script>
-</body>
-```
+| Selector | Evento / dato | Finalidad |
+|---|---|---|
+| `#sidebar` | clase `sidebar-abierto` | Abrir o cerrar el drawer en movil. |
+| `#sidebar-abrir` | `click` | Agrega `sidebar-abierto` al sidebar y al overlay. |
+| `#sidebar-cerrar` | `click` | Remueve `sidebar-abierto`. |
+| `#sidebar-overlay` | `click` | Remueve `sidebar-abierto` (cierra al tocar fuera). |
+| `[data-action="cerrar-sesion"]` | `click` | Confirmacion con SweetAlert2, borrar sesion y redirigir a `../index.html`. |
+| `[data-field="nombre-usuario"]` | texto | Nombre del usuario logueado (se lee de la sesion). |
+| `[data-field="saldo-ahorros"]` | texto | Saldo de la cuenta de ahorros (se lee de JSON Server). |
+| `[data-field="saldo-corriente"]` | texto | Saldo de la cuenta corriente. |
+| `[data-field="saldo-total"]` | texto | Suma de todos los saldos. |
+| `#movimientos-recientes` | `innerHTML` | JS reemplaza las filas de ejemplo con datos reales de JSON Server. |
 
-El modulo consulta la sesion con `obtenerSesion()`. Si falta o no se puede leer, reemplaza la pagina actual por `../index.html`; si existe, muestra el cuerpo. `index.html` no debe cargar este guard.
+La navegacion (sidebar + header + overlay) se repite identica en todas las paginas privadas. Solo cambia `aria-current="page"` y la clase `nav-activo` en el enlace correspondiente.
+
+## pages/cuentas.html · Mis cuentas (PERP-16)
+
+| Selector | Evento / dato | Finalidad |
+|---|---|---|
+| `#lista-cuentas` | contenedor | JS genera las tarjetas de cuenta dinamicamente desde JSON Server. Las tarjetas de ejemplo sirven de plantilla visual. |
+| `[data-field="saldo-ahorros"]`, `[data-field="saldo-corriente"]` | texto | Saldos individuales. |
+| `[data-field="saldo-total"]` | texto | Suma total. |
+| `[data-field="titular-ahorros"]`, `[data-field="titular-corriente"]` | texto | Nombre del titular. |
+| `[data-field="fecha-apertura-ahorros"]`, `[data-field="fecha-apertura-corriente"]` | texto | Fecha de apertura. |
+| `.estado-activo` | badge | Estado visual de la cuenta. |
+
+## Proteccion de paginas privadas (PERP-16)
+
+Las paginas `dashboard.html`, `cuentas.html`, `operaciones.html`, `historial.html` y `perfil.html` inician con el cuerpo oculto. Al final del `body`, cada una carga `../src/modules/auth/proteger-ruta.js` como modulo.
+
+El guard consulta `obtenerSesion()` desde `src/shared/sesion.js`. Si la sesion falta, esta vacia o no se puede leer, reemplaza la vista por `../index.html`; si existe, muestra el cuerpo. `index.html` no debe cargar este guard.
 
 ## Aun sin vista (etapas siguientes)
 
-- **Sesion y proteccion de rutas (PERP-14, PERP-16):** PERP-14 guarda el ID del usuario; PERP-16 protege cada pagina interna con el modulo compartido descrito arriba.
-- **Cierre de sesion con confirmacion (PERP-17):** boton con `data-action="cerrar-sesion"` en la navegacion privada (Etapa 2) y en Perfil > Sesion (Etapa 6); confirmacion con SweetAlert2 y borrado de la sesion.
+- **Operaciones (PERP-19, PERP-20, PERP-21):** depositos, retiros y transferencias entre cuentas.
+- **Historial (PERP-22, PERP-23):** tabla completa de movimientos con filtros.
+- **Perfil (PERP-24, PERP-25):** datos personales, cambio de contrasena y cierre de sesion con confirmacion.

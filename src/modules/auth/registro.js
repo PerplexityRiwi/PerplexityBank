@@ -1,4 +1,4 @@
-// PERP-11 | Registro de usuario con datos ficticios.
+// PERP-11 | Registro y verificación de edad. Solo para datos ficticios.
 const formulario = document.getElementById("form-registro");
 const nombre = document.getElementById("registro-nombre");
 const documento = document.getElementById("registro-documento");
@@ -19,11 +19,61 @@ const camposPorPaso = [
     [contrasena]
 ];
 
+function calcularEdad(fecha, hoy = new Date()) {
+    const [anio, mes, dia] = fecha.split("-").map(Number);
+    const mesActual = hoy.getMonth() + 1;
+    let edad = hoy.getFullYear() - anio;
+
+    // Restamos un año si todavía no ha llegado su cumpleaños.
+    if (mesActual < mes || (mesActual === mes && hoy.getDate() < dia)) {
+        edad--;
+    }
+
+    return edad;
+}
+
+function validarEdad() {
+    const fecha = fechaNacimiento.value;
+    const hoy = new Date();
+    const mes = String(hoy.getMonth() + 1).padStart(2, "0");
+    const dia = String(hoy.getDate()).padStart(2, "0");
+    fechaNacimiento.max = `${hoy.getFullYear()}-${mes}-${dia}`;
+
+    if (!fecha || fechaNacimiento.validity.rangeOverflow) {
+        Swal.fire({
+            icon: "warning",
+            title: "Revisa tu fecha de nacimiento",
+            text: "La fecha es obligatoria y no puede ser futura."
+        });
+        return false;
+    }
+
+    const edad = calcularEdad(fecha, hoy);
+
+    if (edad < 18) {
+        Swal.fire({
+            icon: "warning",
+            title: "Acércate a la oficina más cercana",
+            text: "No se creó la cuenta. En la oficina recibirás asesoría."
+        });
+        return false;
+    }
+
+    return true;
+}
 
 // Se usa al avanzar y otra vez antes de enviar. Así se comprueban los
 // campos incluso si alguien escribe directamente #paso-4 en la URL.
 function validarHastaPaso(ultimoPaso) {
     for (let paso = 1; paso <= ultimoPaso; paso++) {
+        if (paso === 2) {
+            if (!validarEdad()) {
+                window.location.hash = "paso-2";
+                return false;
+            }
+            continue;
+        }
+
         for (const campo of camposPorPaso[paso - 1]) {
             if (!campo.value.trim() || !campo.validity.valid) {
                 window.location.hash = `paso-${paso}`;

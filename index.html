@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar sesion · REVOLUT</title>
+  <meta name="description" content="Prototipo academico de banca en linea. Todos los datos son ficticios.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <link rel="stylesheet" href="./assets/css/app.css">
+</head>
+<body>
+  <a href="#form-login" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:bg-fondo focus:px-4 focus:py-2">Ir al formulario</a>
+
+  <div class="flex min-h-dvh flex-col lg:grid lg:grid-cols-[5fr_3fr]">
+
+    <!-- Columna de presentacion -->
+    <div class="flex min-w-0 flex-col lg:min-h-dvh">
+      <header class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 pt-5 sm:px-10 lg:px-14 lg:pt-12">
+        <a href="./index.html" class="marca">REVOLUT</a>
+        <p class="text-xs text-neutro-700 sm:text-sm">Prototipo academico · datos ficticios</p>
+      </header>
+
+      <div class="px-5 pb-6 pt-8 sm:px-10 lg:flex lg:flex-1 lg:flex-col lg:justify-between lg:px-14 lg:pb-10 lg:pt-16">
+        <p class="text-[clamp(3.75rem,18vw,6.5rem)] font-extrabold leading-[0.85] tracking-cartel lg:text-[clamp(5.5rem,10.5vw,9.5rem)]">
+          <span class="block">Tu dinero,</span>
+          <span class="block pl-[1em] text-acento">sin</span>
+          <span class="block pl-[1.8em]">filas.</span>
+        </p>
+        <p class="mt-10 hidden max-w-md text-lg leading-relaxed text-neutro-700 lg:block">
+          Consulta saldos, transfiere y revisa movimientos sin ir a la sucursal.
+        </p>
+      </div>
+
+      <div class="cinta bg-acento py-2 text-[1.375rem] font-extrabold tracking-tight text-fondo lg:py-5 lg:text-5xl" aria-hidden="true">
+        <div class="cinta-pista">
+          <span class="pr-[0.4em]">DEPOSITOS — RETIROS — TRANSFERENCIAS — DEPOSITOS — RETIROS — TRANSFERENCIAS —</span>
+          <span class="pr-[0.4em]">DEPOSITOS — RETIROS — TRANSFERENCIAS — DEPOSITOS — RETIROS — TRANSFERENCIAS —</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Columna del formulario -->
+    <main class="flex flex-1 flex-col bg-tinta px-5 pb-8 pt-7 text-fondo sm:px-10 lg:justify-center lg:px-12 lg:py-12">
+      <div class="mx-auto w-full max-w-md animate__animated animate__fadeInUp lg:mx-0 lg:max-w-none">
+        <p class="hidden text-xs uppercase tracking-[0.12em] text-acento-400 lg:block">Banca en linea</p>
+        <h1 class="mt-1 text-[1.75rem] font-extrabold leading-tight tracking-tight lg:text-[2.625rem]">Iniciar sesion</h1>
+
+        <form id="form-login" class="mt-6 flex flex-col gap-5" novalidate>
+          <div>
+            <label for="login-correo" class="campo-etiqueta text-fondo/80">Correo electronico</label>
+            <input id="login-correo" name="correo" type="email" class="campo-control border-transparent bg-fondo" autocomplete="email" required aria-describedby="login-correo-error">
+            <p id="login-correo-error" class="campo-error text-acento-400" hidden></p>
+          </div>
+
+          <div>
+            <label for="login-contrasena" class="campo-etiqueta text-fondo/80">Contrasena</label>
+            <div class="relative">
+              <input id="login-contrasena" name="contrasena" type="password" class="campo-control border-transparent bg-fondo pr-24" autocomplete="current-password" required aria-describedby="login-contrasena-error">
+              <button type="button" class="campo-accion" data-action="alternar-contrasena" aria-controls="login-contrasena" aria-pressed="false">Mostrar</button>
+            </div>
+            <p id="login-contrasena-error" class="campo-error text-acento-400" hidden></p>
+          </div>
+
+          <button id="login-enviar" type="submit" class="btn-primario mt-2 w-full">
+            Ingresar
+            <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+          <p id="login-mensaje" class="text-fondo/80" role="status"></p>
+        </form>
+
+        <div class="mt-8 flex flex-col gap-4 border-t-2 border-fondo/30 pt-6 lg:flex-row lg:items-center lg:justify-between">
+          <p class="hidden lg:block">¿Primera vez aqui?</p>
+          <a href="./pages/registro.html" class="btn-claro justify-center lg:min-h-[44px] lg:px-4">Crear cuenta</a>
+        </div>
+      </div>
+    </main>
+
+  </div>
+  <script type="module" src="./src/modules/auth/login.js"></script>
+</body>
+</html>

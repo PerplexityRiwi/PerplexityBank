@@ -1,0 +1,15 @@
+{
+  "users": [
+    {
+      "nombre": "Juan Daniel Ortiz",
+      "documento": "12345678",
+      "fechaNacimiento": "2020-12-13",
+      "correo": "holi@gmail.com",
+      "telefono": "300 1234567",
+      "contrasena": "123456789",
+      "id": 1
+    }
+  ],
+  "accounts": [],
+  "transactions": []
+}

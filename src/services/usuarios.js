@@ -10,9 +10,11 @@ export async function validarCredenciales(correo, contrasena) {
     const usuarios = await respuesta.json();
     const correoIngresado = correo.trim().toLowerCase();
 
-    return usuarios.some(
+    const usuario = usuarios.find(
         (usuario) =>
             usuario.correo === correoIngresado &&
             usuario.contrasena === contrasena
     );
+
+    return usuario ? { id: usuario.id } : null;
 }

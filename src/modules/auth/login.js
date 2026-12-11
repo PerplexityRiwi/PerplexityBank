@@ -1,4 +1,5 @@
 import { validarCredenciales } from "../../services/usuarios.js";
+import { guardarSesion } from "../../shared/sesion.js";
 const mensaje = document.getElementById("login-mensaje");
 const botonEntrar = document.getElementById("login-enviar");
 const formulario = document.getElementById("form-login");
@@ -26,14 +27,15 @@ formulario.addEventListener("submit", async (evento) => {
     mensaje.textContent = "Verificando credenciales…";
 
     try {
-        const credencialesValidas = await validarCredenciales(
-            correo.value,
-            contrasena.value
-        );
+        const usuario = await validarCredenciales(correo.value, contrasena.value);
 
-        mensaje.textContent = credencialesValidas
-            ? "Credenciales válidas."
-            : "El correo o la contraseña son incorrectos.";
+        if (!usuario) {
+            mensaje.textContent = "El correo o la contraseña son incorrectos.";
+            return;
+        }
+
+        guardarSesion(usuario.id);
+        window.location.href = "./pages/dashboard.html";
     } catch {
         mensaje.textContent = "No se pudo verificar el inicio de sesión. Intenta de nuevo.";
     } finally {

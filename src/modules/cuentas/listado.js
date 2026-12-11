@@ -1,0 +1,58 @@
+import { obtenerCuentasDelUsuario } from "../../services/cuentas.js";
+import { obtenerSesion } from "../../shared/sesion.js";
+
+const lista = document.getElementById("lista-cuentas");
+const plantilla = document.getElementById("plantilla-cuenta");
+const mensaje = document.getElementById("cuentas-mensaje");
+const saldoTotal = document.querySelector('[data-field="saldo-total"]');
+
+const moneda = new Intl.NumberFormat("es-CO", {
+    style: "currency",
+    currency: "COP"
+});
+
+async function cargarCuentas() {
+    saldoTotal.textContent = "—";
+    const usuarioId = obtenerSesion();
+
+    if (usuarioId === null) {
+        mensaje.textContent = "Inicia sesión para consultar tus cuentas.";
+        return;
+    }
+
+    mensaje.textContent = "Cargando cuentas…";
+
+    try {
+        const cuentas = await obtenerCuentasDelUsuario(usuarioId);
+        let total = 0;
+
+        for (const cuenta of cuentas) {
+            const tarjeta = plantilla.content.cloneNode(true);
+            const estado = cuenta.bloqueada ? "Bloqueada" : "Activa";
+
+            tarjeta.querySelector('[data-field="titulo"]').textContent =
+                `Cuenta ${cuenta.tipo.toLowerCase()}`;
+            tarjeta.querySelector('[data-field="numero"]').textContent =
+                `No. ${cuenta.numero}`;
+            tarjeta.querySelector('[data-field="saldo"]').textContent =
+                moneda.format(cuenta.saldo);
+            tarjeta.querySelector('[data-field="tipo"]').textContent = cuenta.tipo;
+
+            const distintivo = tarjeta.querySelector('[data-field="estado"]');
+            distintivo.textContent = estado;
+            distintivo.classList.toggle("estado-activo", !cuenta.bloqueada);
+            tarjeta.querySelector('[data-field="estado-detalle"]').textContent = estado;
+
+            lista.append(tarjeta);
+            total += Number(cuenta.saldo);
+        }
+
+        saldoTotal.textContent = moneda.format(total);
+        mensaje.textContent = cuentas.length === 0 ? "Aún no tienes cuentas." : "";
+    } catch (error) {
+        console.error(error);
+        mensaje.textContent = "No se pudieron cargar las cuentas.";
+    }
+}
+
+cargarCuentas();

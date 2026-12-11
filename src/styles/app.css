@@ -97,7 +97,89 @@
   }
 }
 
-/* ============ 3. Ajustes propios ============ */
+/* ============ 3. Layout de paginas privadas ============ */
+@layer components {
+  /* Contenedor principal: sidebar fijo + area de contenido */
+  .layout-app {
+    @apply flex min-h-dvh;
+  }
+
+  /* Sidebar: fija a la izquierda en desktop, drawer en movil */
+  .sidebar {
+    @apply fixed inset-y-0 left-0 z-40 flex w-[260px] -translate-x-full flex-col bg-tinta text-fondo transition-transform duration-200 lg:static lg:translate-x-0;
+  }
+  .sidebar.sidebar-abierto {
+    transform: translateX(0);
+  }
+  .sidebar-overlay {
+    @apply fixed inset-0 z-30 bg-tinta/50 opacity-0 pointer-events-none transition-opacity duration-200 lg:hidden;
+  }
+  .sidebar-overlay.sidebar-abierto {
+    @apply opacity-100 pointer-events-auto;
+  }
+
+  /* Marca blanca en sidebar */
+  .sidebar .marca {
+    @apply text-fondo;
+  }
+  .sidebar .marca::before {
+    @apply bg-acento;
+  }
+
+  /* Links de navegacion */
+  .nav-enlace {
+    @apply flex items-center gap-3 px-3 py-2.5 text-[0.9375rem] font-semibold text-fondo/70 no-underline transition-colors hover:bg-fondo/10 hover:text-fondo;
+  }
+  .nav-activo {
+    @apply bg-fondo/10 text-fondo;
+  }
+  .nav-icono {
+    @apply h-5 w-5 shrink-0;
+  }
+
+  /* Area de contenido al lado del sidebar */
+  .layout-contenido {
+    @apply flex flex-1 flex-col;
+  }
+
+  /* Header superior */
+  .header-app {
+    @apply flex items-center gap-4 border-b-2 border-tinta/10 px-5 py-3 sm:px-8 lg:px-10;
+  }
+
+  /* Area de contenido principal */
+  .main-app {
+    @apply flex-1 px-5 py-6 sm:px-8 lg:px-10 lg:py-8;
+  }
+
+  /* Tarjeta de cuenta (resumen en dashboard) */
+  .tarjeta-cuenta {
+    @apply border-2 border-tinta/10 bg-superficie p-5;
+  }
+
+  /* Tarjeta de cuenta detallada (pagina de cuentas) */
+  .tarjeta-cuenta-detalle {
+    @apply border-2 border-tinta/10 bg-superficie p-6;
+  }
+
+  /* Estado activo badge */
+  .estado-activo {
+    @apply inline-block border-2 border-green-700 px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-green-700;
+  }
+
+  /* Tabla de movimientos */
+  .tabla-movimientos th {
+    @apply border-b-2 border-tinta/20 px-3 py-2.5 text-xs font-bold uppercase tracking-[0.08em] text-neutro-600;
+  }
+  .tabla-movimientos td {
+    @apply border-b border-tinta/10 px-3 py-3 text-sm;
+  }
+  .tabla-movimientos tbody tr:hover {
+    @apply bg-superficie;
+  }
+}
+
+/* ============ 4. Ajustes propios ============ */
 
 /* Cinta roja animada del login (decorativa).
    La pista lleva el texto dos veces; al moverse -50 % el bucle no tiene saltos. */
@@ -162,7 +244,7 @@
 .registro:has(#paso-3:target) .registro-contador::after { content: '3/4'; }
 .registro:has(#paso-4:target) .registro-contador::after { content: '4/4'; }
 
-/* ============ 4. Movimiento reducido ============
+/* ============ 5. Movimiento reducido ============
    Animate.css ya respeta esta preferencia; aquí se cubren las animaciones propias. */
 @media (prefers-reduced-motion: reduce) {
   .cinta-pista {

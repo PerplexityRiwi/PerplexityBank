@@ -44,7 +44,39 @@ Mensaje de SweetAlert2 para el menor (enunciado M1): titulo "Acercate a la ofici
 
 Casos que la maquetacion ya contempla: cumple 18 hoy (mayor), cumple 18 manana (menor), fecha futura.
 
+## pages/dashboard.html · Inicio (PERP-15)
+
+Layout de paginas privadas: sidebar fijo en desktop (260px), drawer en movil con overlay. Header superior con titulo y nombre de usuario.
+
+| Selector | Evento / dato | Finalidad |
+|---|---|---|
+| `#sidebar` | clase `sidebar-abierto` | Abrir o cerrar el drawer en movil. |
+| `#sidebar-abrir` | `click` | Agrega `sidebar-abierto` al sidebar y al overlay. |
+| `#sidebar-cerrar` | `click` | Remueve `sidebar-abierto`. |
+| `#sidebar-overlay` | `click` | Remueve `sidebar-abierto` (cierra al tocar fuera). |
+| `[data-action="cerrar-sesion"]` | `click` | Confirmacion con SweetAlert2, borrar sesion y redirigir a `../index.html`. |
+| `[data-field="nombre-usuario"]` | texto | Nombre del usuario logueado (se lee de la sesion). |
+| `[data-field="saldo-ahorros"]` | texto | Saldo de la cuenta de ahorros (se lee de JSON Server). |
+| `[data-field="saldo-corriente"]` | texto | Saldo de la cuenta corriente. |
+| `[data-field="saldo-total"]` | texto | Suma de todos los saldos. |
+| `#movimientos-recientes` | `innerHTML` | JS reemplaza las filas de ejemplo con datos reales de JSON Server. |
+
+La navegacion (sidebar + header + overlay) se repite identica en todas las paginas privadas. Solo cambia `aria-current="page"` y la clase `nav-activo` en el enlace correspondiente.
+
+## pages/cuentas.html · Mis cuentas (PERP-16)
+
+| Selector | Evento / dato | Finalidad |
+|---|---|---|
+| `#lista-cuentas` | contenedor | JS genera las tarjetas de cuenta dinamicamente desde JSON Server. Las tarjetas de ejemplo sirven de plantilla visual. |
+| `[data-field="saldo-ahorros"]`, `[data-field="saldo-corriente"]` | texto | Saldos individuales. |
+| `[data-field="saldo-total"]` | texto | Suma total. |
+| `[data-field="titular-ahorros"]`, `[data-field="titular-corriente"]` | texto | Nombre del titular. |
+| `[data-field="fecha-apertura-ahorros"]`, `[data-field="fecha-apertura-corriente"]` | texto | Fecha de apertura. |
+| `.estado-activo` | badge | Estado visual de la cuenta. |
+
 ## Aun sin vista (etapas siguientes)
 
-- **Sesion y proteccion de rutas (PERP-14, PERP-16):** cada pagina privada cargara un modulo que revise la sesion antes de pintar y, si no hay, redirija a `index.html`.
-- **Cierre de sesion con confirmacion (PERP-17):** boton con `data-action="cerrar-sesion"` en la navegacion privada (Etapa 2) y en Perfil > Sesion (Etapa 6); confirmacion con SweetAlert2 y borrado de la sesion.
+- **Sesion y proteccion de rutas (PERP-14):** cada pagina privada cargara un modulo que revise la sesion antes de pintar y, si no hay, redirija a `index.html`.
+- **Operaciones (PERP-19, PERP-20, PERP-21):** depositos, retiros y transferencias entre cuentas.
+- **Historial (PERP-22, PERP-23):** tabla completa de movimientos con filtros.
+- **Perfil (PERP-24, PERP-25):** datos personales, cambio de contrasena y cierre de sesion con confirmacion.

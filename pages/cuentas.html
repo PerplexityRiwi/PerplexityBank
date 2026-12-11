@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis cuentas · REVOLUT</title>
+  <meta name="description" content="Prototipo academico de banca en linea. Todos los datos son ficticios.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body>
+  <a href="#contenido-principal" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-fondo focus:px-4 focus:py-2">Ir al contenido</a>
+
+  <div class="layout-app">
+
+    <!-- ========== SIDEBAR ========== -->
+    <aside id="sidebar" class="sidebar" aria-label="Navegacion principal">
+      <div class="flex items-center justify-between px-5 pt-5 lg:px-6 lg:pt-6">
+        <a href="./dashboard.html" class="marca text-fondo">REVOLUT</a>
+        <button id="sidebar-cerrar" class="lg:hidden p-1 text-fondo/70 hover:text-fondo" aria-label="Cerrar menu">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="mt-8 flex flex-1 flex-col gap-1 px-3 lg:px-4">
+        <a href="./dashboard.html" class="nav-enlace">
+          <svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          Inicio
+        </a>
+        <a href="./cuentas.html" class="nav-enlace nav-activo" aria-current="page">
+          <svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="0"/><path d="M2 10h20"/></svg>
+          Cuentas
+        </a>
+        <a href="./operaciones.html" class="nav-enlace">
+          <svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+          Operaciones
+        </a>
+        <a href="./historial.html" class="nav-enlace">
+          <svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Historial
+        </a>
+        <a href="./perfil.html" class="nav-enlace">
+          <svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Perfil
+        </a>
+      </nav>
+
+      <div class="px-3 pb-5 lg:px-4 lg:pb-6">
+        <button data-action="cerrar-sesion" class="nav-enlace w-full text-acento-400 hover:bg-acento/10">
+          <svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+          Cerrar sesion
+        </button>
+      </div>
+    </aside>
+
+    <!-- Overlay movil -->
+    <div id="sidebar-overlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+    <!-- ========== AREA PRINCIPAL ========== -->
+    <div class="layout-contenido">
+
+      <!-- Header superior -->
+      <header class="header-app">
+        <button id="sidebar-abrir" class="lg:hidden p-1 text-tinta hover:text-acento" aria-label="Abrir menu">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
+        <div class="hidden lg:block">
+          <h1 class="text-lg font-extrabold tracking-tight">Mis cuentas</h1>
+        </div>
+        <div class="ml-auto flex items-center gap-4">
+          <p class="text-sm text-neutro-700">Hola, <span data-field="nombre-usuario" class="font-semibold text-tinta">Usuario</span></p>
+        </div>
+      </header>
+
+      <!-- Contenido -->
+      <main id="contenido-principal" class="main-app">
+
+        <!-- Encabezado -->
+        <section class="mb-8">
+          <h2 class="text-[1.75rem] font-extrabold leading-tight tracking-tight lg:text-[2.25rem]">
+            Mis cuentas
+          </h2>
+          <p class="mt-2 text-neutro-700">Administra y consulta el detalle de cada una de tus cuentas.</p>
+        </section>
+
+        <!-- Lista de cuentas -->
+        <section id="lista-cuentas" class="grid gap-6 lg:grid-cols-2" aria-label="Cuentas del usuario">
+
+          <!-- Cuenta de ahorros -->
+          <article class="tarjeta-cuenta-detalle">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-[0.1em] text-neutro-700">Cuenta de ahorros</p>
+                <p class="mt-1 text-sm text-neutro-600">No. 2200 4851 7723 4582</p>
+              </div>
+              <span class="estado-activo">Activa</span>
+            </div>
+
+            <div class="mt-6">
+              <p class="text-xs text-neutro-600">Saldo disponible</p>
+              <p class="mt-1 text-[2rem] font-extrabold tracking-tight" data-field="saldo-ahorros">$ 2.450.000</p>
+            </div>
+
+            <div class="mt-6 border-t-2 border-neutro-300 pt-4">
+              <div class="grid grid-cols-2 gap-4 text-sm">
+                <div>
+                  <p class="text-neutro-600">Titular</p>
+                  <p class="font-semibold" data-field="titular-ahorros">Juan Perez</p>
+                </div>
+                <div>
+                  <p class="text-neutro-600">Tipo de cuenta</p>
+                  <p class="font-semibold">Ahorros</p>
+                </div>
+                <div>
+                  <p class="text-neutro-600">Fecha de apertura</p>
+                  <p class="font-semibold" data-field="fecha-apertura-ahorros">15/03/2025</p>
+                </div>
+                <div>
+                  <p class="text-neutro-600">Estado</p>
+                  <p class="font-semibold text-green-700">Activa</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href="./operaciones.html" class="btn-primario min-h-[44px] px-4 text-base">
+                Transferir
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a href="./historial.html" class="btn-secundario min-h-[44px] px-4 text-base">Ver movimientos</a>
+            </div>
+          </article>
+
+          <!-- Cuenta corriente -->
+          <article class="tarjeta-cuenta-detalle">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-[0.1em] text-neutro-700">Cuenta corriente</p>
+                <p class="mt-1 text-sm text-neutro-600">No. 1100 3392 5518 7891</p>
+              </div>
+              <span class="estado-activo">Activa</span>
+            </div>
+
+            <div class="mt-6">
+              <p class="text-xs text-neutro-600">Saldo disponible</p>
+              <p class="mt-1 text-[2rem] font-extrabold tracking-tight" data-field="saldo-corriente">$ 850.000</p>
+            </div>
+
+            <div class="mt-6 border-t-2 border-neutro-300 pt-4">
+              <div class="grid grid-cols-2 gap-4 text-sm">
+                <div>
+                  <p class="text-neutro-600">Titular</p>
+                  <p class="font-semibold" data-field="titular-corriente">Juan Perez</p>
+                </div>
+                <div>
+                  <p class="text-neutro-600">Tipo de cuenta</p>
+                  <p class="font-semibold">Corriente</p>
+                </div>
+                <div>
+                  <p class="text-neutro-600">Fecha de apertura</p>
+                  <p class="font-semibold" data-field="fecha-apertura-corriente">22/08/2025</p>
+                </div>
+                <div>
+                  <p class="text-neutro-600">Estado</p>
+                  <p class="font-semibold text-green-700">Activa</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href="./operaciones.html" class="btn-primario min-h-[44px] px-4 text-base">
+                Transferir
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a href="./historial.html" class="btn-secundario min-h-[44px] px-4 text-base">Ver movimientos</a>
+            </div>
+          </article>
+
+        </section>
+
+        <!-- Resumen total -->
+        <section class="mt-8 border-t-2 border-tinta/10 pt-6">
+          <div class="flex items-center justify-between">
+            <p class="text-lg font-extrabold tracking-tight">Saldo total</p>
+            <p class="text-[1.75rem] font-extrabold tracking-tight text-acento" data-field="saldo-total">$ 3.300.000</p>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+</body>
+</html>

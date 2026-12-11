@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abre tu cuenta · Revolut</title>
+  <meta name="description" content="Prototipo academico de banca en linea. Todos los datos son ficticios.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body>
+  <div class="registro relative flex min-h-dvh flex-col lg:grid lg:grid-rows-[auto_1fr]">
+
+    <!-- Encabezado: marca + indicador de pasos -->
+    <header class="flex h-14 items-center gap-3 border-b-2 border-tinta/40 py-3 pl-16 pr-5 lg:grid lg:grid-cols-[200px_repeat(4,minmax(0,1fr))] lg:h-auto lg:gap-0 lg:p-0">
+      <a href="../index.html" class="marca hidden lg:flex lg:h-full lg:border-r-2 lg:border-tinta/40 lg:px-8">RUTA</a>
+      <nav aria-label="Pasos del registro" class="flex-1 lg:col-span-4">
+        <ol class="flex gap-1 lg:grid lg:h-full lg:grid-cols-4 lg:gap-0">
+          <li class="indicador-paso flex-1 text-neutro-700 lg:border-r-2 lg:border-tinta/40" data-paso="1">
+            <a href="#paso-1" class="flex flex-col gap-2 py-3 text-inherit no-underline lg:px-5 lg:py-4">
+              <span class="indicador-barra block h-1.5"></span>
+              <span class="sr-only text-sm lg:not-sr-only lg:text-inherit">1 · Identidad</span>
+            </a>
+          </li>
+          <li class="indicador-paso flex-1 text-neutro-700 lg:border-r-2 lg:border-tinta/40" data-paso="2">
+            <a href="#paso-2" class="flex flex-col gap-2 py-3 text-inherit no-underline lg:px-5 lg:py-4">
+              <span class="indicador-barra block h-1.5"></span>
+              <span class="sr-only text-sm lg:not-sr-only">2 · Fecha de nacimiento</span>
+            </a>
+          </li>
+          <li class="indicador-paso flex-1 text-neutro-700 lg:border-r-2 lg:border-tinta/40" data-paso="3">
+            <a href="#paso-3" class="flex flex-col gap-2 py-3 text-inherit no-underline lg:px-5 lg:py-4">
+              <span class="indicador-barra block h-1.5"></span>
+              <span class="sr-only text-sm lg:not-sr-only">3 · Contacto</span>
+            </a>
+          </li>
+          <li class="indicador-paso flex-1 text-neutro-700" data-paso="4">
+            <a href="#paso-4" class="flex flex-col gap-2 py-3 text-inherit no-underline lg:px-5 lg:py-4">
+              <span class="indicador-barra block h-1.5"></span>
+              <span class="sr-only text-sm lg:not-sr-only">4 · Contrasena</span>
+            </a>
+          </li>
+        </ol>
+      </nav>
+      <span class="registro-contador text-sm font-bold lg:hidden" aria-hidden="true"></span>
+    </header>
+
+    <div class="flex flex-1 flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_340px]">
+
+      <main class="flex flex-1 flex-col">
+        <h1 class="sr-only">Abre tu cuenta</h1>
+
+        <form id="form-registro" class="form-registro flex flex-1 flex-col" novalidate>
+
+          <!-- Paso 1 · Identidad -->
+          <fieldset id="paso-1" class="registro-paso flex-1" data-paso="1">
+            <legend class="sr-only">Paso 1 de 4: Identidad</legend>
+            <div class="flex min-h-[calc(100dvh-3.5rem)] flex-col lg:grid lg:min-h-0 lg:grid-cols-[200px_minmax(0,1fr)]">
+              <span class="overflow-hidden px-5 pt-6 text-[6.5rem] font-extrabold leading-[0.8] tracking-cartel text-acento lg:border-r-2 lg:border-tinta/40 lg:px-8 lg:text-[11.25rem]" aria-hidden="true">01</span>
+              <div class="flex flex-1 flex-col gap-6 px-5 pt-5 lg:px-14 lg:pt-10">
+                <h2 class="text-4xl font-extrabold leading-none tracking-tight lg:text-5xl">Identidad</h2>
+                <div class="flex max-w-xl flex-col gap-5">
+                  <div>
+                    <label for="registro-nombre" class="campo-etiqueta text-neutro-700">Nombre completo</label>
+                    <input id="registro-nombre" name="nombre" type="text" class="campo-control" autocomplete="name" required aria-describedby="registro-nombre-error">
+                    <p id="registro-nombre-error" class="campo-error" hidden></p>
+                  </div>
+                  <div>
+                    <label for="registro-documento" class="campo-etiqueta text-neutro-700">Documento</label>
+                    <input id="registro-documento" name="documento" type="text" inputmode="numeric" class="campo-control" autocomplete="off" required aria-describedby="registro-documento-error">
+                    <p id="registro-documento-error" class="campo-error" hidden></p>
+                  </div>
+                </div>
+                <div class="mt-auto flex gap-3 border-t-2 border-tinta/40 py-5 lg:pb-10">
+                  <a href="../index.html" class="registro-atras btn-secundario absolute left-3 top-2 min-h-[44px] w-11 justify-center border-0 px-0 lg:static lg:min-h-[52px] lg:w-auto lg:border-2 lg:px-5" aria-label="Volver a iniciar sesion">
+                    <svg class="h-5 w-5 lg:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    <span class="hidden lg:inline">Atras</span>
+                  </a>
+                  <button type="button" class="btn-primario w-full lg:w-auto lg:min-w-[260px]" data-action="paso-siguiente" data-paso="1">
+                    Continuar
+                    <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Paso 2 · Fecha de nacimiento (validacion de mayoria de edad) -->
+          <fieldset id="paso-2" class="registro-paso flex-1" data-paso="2">
+            <legend class="sr-only">Paso 2 de 4: Fecha de nacimiento</legend>
+            <div class="flex min-h-[calc(100dvh-3.5rem)] flex-col lg:grid lg:min-h-0 lg:grid-cols-[200px_minmax(0,1fr)]">
+              <span class="overflow-hidden px-5 pt-6 text-[6.5rem] font-extrabold leading-[0.8] tracking-cartel text-acento lg:border-r-2 lg:border-tinta/40 lg:px-8 lg:text-[11.25rem]" aria-hidden="true">02</span>
+              <div class="flex flex-1 flex-col gap-6 px-5 pt-5 lg:px-14 lg:pt-10">
+                <div class="flex flex-col gap-2.5">
+                  <h2 class="text-4xl font-extrabold leading-none tracking-tight lg:text-5xl">
+                    <label for="registro-fecha-nacimiento">¿Cuando naciste?</label>
+                  </h2>
+                  <p id="registro-fecha-ayuda" class="text-neutro-700">Calculamos tu edad con dia y mes. Debes tener 18 anos o mas.</p>
+                </div>
+                <input id="registro-fecha-nacimiento" name="fechaNacimiento" type="date" class="campo-control min-h-[68px] max-w-[420px] text-[1.625rem] font-bold" required aria-describedby="registro-fecha-ayuda registro-edad-estado">
+
+                <!-- Resultado de la edad: JS muestra uno de los tres bloques y llena los data-field -->
+                <div id="registro-edad-estado" class="max-w-2xl" aria-live="polite">
+                  <div id="registro-edad-ok" class="animate__animated animate__fadeIn grid grid-cols-[auto_1fr] border-2 border-tinta" hidden>
+                    <p class="flex flex-col justify-center bg-tinta px-5 py-4 text-fondo lg:px-7 lg:py-5">
+                      <span class="text-5xl font-extrabold leading-[0.9] tracking-tight lg:text-[3.5rem]" data-field="edad"></span>
+                      <span class="text-sm">anos</span>
+                    </p>
+                    <div class="flex flex-col justify-center gap-1.5 px-4 py-4 lg:px-6">
+                      <p class="text-lg font-bold">Puedes continuar.</p>
+                      <p class="text-sm text-neutro-700">Tu edad cumple el requisito para abrir una cuenta en linea.</p>
+                    </div>
+                  </div>
+
+                  <div id="registro-edad-menor" class="animate__animated animate__shakeX grid grid-cols-[auto_1fr] bg-acento-700 text-fondo" role="alert" hidden>
+                    <p class="flex flex-col justify-center border-r-2 border-fondo px-5 py-4 lg:px-7 lg:py-5">
+                      <span class="text-5xl font-extrabold leading-[0.9] tracking-tight lg:text-[3.5rem]" data-field="edad"></span>
+                      <span class="text-sm">anos</span>
+                    </p>
+                    <div class="flex flex-col gap-2 px-4 py-4 lg:px-6">
+                      <p class="text-xl font-extrabold leading-tight">Acercate a la oficina mas cercana.</p>
+                      <p class="text-sm leading-normal">Aun no puedes abrir una cuenta en linea. Un asesor te explicara las opciones. Cumples 18 el <span data-field="fecha-mayoria"></span>.</p>
+                      <p class="text-xs">No se creo ningun registro.</p>
+                    </div>
+                  </div>
+
+                  <p id="registro-edad-futura" class="animate__animated animate__fadeIn border-2 border-acento-700 px-5 py-4 font-semibold text-acento-700" role="alert" hidden>
+                    La fecha de nacimiento no puede ser futura. Revisala.
+                  </p>
+                </div>
+
+                <div class="mt-auto flex gap-3 border-t-2 border-tinta/40 py-5 lg:pb-10">
+                  <a href="#paso-1" class="registro-atras btn-secundario absolute left-3 top-2 min-h-[44px] w-11 justify-center border-0 px-0 lg:static lg:min-h-[52px] lg:w-auto lg:border-2 lg:px-5" aria-label="Volver al paso 1">
+                    <svg class="h-5 w-5 lg:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    <span class="hidden lg:inline">Atras</span>
+                  </a>
+                  <button type="button" class="btn-primario w-full lg:w-auto lg:min-w-[260px]" data-action="paso-siguiente" data-paso="2">
+                    Continuar
+                    <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Paso 3 · Contacto -->
+          <fieldset id="paso-3" class="registro-paso flex-1" data-paso="3">
+            <legend class="sr-only">Paso 3 de 4: Contacto</legend>
+            <div class="flex min-h-[calc(100dvh-3.5rem)] flex-col lg:grid lg:min-h-0 lg:grid-cols-[200px_minmax(0,1fr)]">
+              <span class="overflow-hidden px-5 pt-6 text-[6.5rem] font-extrabold leading-[0.8] tracking-cartel text-acento lg:border-r-2 lg:border-tinta/40 lg:px-8 lg:text-[11.25rem]" aria-hidden="true">03</span>
+              <div class="flex flex-1 flex-col gap-6 px-5 pt-5 lg:px-14 lg:pt-10">
+                <h2 class="text-4xl font-extrabold leading-none tracking-tight lg:text-5xl">Contacto</h2>
+                <div class="flex max-w-xl flex-col gap-5">
+                  <div>
+                    <label for="registro-correo" class="campo-etiqueta text-neutro-700">Correo electronico</label>
+                    <input id="registro-correo" name="correo" type="email" class="campo-control" autocomplete="email" required aria-describedby="registro-correo-error">
+                    <p id="registro-correo-error" class="campo-error" hidden></p>
+                  </div>
+                  <div>
+                    <label for="registro-telefono" class="campo-etiqueta text-neutro-700">Telefono</label>
+                    <input id="registro-telefono" name="telefono" type="tel" inputmode="tel" class="campo-control" autocomplete="tel" required aria-describedby="registro-telefono-error">
+                    <p id="registro-telefono-error" class="campo-error" hidden></p>
+                  </div>
+                </div>
+                <div class="mt-auto flex gap-3 border-t-2 border-tinta/40 py-5 lg:pb-10">
+                  <a href="#paso-2" class="registro-atras btn-secundario absolute left-3 top-2 min-h-[44px] w-11 justify-center border-0 px-0 lg:static lg:min-h-[52px] lg:w-auto lg:border-2 lg:px-5" aria-label="Volver al paso 2">
+                    <svg class="h-5 w-5 lg:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    <span class="hidden lg:inline">Atras</span>
+                  </a>
+                  <button type="button" class="btn-primario w-full lg:w-auto lg:min-w-[260px]" data-action="paso-siguiente" data-paso="3">
+                    Continuar
+                    <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Paso 4 · Contrasena y envio -->
+          <fieldset id="paso-4" class="registro-paso flex-1" data-paso="4">
+            <legend class="sr-only">Paso 4 de 4: Contrasena</legend>
+            <div class="flex min-h-[calc(100dvh-3.5rem)] flex-col lg:grid lg:min-h-0 lg:grid-cols-[200px_minmax(0,1fr)]">
+              <span class="overflow-hidden px-5 pt-6 text-[6.5rem] font-extrabold leading-[0.8] tracking-cartel text-acento lg:border-r-2 lg:border-tinta/40 lg:px-8 lg:text-[11.25rem]" aria-hidden="true">04</span>
+              <div class="flex flex-1 flex-col gap-6 px-5 pt-5 lg:px-14 lg:pt-10">
+                <h2 class="text-4xl font-extrabold leading-none tracking-tight lg:text-5xl">Contrasena</h2>
+                <div class="max-w-xl">
+                  <label for="registro-contrasena" class="campo-etiqueta text-neutro-700">Contrasena</label>
+                  <div class="relative">
+                    <input id="registro-contrasena" name="contrasena" type="password" class="campo-control pr-24" autocomplete="new-password" required aria-describedby="registro-contrasena-error">
+                    <button type="button" class="campo-accion" data-action="alternar-contrasena" aria-controls="registro-contrasena" aria-pressed="false">Mostrar</button>
+                  </div>
+                  <p id="registro-contrasena-error" class="campo-error" hidden></p>
+                </div>
+                <div class="mt-auto flex gap-3 border-t-2 border-tinta/40 py-5 lg:pb-10">
+                  <a href="#paso-3" class="registro-atras btn-secundario absolute left-3 top-2 min-h-[44px] w-11 justify-center border-0 px-0 lg:static lg:min-h-[52px] lg:w-auto lg:border-2 lg:px-5" aria-label="Volver al paso 3">
+                    <svg class="h-5 w-5 lg:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    <span class="hidden lg:inline">Atras</span>
+                  </a>
+                  <button id="registro-enviar" type="submit" class="btn-primario w-full lg:w-auto lg:min-w-[260px]">
+                    Crear cuenta
+                    <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+        </form>
+      </main>
+
+      <!-- Resumen lateral (solo escritorio). JS llena cada data-field al avanzar. -->
+      <aside class="hidden flex-col border-l-2 border-tinta/40 bg-superficie px-7 py-8 lg:flex" aria-labelledby="registro-resumen-titulo">
+        <h2 id="registro-resumen-titulo" class="mb-3 text-xs font-normal uppercase tracking-[0.1em] text-acento-700">Tus datos</h2>
+        <dl id="registro-resumen" class="border-y-2 border-tinta/40">
+          <div class="flex flex-col gap-0.5 py-3">
+            <dt class="text-xs text-neutro-700">Nombre</dt>
+            <dd class="font-semibold" data-field="nombre">—</dd>
+          </div>
+          <div class="flex flex-col gap-0.5 border-t border-tinta/40 py-3">
+            <dt class="text-xs text-neutro-700">Documento</dt>
+            <dd class="font-semibold" data-field="documento">—</dd>
+          </div>
+          <div class="flex flex-col gap-0.5 border-t border-tinta/40 py-3">
+            <dt class="text-xs text-neutro-700">Nacimiento</dt>
+            <dd class="font-semibold" data-field="fecha-nacimiento">—</dd>
+          </div>
+          <div class="flex flex-col gap-0.5 border-t border-tinta/40 py-3">
+            <dt class="text-xs text-neutro-700">Correo y telefono</dt>
+            <dd class="font-semibold" data-field="contacto">—</dd>
+          </div>
+        </dl>
+        <a href="../index.html" class="mt-auto pt-8 text-sm text-acento-700 underline underline-offset-[3px] hover:text-acento-600">Ya tengo cuenta · Iniciar sesion</a>
+      </aside>
+
+    </div>
+  </div>
+</body>
+</html>

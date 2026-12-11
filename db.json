@@ -10,6 +10,23 @@
       "id": 1
     }
   ],
-  "accounts": [],
+  "accounts": [
+    {
+      "id": 1,
+      "userId": 1,
+      "tipo": "Ahorros",
+      "numero": "00010001",
+      "saldo": 50000,
+      "bloqueada": false
+    },
+    {
+      "id": 2,
+      "userId": 2,
+      "tipo": "Corriente",
+      "numero": "00010002",
+      "saldo": 90000,
+      "bloqueada": false
+    }
+  ],
   "transactions": []
 }

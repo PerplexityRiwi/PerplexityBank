@@ -44,7 +44,20 @@ Mensaje de SweetAlert2 para el menor (enunciado M1): titulo "Acercate a la ofici
 
 Casos que la maquetacion ya contempla: cumple 18 hoy (mayor), cumple 18 manana (menor), fecha futura.
 
+## Paginas privadas (PERP-16)
+
+Las paginas `dashboard.html`, `cuentas.html`, `operaciones.html`, `historial.html` y `perfil.html` deben iniciar con el cuerpo oculto para no mostrar contenido antes de comprobar la sesion. Al final del `body`, cada una carga el guard compartido:
+
+```html
+<body hidden>
+  <!-- Contenido de la vista privada -->
+  <script type="module" src="../src/modules/auth/proteger-ruta.js"></script>
+</body>
+```
+
+El modulo consulta la sesion con `obtenerSesion()`. Si falta o no se puede leer, reemplaza la pagina actual por `../index.html`; si existe, muestra el cuerpo. `index.html` no debe cargar este guard.
+
 ## Aun sin vista (etapas siguientes)
 
-- **Sesion y proteccion de rutas (PERP-14, PERP-16):** cada pagina privada cargara un modulo que revise la sesion antes de pintar y, si no hay, redirija a `index.html`.
+- **Sesion y proteccion de rutas (PERP-14, PERP-16):** PERP-14 guarda el ID del usuario; PERP-16 protege cada pagina interna con el modulo compartido descrito arriba.
 - **Cierre de sesion con confirmacion (PERP-17):** boton con `data-action="cerrar-sesion"` en la navegacion privada (Etapa 2) y en Perfil > Sesion (Etapa 6); confirmacion con SweetAlert2 y borrado de la sesion.

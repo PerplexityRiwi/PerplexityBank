@@ -120,6 +120,22 @@
           <p class="mt-2 text-neutro-700">Administra y consulta el detalle de cada una de tus cuentas.</p>
         </section>
 
+        <section class="mb-8" aria-labelledby="titulo-apertura">
+          <h2 id="titulo-apertura" class="text-lg font-extrabold">Abrir una cuenta</h2>
+          <form id="form-apertura" class="mt-2 flex flex-col gap-4 sm:flex-row sm:items-end">
+            <div>
+              <label for="tipo-cuenta" class="campo-etiqueta">Tipo de cuenta</label>
+              <select id="tipo-cuenta" name="tipo" class="campo-control" required>
+                <option value="">Selecciona el tipo de cuenta</option>
+                <option value="Ahorros">Ahorros</option>
+                <option value="Corriente">Corriente</option>
+              </select>
+            </div>
+            <button id="abrir-cuenta" type="submit" class="btn-primario" disabled>Abrir cuenta</button>
+          </form>
+          <p id="apertura-mensaje" class="mt-2" role="status"></p>
+        </section>
+
         <!-- Lista de cuentas -->
         <p id="cuentas-mensaje" role="status"></p>
         <section id="lista-cuentas" class="grid gap-6 lg:grid-cols-2" aria-label="Cuentas del usuario">
@@ -187,7 +203,7 @@
     </div>
 
   </div>
-<script type="module" src="../src/modules/cuentas/listado.js"></script>
+<script type="module" src="../src/modules/cuentas/apertura.js"></script>
 </body>
 
 </html>

@@ -1,15 +1,64 @@
 const urlCuentas = "http://localhost:3000/accounts";
+const urlUsuarios = "http://localhost:3000/users";
 
-export async function obtenerCuentasDelUsuario(usuarioId) {
+async function consultarCuentas() {
     const respuesta = await fetch(urlCuentas);
 
     if (!respuesta.ok) {
         throw new Error(`No se pudieron consultar las cuentas (${respuesta.status}).`);
     }
 
-    const cuentas = await respuesta.json();
+    return respuesta.json();
+}
 
-    return cuentas.filter(
-        (cuenta) => String(cuenta.userId) === String(usuarioId)
-    );
+export async function obtenerCuentasDelUsuario(usuarioId) {
+    const cuentas = await consultarCuentas();
+    return cuentas.filter((cuenta) => String(cuenta.userId) === String(usuarioId));
+}
+
+function generarNumeroDisponible(cuentas) {
+    const numerosUsados = new Set(cuentas.map((cuenta) => String(cuenta.numero)));
+
+    for (let intento = 0; intento < 20; intento++) {
+        const aleatorio = crypto.getRandomValues(new Uint32Array(1))[0];
+        const numero = String(aleatorio % 100000000).padStart(8, "0");
+
+        if (!numerosUsados.has(numero)) return numero;
+    }
+
+    throw new Error("No se pudo asignar un número disponible. Intenta de nuevo.");
+}
+
+export async function abrirCuenta(usuarioId, tipo) {
+    if (!usuarioId || !["Ahorros", "Corriente"].includes(tipo)) {
+        throw new Error("Revisa la sesión y el tipo de cuenta.");
+    }
+
+    // La sesión guarda texto. Conservamos el tipo de id que usa JSON Server.
+    const titular = await fetch(`${urlUsuarios}/${encodeURIComponent(usuarioId)}`);
+    if (!titular.ok) {
+        throw new Error("No se pudo verificar el titular de la cuenta.");
+    }
+
+    const usuario = await titular.json();
+    const cuentas = await consultarCuentas();
+    const cuenta = {
+        userId: usuario.id,
+        tipo,
+        numero: generarNumeroDisponible(cuentas),
+        saldo: 0,
+        bloqueada: false
+    };
+
+    const respuesta = await fetch(urlCuentas, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(cuenta)
+    });
+
+    if (!respuesta.ok) {
+        throw new Error(`No se pudo abrir la cuenta (${respuesta.status}).`);
+    }
+
+    return respuesta.json();
 }

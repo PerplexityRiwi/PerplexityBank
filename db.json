@@ -26,6 +26,14 @@
       "numero": "00010002",
       "saldo": 90000,
       "bloqueada": false
+    },
+    {
+      "userId": 1,
+      "tipo": "Corriente",
+      "numero": "05993990",
+      "saldo": 0,
+      "bloqueada": false,
+      "id": 3
     }
   ],
   "transactions": []

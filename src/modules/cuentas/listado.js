@@ -11,7 +11,7 @@ const moneda = new Intl.NumberFormat("es-CO", {
     currency: "COP"
 });
 
-async function cargarCuentas() {
+export async function cargarCuentas() {
     saldoTotal.textContent = "—";
     const usuarioId = obtenerSesion();
 
@@ -24,6 +24,7 @@ async function cargarCuentas() {
 
     try {
         const cuentas = await obtenerCuentasDelUsuario(usuarioId);
+        const tarjetas = document.createDocumentFragment();
         let total = 0;
 
         for (const cuenta of cuentas) {
@@ -43,10 +44,11 @@ async function cargarCuentas() {
             distintivo.classList.toggle("estado-activo", !cuenta.bloqueada);
             tarjeta.querySelector('[data-field="estado-detalle"]').textContent = estado;
 
-            lista.append(tarjeta);
+            tarjetas.append(tarjeta);
             total += Number(cuenta.saldo);
         }
 
+        lista.replaceChildren(tarjetas);
         saldoTotal.textContent = moneda.format(total);
         mensaje.textContent = cuentas.length === 0 ? "Aún no tienes cuentas." : "";
     } catch (error) {
@@ -54,5 +56,3 @@ async function cargarCuentas() {
         mensaje.textContent = "No se pudieron cargar las cuentas.";
     }
 }
-
-cargarCuentas();

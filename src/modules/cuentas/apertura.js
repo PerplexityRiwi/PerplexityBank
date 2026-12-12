@@ -22,7 +22,8 @@ async function registrarApertura(evento) {
 
     try {
         const cuenta = await abrirCuenta(usuarioId, tipoCuenta.value);
-        mensaje.textContent = `Cuenta de tipo ${cuenta.tipo} abierta. Tu número es ${cuenta.numero}.`;
+        const fecha = new Date(cuenta.fechaApertura).toLocaleDateString("es-CO", { timeZone: "America/Bogota" });
+        mensaje.textContent = `Tu cuenta de tipo ${cuenta.tipo} se abrió el ${fecha}. Tu número es ${cuenta.numero}.`;
         formulario.reset();
         await cargarCuentas();
     } catch (error) {

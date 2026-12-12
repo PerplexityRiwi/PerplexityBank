@@ -45,6 +45,7 @@ export async function abrirCuenta(usuarioId, tipo) {
     const cuenta = {
         userId: usuario.id,
         tipo,
+        fechaApertura: new Date().toISOString(),
         numero: generarNumeroDisponible(cuentas),
         saldo: 0,
         bloqueada: false

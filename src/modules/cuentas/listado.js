@@ -33,6 +33,9 @@ export async function cargarCuentas() {
 
             tarjeta.querySelector('[data-field="titulo"]').textContent =
                 `Cuenta ${cuenta.tipo.toLowerCase()}`;
+            tarjeta.querySelector('[data-field="fecha-apertura-ahorros"]').textContent = cuenta.fechaApertura
+                ? new Date(cuenta.fechaApertura).toLocaleDateString("es-CO", { timeZone: "America/Bogota" })
+                : "—";
             tarjeta.querySelector('[data-field="numero"]').textContent =
                 `No. ${cuenta.numero}`;
             tarjeta.querySelector('[data-field="saldo"]').textContent =

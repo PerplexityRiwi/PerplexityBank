@@ -31,6 +31,9 @@ export async function cargarCuentas() {
             const tarjeta = plantilla.content.cloneNode(true);
             const estado = cuenta.bloqueada ? "Bloqueada" : "Activa";
 
+            // Marcar la tarjeta con el id de la cuenta para detalle.js
+            tarjeta.querySelector("article").dataset.accountId = cuenta.id;
+
             tarjeta.querySelector('[data-field="titulo"]').textContent =
                 `Cuenta ${cuenta.tipo.toLowerCase()}`;
             tarjeta.querySelector('[data-field="fecha-apertura-ahorros"]').textContent = cuenta.fechaApertura

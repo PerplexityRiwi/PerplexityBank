@@ -177,6 +177,14 @@
   .tabla-movimientos tbody tr:hover {
     @apply bg-superficie;
   }
+
+  /* Panel de movimientos inline (detalle de cuenta) */
+  .movimientos-panel {
+    @apply transition-all duration-200;
+  }
+  .movimiento-fila {
+    @apply transition-colors hover:bg-tinta/[0.03];
+  }
 }
 
 /* ============ 4. Ajustes propios ============ */

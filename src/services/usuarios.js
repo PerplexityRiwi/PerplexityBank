@@ -1,5 +1,15 @@
 const urlUsuarios = "http://localhost:3000/users";
 
+export async function obtenerUsuarioPorId(usuarioId) {
+    const respuesta = await fetch(`${urlUsuarios}/${encodeURIComponent(usuarioId)}`);
+
+    if (!respuesta.ok) {
+        throw new Error(`JSON Server respondió con ${respuesta.status}`);
+    }
+
+    return respuesta.json();
+}
+
 export async function validarCredenciales(correo, contrasena) {
     const respuesta = await fetch(urlUsuarios);
 

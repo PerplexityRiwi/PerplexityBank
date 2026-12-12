@@ -26,6 +26,23 @@
       "numero": "00010002",
       "saldo": 90000,
       "bloqueada": false
+    },
+    {
+      "userId": 1,
+      "tipo": "Corriente",
+      "numero": "05993990",
+      "saldo": 0,
+      "bloqueada": false,
+      "id": 3
+    },
+    {
+      "userId": 1,
+      "tipo": "Ahorros",
+      "fechaApertura": "2026-12-12T00:19:26.174Z",
+      "numero": "55145614",
+      "saldo": 0,
+      "bloqueada": false,
+      "id": 4
     }
   ],
   "transactions": []

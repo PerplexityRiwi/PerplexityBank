@@ -186,7 +186,34 @@
                   <path d="M5 12h14M12 5l7 7-7 7" />
                 </svg>
               </a>
-              <a href="./historial.html" class="btn-secundario min-h-[44px] px-4 text-base">Ver movimientos</a>
+              <button type="button" class="btn-secundario min-h-[44px] px-4 text-base" data-action="ver-movimientos">
+                Ver movimientos
+                <svg class="h-4 w-4 shrink-0 transition-transform duration-200" data-icon="chevron" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Seccion expandible de movimientos -->
+            <div class="movimientos-panel hidden mt-6" data-panel="movimientos">
+              <div class="border-t-2 border-neutro-300 pt-4">
+                <h3 class="text-sm font-bold uppercase tracking-[0.08em] text-neutro-700 mb-3">Ultimos movimientos</h3>
+                <p data-field="movimientos-mensaje" class="text-sm text-neutro-600" role="status"></p>
+                <div data-field="movimientos-lista" class="flex flex-col gap-2"></div>
+
+                <!-- Paginacion -->
+                <div data-field="movimientos-paginacion" class="hidden mt-4 flex items-center justify-between text-sm">
+                  <button type="button" data-action="pagina-anterior" class="btn-secundario px-3 py-1 text-xs" disabled>
+                    Anterior
+                  </button>
+                  <span data-field="pagina-info" class="text-neutro-600">1 / 1</span>
+                  <button type="button" data-action="pagina-siguiente" class="btn-secundario px-3 py-1 text-xs" disabled>
+                    Siguiente
+                  </button>
+                </div>
+              </div>
             </div>
           </article>
         </template>
@@ -205,7 +232,8 @@
   </div>
 <script type="module" src="../src/modules/cuentas/apertura.js"></script>
   <script type="module" src="../src/modules/auth/proteger-ruta.js"></script>
-<script type="module" src="../src/modules/cuentas/listado.js"></script>
+  <script type="module" src="../src/modules/cuentas/listado.js"></script>
+  <script type="module" src="../src/modules/cuentas/detalle.js"></script>
 </body>
 
 </html>

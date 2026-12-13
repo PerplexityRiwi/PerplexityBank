@@ -1,49 +1,220 @@
 {
-  "users": [
-    {
-      "nombre": "Juan Daniel Ortiz",
-      "documento": "12345678",
-      "fechaNacimiento": "2020-12-13",
-      "correo": "holi@gmail.com",
-      "telefono": "300 1234567",
-      "contrasena": "123456789",
-      "id": 1
-    }
-  ],
-  "accounts": [
-    {
-      "id": 1,
-      "userId": 1,
-      "tipo": "Ahorros",
-      "numero": "00010001",
-      "saldo": 50000,
-      "bloqueada": false
-    },
-    {
-      "id": 2,
-      "userId": 2,
-      "tipo": "Corriente",
-      "numero": "00010002",
-      "saldo": 90000,
-      "bloqueada": false
-    },
-    {
-      "userId": 1,
-      "tipo": "Corriente",
-      "numero": "05993990",
-      "saldo": 0,
-      "bloqueada": false,
-      "id": 3
-    },
-    {
-      "userId": 1,
-      "tipo": "Ahorros",
-      "fechaApertura": "2026-12-12T00:19:26.174Z",
-      "numero": "55145614",
-      "saldo": 0,
-      "bloqueada": false,
-      "id": 4
-    }
-  ],
-  "transactions": []
-}
+    "users": [
+      {
+        "nombre": "Juan Daniel Ortiz",
+        "documento": "12345678",
+        "fechaNacimiento": "2020-12-13",
+        "correo": "holi@gmail.com",
+        "telefono": "300 1234567",
+        "contrasena": "123456789",
+        "id": 1
+      }
+    ],
+    "accounts": [
+      {
+        "id": 1,
+        "userId": 1,
+        "tipo": "Ahorros",
+        "numero": "00010001",
+        "saldo": 920000,
+        "bloqueada": false
+      },
+      {
+        "id": 2,
+        "userId": 2,
+        "tipo": "Corriente",
+        "numero": "00010002",
+        "saldo": 90000,
+        "bloqueada": false
+      },
+      {
+        "userId": 1,
+        "tipo": "Corriente",
+        "numero": "05993990",
+        "saldo": 405000,
+        "bloqueada": false,
+        "id": 3
+      },
+      {
+        "userId": 1,
+        "tipo": "Ahorros",
+        "fechaApertura": "2026-12-12T00:19:26.174Z",
+        "numero": "55145614",
+        "saldo": 0,
+        "bloqueada": false,
+        "id": 4
+      }
+    ],
+    "transactions": [
+      {
+        "id": 1,
+        "accountId": 1,
+        "type": "deposito",
+        "amount": 500000,
+        "description": "Deposito inicial",
+        "targetAccount": null,
+        "balanceAfter": 500000,
+        "date": "2026-11-01T08:00:00.000Z"
+      },
+      {
+        "id": 2,
+        "accountId": 1,
+        "type": "deposito",
+        "amount": 200000,
+        "description": "Consignacion nomina",
+        "targetAccount": null,
+        "balanceAfter": 700000,
+        "date": "2026-11-05T10:30:00.000Z"
+      },
+      {
+        "id": 3,
+        "accountId": 1,
+        "type": "retiro",
+        "amount": 150000,
+        "description": "Retiro cajero",
+        "targetAccount": null,
+        "balanceAfter": 550000,
+        "date": "2026-11-08T14:15:00.000Z"
+      },
+      {
+        "id": 4,
+        "accountId": 1,
+        "type": "transferencia_envio",
+        "amount": 100000,
+        "description": "Transferencia a cuenta corriente",
+        "targetAccount": "05993990",
+        "balanceAfter": 450000,
+        "date": "2026-11-10T09:00:00.000Z"
+      },
+      {
+        "id": 5,
+        "accountId": 3,
+        "type": "transferencia_recepcion",
+        "amount": 100000,
+        "description": "Transferencia desde cuenta de ahorros",
+        "targetAccount": "00010001",
+        "balanceAfter": 100000,
+        "date": "2026-11-10T09:00:00.000Z"
+      },
+      {
+        "id": 6,
+        "accountId": 1,
+        "type": "deposito",
+        "amount": 300000,
+        "description": "Abono extraordinario",
+        "targetAccount": null,
+        "balanceAfter": 750000,
+        "date": "2026-11-15T11:00:00.000Z"
+      },
+      {
+        "id": 7,
+        "accountId": 1,
+        "type": "retiro",
+        "amount": 80000,
+        "description": "Pago servicios publicos",
+        "targetAccount": null,
+        "balanceAfter": 670000,
+        "date": "2026-11-18T16:45:00.000Z"
+      },
+      {
+        "id": 8,
+        "accountId": 3,
+        "type": "deposito",
+        "amount": 250000,
+        "description": "Deposito efectivo",
+        "targetAccount": null,
+        "balanceAfter": 350000,
+        "date": "2026-11-12T08:30:00.000Z"
+      },
+      {
+        "id": 9,
+        "accountId": 3,
+        "type": "retiro",
+        "amount": 50000,
+        "description": "Compra en tienda",
+        "targetAccount": null,
+        "balanceAfter": 300000,
+        "date": "2026-11-20T13:20:00.000Z"
+      },
+      {
+        "id": 10,
+        "accountId": 3,
+        "type": "transferencia_envio",
+        "amount": 75000,
+        "description": "Pago a tercero",
+        "targetAccount": "00010002",
+        "balanceAfter": 225000,
+        "date": "2026-11-22T10:10:00.000Z"
+      },
+      {
+        "id": 11,
+        "accountId": 1,
+        "type": "deposito",
+        "amount": 180000,
+        "description": "Devolucion compra",
+        "targetAccount": null,
+        "balanceAfter": 850000,
+        "date": "2026-11-25T09:30:00.000Z"
+      },
+      {
+        "id": 12,
+        "accountId": 1,
+        "type": "retiro",
+        "amount": 200000,
+        "description": "Retiro sucursal",
+        "targetAccount": null,
+        "balanceAfter": 650000,
+        "date": "2026-11-28T15:00:00.000Z"
+      },
+      {
+        "id": 13,
+        "accountId": 1,
+        "type": "transferencia_envio",
+        "amount": 120000,
+        "description": "Pago arriendo",
+        "targetAccount": "00010002",
+        "balanceAfter": 530000,
+        "date": "2026-12-01T08:00:00.000Z"
+      },
+      {
+        "id": 14,
+        "accountId": 1,
+        "type": "deposito",
+        "amount": 400000,
+        "description": "Consignacion nomina diciembre",
+        "targetAccount": null,
+        "balanceAfter": 930000,
+        "date": "2026-12-05T10:00:00.000Z"
+      },
+      {
+        "id": 15,
+        "accountId": 1,
+        "type": "retiro",
+        "amount": 60000,
+        "description": "Pago internet",
+        "targetAccount": null,
+        "balanceAfter": 870000,
+        "date": "2026-12-08T14:30:00.000Z"
+      },
+      {
+        "id": 16,
+        "accountId": 3,
+        "type": "deposito",
+        "amount": 180000,
+        "description": "Transferencia recibida",
+        "targetAccount": null,
+        "balanceAfter": 405000,
+        "date": "2026-12-03T11:45:00.000Z"
+      },
+      {
+        "id": 17,
+        "accountId": 1,
+        "type": "transferencia_recepcion",
+        "amount": 50000,
+        "description": "Devolucion prestamo",
+        "targetAccount": "05993990",
+        "balanceAfter": 920000,
+        "date": "2026-12-10T09:15:00.000Z"
+      }
+    ]
+  }

@@ -74,9 +74,46 @@ La navegacion (sidebar + header + overlay) se repite identica en todas las pagin
 | `[data-field="fecha-apertura-ahorros"]`, `[data-field="fecha-apertura-corriente"]` | texto | Fecha de apertura. |
 | `.estado-activo` | badge | Estado visual de la cuenta. |
 
+## pages/operaciones.html · Operaciones (PERP-19, PERP-20, PERP-21)
+
+Tres operaciones con tabs: Deposito, Retiro y Transferencia. Solo un panel visible a la vez. Sidebar con `nav-activo` en Operaciones.
+
+**Mecanica de tabs:** los botones `[role="tab"]` tienen `data-tab` (`deposito`, `retiro`, `transferencia`). JS agrega `operacion-tab-activo` al tab activo, pone `aria-selected="true"` y muestra el panel con id `panel-{tab}` (oculta los demas con `hidden`).
+
+| Selector | Evento / dato | Finalidad |
+|---|---|---|
+| `#tab-deposito`, `#tab-retiro`, `#tab-transferencia` | `click` | Cambiar de operacion. Agregar `operacion-tab-activo`, `aria-selected`, mostrar/ocultar paneles. |
+| `#panel-deposito`, `#panel-retiro`, `#panel-transferencia` | contenedor | Panel visible segun el tab activo. |
+| `#form-deposito` | `submit` | Validar cuenta y monto, crear transaccion tipo deposito en JSON Server. |
+| `#deposito-cuenta` | `change` | Selecciona la cuenta destino. Actualiza el resumen lateral. |
+| `#deposito-monto` | `input` | Monto a depositar (min $1.000). Actualiza el resumen lateral. |
+| `#deposito-descripcion` | valor | Descripcion opcional (max 100 chars). |
+| `[data-field="resumen-cuenta-deposito"]` | texto | Nombre de la cuenta seleccionada en el resumen. |
+| `[data-field="resumen-monto-deposito"]` | texto | Monto formateado en el resumen. |
+| `[data-field="resumen-saldo-deposito"]` | texto | Saldo actual de la cuenta seleccionada. |
+| `[data-field="resumen-saldo-nuevo-deposito"]` | texto | Saldo proyectado tras deposito. |
+| `#form-retiro` | `submit` | Validar cuenta, monto y saldo suficiente. Crear transaccion tipo retiro. |
+| `#retiro-cuenta` | `change` | Selecciona la cuenta origen (muestra saldo disponible). |
+| `#retiro-monto` | `input` | Monto a retirar (min $10.000, multiplos de $10.000). |
+| `[data-field="resumen-cuenta-retiro"]` | texto | Cuenta seleccionada en el resumen. |
+| `[data-field="resumen-monto-retiro"]` | texto | Monto del retiro. |
+| `[data-field="resumen-saldo-retiro"]` | texto | Saldo actual. |
+| `[data-field="resumen-saldo-nuevo-retiro"]` | texto | Saldo proyectado tras retiro. |
+| `#form-transferencia` | `submit` | Validar cuentas distintas, monto y saldo. Crear dos transacciones (debito + credito). |
+| `#transferencia-origen` | `change` | Cuenta de donde salen los fondos. |
+| `#transferencia-destino` | `change` | Cuenta que recibe los fondos. No puede ser igual a origen. |
+| `#transferencia-monto` | `input` | Monto a transferir (min $1.000). |
+| `#transferencia-descripcion` | valor | Descripcion opcional. |
+| `[data-field="resumen-origen-transferencia"]` | texto | Cuenta origen en el resumen. |
+| `[data-field="resumen-destino-transferencia"]` | texto | Cuenta destino en el resumen. |
+| `[data-field="resumen-monto-transferencia"]` | texto | Monto de la transferencia. |
+| `[data-field="resumen-saldo-origen-transferencia"]` | texto | Saldo proyectado de la cuenta origen. |
+| `[data-field="resumen-saldo-destino-transferencia"]` | texto | Saldo proyectado de la cuenta destino. |
+
+Validaciones que JS debe hacer: campos requeridos, monto minimo por operacion, retiros en multiplos de $10.000, cuenta origen distinta a destino en transferencia, saldo suficiente para retiro y transferencia. Confirmacion con SweetAlert2 antes de ejecutar, mensaje de exito/error tras completar.
+
 ## Aun sin vista (etapas siguientes)
 
 - **Sesion y proteccion de rutas (PERP-14):** cada pagina privada cargara un modulo que revise la sesion antes de pintar y, si no hay, redirija a `index.html`.
-- **Operaciones (PERP-19, PERP-20, PERP-21):** depositos, retiros y transferencias entre cuentas.
 - **Historial (PERP-22, PERP-23):** tabla completa de movimientos con filtros.
 - **Perfil (PERP-24, PERP-25):** datos personales, cambio de contrasena y cierre de sesion con confirmacion.

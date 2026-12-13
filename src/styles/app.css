@@ -177,6 +177,37 @@
   .tabla-movimientos tbody tr:hover {
     @apply bg-superficie;
   }
+
+  /* Tabs de operaciones */
+  .operacion-tabs {
+    @apply flex gap-0 border-b-2 border-tinta/10 mb-6;
+  }
+  .operacion-tab {
+    @apply flex items-center gap-2 px-4 py-3 text-sm font-bold uppercase tracking-wider text-neutro-700 transition-colors hover:text-tinta border-b-2 border-transparent -mb-[2px];
+  }
+  .operacion-tab-activo {
+    @apply text-tinta border-acento;
+  }
+
+  /* Panel de operacion (contenido bajo los tabs) */
+  .operacion-panel {
+    @apply mt-0;
+  }
+
+  /* Contenedor de formulario + resumen */
+  .operacion-contenedor {
+    @apply grid gap-6 lg:grid-cols-[1fr_320px] lg:items-start;
+  }
+
+  /* Formulario de operacion */
+  .operacion-formulario {
+    @apply border-2 border-tinta/10 bg-superficie p-6;
+  }
+
+  /* Resumen lateral de operacion */
+  .operacion-resumen {
+    @apply border-2 border-tinta/10 bg-superficie p-6;
+  }
 }
 
 /* ============ 4. Ajustes propios ============ */

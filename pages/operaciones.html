@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,8 +12,11 @@
   <link rel="stylesheet" href="../assets/css/app.css">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
+
 <body hidden>
-  <a href="#contenido-principal" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-fondo focus:px-4 focus:py-2">Ir al contenido</a>
+  <a href="#contenido-principal"
+    class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-fondo focus:px-4 focus:py-2">Ir
+    al contenido</a>
 
   <div class="layout-app">
 
@@ -21,36 +25,63 @@
       <div class="flex items-center justify-between px-5 pt-5 lg:px-6 lg:pt-6">
         <a href="./dashboard.html" class="marca text-fondo">REVOLUT</a>
         <button id="sidebar-cerrar" class="lg:hidden p-1 text-fondo/70 hover:text-fondo" aria-label="Cerrar menu">
-          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
         </button>
       </div>
 
       <nav class="mt-8 flex flex-1 flex-col gap-1 px-3 lg:px-4">
         <a href="./dashboard.html" class="nav-enlace">
-          <svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          <svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" />
+            <rect x="14" y="3" width="7" height="7" />
+            <rect x="3" y="14" width="7" height="7" />
+            <rect x="14" y="14" width="7" height="7" />
+          </svg>
           Inicio
         </a>
         <a href="./cuentas.html" class="nav-enlace">
-          <svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="0"/><path d="M2 10h20"/></svg>
+          <svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="0" />
+            <path d="M2 10h20" />
+          </svg>
           Cuentas
         </a>
         <a href="./operaciones.html" class="nav-enlace nav-activo" aria-current="page">
-          <svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+          <svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
           Operaciones
         </a>
         <a href="./historial.html" class="nav-enlace">
-          <svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
           Historial
         </a>
         <a href="./perfil.html" class="nav-enlace">
-          <svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
           Perfil
         </a>
       </nav>
 
       <div class="px-3 pb-5 lg:px-4 lg:pb-6">
         <button data-action="cerrar-sesion" class="nav-enlace w-full text-acento-400 hover:bg-acento/10">
-          <svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+          <svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
+          </svg>
           Cerrar sesion
         </button>
       </div>
@@ -65,13 +96,17 @@
       <!-- Header superior -->
       <header class="header-app">
         <button id="sidebar-abrir" class="lg:hidden p-1 text-tinta hover:text-acento" aria-label="Abrir menu">
-          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12h18M3 6h18M3 18h18" />
+          </svg>
         </button>
         <div class="hidden lg:block">
           <h1 class="text-lg font-extrabold tracking-tight">Operaciones</h1>
         </div>
         <div class="ml-auto flex items-center gap-4">
-          <p class="text-sm text-neutro-700">Hola, <span data-field="nombre-usuario" class="font-semibold text-tinta">Usuario</span></p>
+          <p class="text-sm text-neutro-700">Hola, <span data-field="nombre-usuario"
+              class="font-semibold text-tinta">Usuario</span></p>
         </div>
       </header>
 
@@ -88,20 +123,38 @@
 
         <!-- Tabs de operacion -->
         <div class="operacion-tabs" role="tablist" aria-label="Tipo de operacion">
-          <button id="tab-deposito" class="operacion-tab operacion-tab-activo" role="tab" aria-selected="true" aria-controls="panel-deposito" data-tab="deposito">
-            <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          <button id="tab-deposito" class="operacion-tab operacion-tab-activo" role="tab" aria-selected="true"
+            aria-controls="panel-deposito" data-tab="deposito">
+            <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12l7 7 7-7" />
+            </svg>
             Deposito
           </button>
-          <button id="tab-retiro" class="operacion-tab" role="tab" aria-selected="false" aria-controls="panel-retiro" data-tab="retiro">
-            <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          <button id="tab-retiro" class="operacion-tab" role="tab" aria-selected="false" aria-controls="panel-retiro"
+            data-tab="retiro">
+            <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 19V5M5 12l7-7 7 7" />
+            </svg>
             Retiro
           </button>
-          <button id="tab-transferencia" class="operacion-tab" role="tab" aria-selected="false" aria-controls="panel-transferencia" data-tab="transferencia">
-            <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7M12 19l-7-7"/></svg>
+          <button id="tab-transferencia" class="operacion-tab" role="tab" aria-selected="false"
+            aria-controls="panel-transferencia" data-tab="transferencia">
+            <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7M12 19l-7-7" />
+            </svg>
             Transferencia
           </button>
-          <button id="tab-terceros" class="operacion-tab" role="tab" aria-selected="false" aria-controls="panel-terceros" data-tab="terceros">
-            <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <button id="tab-terceros" class="operacion-tab" role="tab" aria-selected="false"
+            aria-controls="panel-terceros" data-tab="terceros">
+            <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
             A terceros
           </button>
         </div>
@@ -116,19 +169,21 @@
               <form id="form-deposito" class="mt-6 flex flex-col gap-5" novalidate>
                 <div>
                   <label for="deposito-cuenta" class="campo-etiqueta">Cuenta destino</label>
-                  <select id="deposito-cuenta" name="cuenta" class="campo-control" required aria-describedby="deposito-cuenta-error">
+                  <select id="deposito-cuenta" name="cuenta" class="campo-control" required
+                    aria-describedby="deposito-cuenta-error">
                     <option value="">Selecciona una cuenta</option>
-                    <option value="4582">Ahorros **** 4582</option>
-                    <option value="7891">Corriente **** 7891</option>
                   </select>
+                  <p id="deposito-mensaje" role="status"></p>
                   <p id="deposito-cuenta-error" class="campo-error" hidden></p>
                 </div>
 
                 <div>
                   <label for="deposito-monto" class="campo-etiqueta">Monto a depositar</label>
                   <div class="relative">
-                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-lg font-semibold text-neutro-600">$</span>
-                    <input id="deposito-monto" name="monto" type="number" min="1000" step="1000" class="campo-control pl-8" placeholder="0" required aria-describedby="deposito-monto-error">
+                    <span
+                      class="absolute left-3 top-1/2 -translate-y-1/2 text-lg font-semibold text-neutro-600">$</span>
+                    <input id="deposito-monto" name="monto" type="number" min="1000" step="1000"
+                      class="campo-control pl-8" placeholder="0" required aria-describedby="deposito-monto-error">
                   </div>
                   <p id="deposito-monto-error" class="campo-error" hidden></p>
                   <p class="mt-1 text-xs text-neutro-600">Monto minimo: $1.000</p>
@@ -136,12 +191,16 @@
 
                 <div>
                   <label for="deposito-descripcion" class="campo-etiqueta">Descripcion (opcional)</label>
-                  <input id="deposito-descripcion" name="descripcion" type="text" class="campo-control" placeholder="Ej: Ahorro mensual" maxlength="100">
+                  <input id="deposito-descripcion" name="descripcion" type="text" class="campo-control"
+                    placeholder="Ej: Ahorro mensual" maxlength="100">
                 </div>
 
                 <button id="deposito-enviar" type="submit" class="btn-primario mt-2 w-full">
                   Confirmar deposito
-                  <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
                 </button>
               </form>
             </div>
@@ -186,7 +245,8 @@
               <form id="form-retiro" class="mt-6 flex flex-col gap-5" novalidate>
                 <div>
                   <label for="retiro-cuenta" class="campo-etiqueta">Cuenta origen</label>
-                  <select id="retiro-cuenta" name="cuenta" class="campo-control" required aria-describedby="retiro-cuenta-error">
+                  <select id="retiro-cuenta" name="cuenta" class="campo-control" required
+                    aria-describedby="retiro-cuenta-error">
                     <option value="">Selecciona una cuenta</option>
                   </select>
                   <p id="retiro-cuenta-error" class="campo-error" hidden></p>
@@ -195,8 +255,10 @@
                 <div>
                   <label for="retiro-monto" class="campo-etiqueta">Monto a retirar</label>
                   <div class="relative">
-                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-lg font-semibold text-neutro-600">$</span>
-                    <input id="retiro-monto" name="monto" type="number" min="10000" step="10000" class="campo-control pl-8" placeholder="0" required aria-describedby="retiro-monto-error">
+                    <span
+                      class="absolute left-3 top-1/2 -translate-y-1/2 text-lg font-semibold text-neutro-600">$</span>
+                    <input id="retiro-monto" name="monto" type="number" min="10000" step="10000"
+                      class="campo-control pl-8" placeholder="0" required aria-describedby="retiro-monto-error">
                   </div>
                   <p id="retiro-monto-error" class="campo-error" hidden></p>
                   <p class="mt-1 text-xs text-neutro-600">Monto minimo: $10.000 · Multiplos de $10.000</p>
@@ -204,7 +266,10 @@
 
                 <button id="retiro-enviar" type="submit" class="btn-primario mt-2 w-full">
                   Confirmar retiro
-                  <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
                 </button>
               </form>
             </div>
@@ -239,7 +304,8 @@
         </div>
 
         <!-- ===== PANEL: TRANSFERENCIA ===== -->
-        <div id="panel-transferencia" class="operacion-panel" role="tabpanel" aria-labelledby="tab-transferencia" hidden>
+        <div id="panel-transferencia" class="operacion-panel" role="tabpanel" aria-labelledby="tab-transferencia"
+          hidden>
           <div class="operacion-contenedor">
             <div class="operacion-formulario">
               <h3 class="text-xl font-extrabold tracking-tight">Transferir entre cuentas</h3>
@@ -249,7 +315,8 @@
               <form id="form-transferencia" class="mt-6 flex flex-col gap-5" novalidate>
                 <div>
                   <label for="transferencia-origen" class="campo-etiqueta">Cuenta origen</label>
-                  <select id="transferencia-origen" name="cuenta-origen" class="campo-control" required aria-describedby="transferencia-origen-error">
+                  <select id="transferencia-origen" name="cuenta-origen" class="campo-control" required
+                    aria-describedby="transferencia-origen-error">
                     <option value="">Selecciona la cuenta de origen</option>
                   </select>
                   <p id="transferencia-origen-error" class="campo-error" hidden></p>
@@ -257,7 +324,8 @@
 
                 <div>
                   <label for="transferencia-destino" class="campo-etiqueta">Cuenta destino</label>
-                  <select id="transferencia-destino" name="cuenta-destino" class="campo-control" required aria-describedby="transferencia-destino-error">
+                  <select id="transferencia-destino" name="cuenta-destino" class="campo-control" required
+                    aria-describedby="transferencia-destino-error">
                     <option value="">Selecciona la cuenta de destino</option>
                   </select>
                   <p id="transferencia-destino-error" class="campo-error" hidden></p>
@@ -266,8 +334,10 @@
                 <div>
                   <label for="transferencia-monto" class="campo-etiqueta">Monto a transferir</label>
                   <div class="relative">
-                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-lg font-semibold text-neutro-600">$</span>
-                    <input id="transferencia-monto" name="monto" type="number" min="1000" step="1000" class="campo-control pl-8" placeholder="0" required aria-describedby="transferencia-monto-error">
+                    <span
+                      class="absolute left-3 top-1/2 -translate-y-1/2 text-lg font-semibold text-neutro-600">$</span>
+                    <input id="transferencia-monto" name="monto" type="number" min="1000" step="1000"
+                      class="campo-control pl-8" placeholder="0" required aria-describedby="transferencia-monto-error">
                   </div>
                   <p id="transferencia-monto-error" class="campo-error" hidden></p>
                   <p class="mt-1 text-xs text-neutro-600">Monto minimo: $1.000</p>
@@ -275,12 +345,16 @@
 
                 <div>
                   <label for="transferencia-descripcion" class="campo-etiqueta">Descripcion (opcional)</label>
-                  <input id="transferencia-descripcion" name="descripcion" type="text" class="campo-control" placeholder="Ej: Pago de arriendo" maxlength="100">
+                  <input id="transferencia-descripcion" name="descripcion" type="text" class="campo-control"
+                    placeholder="Ej: Pago de arriendo" maxlength="100">
                 </div>
 
                 <button id="transferencia-enviar" type="submit" class="btn-primario mt-2 w-full">
                   Confirmar transferencia
-                  <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
                 </button>
               </form>
             </div>
@@ -307,11 +381,13 @@
                 </div>
                 <div class="border-t-2 border-tinta/10 pt-3 flex justify-between">
                   <dt class="text-neutro-600">Saldo origen despues</dt>
-                  <dd class="font-extrabold text-acento-700" data-field="resumen-saldo-origen-transferencia">&mdash;</dd>
+                  <dd class="font-extrabold text-acento-700" data-field="resumen-saldo-origen-transferencia">&mdash;
+                  </dd>
                 </div>
                 <div class="flex justify-between">
                   <dt class="text-neutro-600">Saldo destino despues</dt>
-                  <dd class="font-extrabold text-green-700" data-field="resumen-saldo-destino-transferencia">&mdash;</dd>
+                  <dd class="font-extrabold text-green-700" data-field="resumen-saldo-destino-transferencia">&mdash;
+                  </dd>
                 </div>
               </dl>
             </div>
@@ -336,7 +412,8 @@
                 <div>
                   <label for="terceros-numero-destino" class="campo-etiqueta">Numero de cuenta destino</label>
                   <div class="flex gap-2">
-                    <input id="terceros-numero-destino" name="numero-destino" type="text" class="campo-control flex-1" placeholder="Ej: 10045823" maxlength="20" required>
+                    <input id="terceros-numero-destino" name="numero-destino" type="text" class="campo-control flex-1"
+                      placeholder="Ej: 10045823" maxlength="20" required>
                     <button id="terceros-buscar" type="button" class="btn-secundario shrink-0">Verificar</button>
                   </div>
                   <p id="terceros-error-destino" class="campo-error hidden"></p>
@@ -346,22 +423,28 @@
                 <div>
                   <label for="terceros-monto" class="campo-etiqueta">Monto a transferir</label>
                   <div class="relative">
-                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-lg font-semibold text-neutro-600">$</span>
-                    <input id="terceros-monto" name="monto" type="number" min="1000" step="1000" class="campo-control pl-8" placeholder="0" required>
+                    <span
+                      class="absolute left-3 top-1/2 -translate-y-1/2 text-lg font-semibold text-neutro-600">$</span>
+                    <input id="terceros-monto" name="monto" type="number" min="1000" step="1000"
+                      class="campo-control pl-8" placeholder="0" required>
                   </div>
                   <p class="mt-1 text-xs text-neutro-600">Monto minimo: $1.000</p>
                 </div>
 
                 <div>
                   <label for="terceros-descripcion" class="campo-etiqueta">Descripcion (opcional)</label>
-                  <input id="terceros-descripcion" name="descripcion" type="text" class="campo-control" placeholder="Ej: Pago servicios" maxlength="100">
+                  <input id="terceros-descripcion" name="descripcion" type="text" class="campo-control"
+                    placeholder="Ej: Pago servicios" maxlength="100">
                 </div>
 
                 <p id="terceros-error-general" class="campo-error hidden"></p>
 
                 <button id="terceros-enviar" type="submit" class="btn-primario mt-2 w-full">
                   Transferir a terceros
-                  <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
                 </button>
               </form>
             </div>
@@ -406,5 +489,7 @@
   <script type="module" src="../src/modules/operaciones/transferencia.js"></script>
   <script type="module" src="../src/modules/operaciones/retiro.js"></script>
   <script type="module" src="../src/modules/operaciones/transferencia-terceros.js"></script>
+  <script type="module" src="../src/modules/operaciones/deposito.js"></script>
 </body>
+
 </html>

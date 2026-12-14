@@ -182,13 +182,12 @@
               <h3 class="text-xl font-extrabold tracking-tight">Retirar dinero</h3>
               <p class="mt-1 text-sm text-neutro-700">Retira fondos de una de tus cuentas.</p>
 
+              <p id="retiro-mensaje" class="mt-2 text-sm text-neutro-700" role="status"></p>
               <form id="form-retiro" class="mt-6 flex flex-col gap-5" novalidate>
                 <div>
                   <label for="retiro-cuenta" class="campo-etiqueta">Cuenta origen</label>
                   <select id="retiro-cuenta" name="cuenta" class="campo-control" required aria-describedby="retiro-cuenta-error">
                     <option value="">Selecciona una cuenta</option>
-                    <option value="4582">Ahorros **** 4582 — $ 2.450.000</option>
-                    <option value="7891">Corriente **** 7891 — $ 850.000</option>
                   </select>
                   <p id="retiro-cuenta-error" class="campo-error" hidden></p>
                 </div>
@@ -405,6 +404,7 @@
   <script type="module" src="../src/modules/auth/cerrar-sesion.js"></script>
   <script type="module" src="../src/modules/operaciones/bloqueo-cuentas.js"></script>
   <script type="module" src="../src/modules/operaciones/transferencia.js"></script>
+  <script type="module" src="../src/modules/operaciones/retiro.js"></script>
   <script type="module" src="../src/modules/operaciones/transferencia-terceros.js"></script>
 </body>
 </html>

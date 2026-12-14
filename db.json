@@ -1,9 +1,9 @@
 {
   "users": [
     {
-      "nombre": "Juan Daniel Ortiz",
+      "nombre": "Juan Daniel Ortiz Cadavid",
       "documento": "12345678",
-      "fechaNacimiento": "2020-12-13",
+      "fechaNacimiento": "2008-01-19",
       "correo": "holi@gmail.com",
       "telefono": "300 1234567",
       "contrasena": "123456789",
@@ -16,7 +16,7 @@
       "userId": 1,
       "tipo": "Ahorros",
       "numero": "00010001",
-      "saldo": 920000,
+      "saldo": 790000,
       "bloqueada": false
     },
     {
@@ -31,7 +31,7 @@
       "userId": 2,
       "tipo": "Corriente",
       "numero": "05993990",
-      "saldo": 405000,
+      "saldo": 415000,
       "bloqueada": false,
       "id": 3
     },
@@ -215,6 +215,36 @@
       "targetAccount": "05993990",
       "balanceAfter": 920000,
       "date": "2026-12-10T09:15:00.000Z"
+    },
+    {
+      "accountId": 2,
+      "type": "retiro",
+      "amount": 120000,
+      "description": "Retiro de cuenta propia",
+      "targetAccount": null,
+      "balanceAfter": 800000,
+      "date": "2026-12-14T22:19:00.354Z",
+      "id": 18
+    },
+    {
+      "accountId": 2,
+      "type": "transferencia_envio",
+      "amount": 10000,
+      "description": "Holi",
+      "targetAccount": "05993990",
+      "balanceAfter": 790000,
+      "date": "2026-12-14T22:22:58.775Z",
+      "id": 19
+    },
+    {
+      "accountId": 3,
+      "type": "transferencia_recepcion",
+      "amount": 10000,
+      "description": "Holi",
+      "targetAccount": "00010001",
+      "balanceAfter": 415000,
+      "date": "2026-12-14T22:22:58.775Z",
+      "id": 20
     }
   ]
 }

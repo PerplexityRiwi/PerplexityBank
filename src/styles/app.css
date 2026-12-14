@@ -208,6 +208,11 @@
   .operacion-resumen {
     @apply border-2 border-tinta/10 bg-superficie p-6;
   }
+
+  /* Filtros del historial */
+  .historial-filtros {
+    @apply border-2 border-tinta/10 bg-superficie p-5;
+  }
 }
 
 /* ============ 4. Ajustes propios ============ */

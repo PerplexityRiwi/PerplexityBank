@@ -83,7 +83,7 @@
           <h2 class="text-[1.75rem] font-extrabold leading-tight tracking-tight lg:text-[2.25rem]">
             Operaciones
           </h2>
-          <p class="mt-2 text-neutro-700">Realiza depositos, retiros y transferencias entre tus cuentas.</p>
+          <p class="mt-2 text-neutro-700">Realiza depositos, retiros y transferencias.</p>
         </section>
 
         <!-- Tabs de operacion -->
@@ -99,6 +99,10 @@
           <button id="tab-transferencia" class="operacion-tab" role="tab" aria-selected="false" aria-controls="panel-transferencia" data-tab="transferencia">
             <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7M12 19l-7-7"/></svg>
             Transferencia
+          </button>
+          <button id="tab-terceros" class="operacion-tab" role="tab" aria-selected="false" aria-controls="panel-terceros" data-tab="terceros">
+            <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            A terceros
           </button>
         </div>
 
@@ -314,6 +318,83 @@
           </div>
         </div>
 
+        <!-- ===== PANEL: TRANSFERENCIA A TERCEROS ===== -->
+        <div id="panel-terceros" class="operacion-panel" role="tabpanel" aria-labelledby="tab-terceros" hidden>
+          <div class="operacion-contenedor">
+            <div class="operacion-formulario">
+              <h3 class="text-xl font-extrabold tracking-tight">Transferir a terceros</h3>
+              <p class="mt-1 text-sm text-neutro-700">Envia dinero a la cuenta de otra persona.</p>
+
+              <form id="form-terceros" class="mt-6 flex flex-col gap-5" novalidate>
+                <div>
+                  <label for="terceros-origen" class="campo-etiqueta">Cuenta origen</label>
+                  <select id="terceros-origen" name="cuenta-origen" class="campo-control" required>
+                    <option value="">Selecciona una cuenta</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="terceros-numero-destino" class="campo-etiqueta">Numero de cuenta destino</label>
+                  <div class="flex gap-2">
+                    <input id="terceros-numero-destino" name="numero-destino" type="text" class="campo-control flex-1" placeholder="Ej: 10045823" maxlength="20" required>
+                    <button id="terceros-buscar" type="button" class="btn-secundario shrink-0">Verificar</button>
+                  </div>
+                  <p id="terceros-error-destino" class="campo-error hidden"></p>
+                  <div id="terceros-info-destino" class="hidden"></div>
+                </div>
+
+                <div>
+                  <label for="terceros-monto" class="campo-etiqueta">Monto a transferir</label>
+                  <div class="relative">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-lg font-semibold text-neutro-600">$</span>
+                    <input id="terceros-monto" name="monto" type="number" min="1000" step="1000" class="campo-control pl-8" placeholder="0" required>
+                  </div>
+                  <p class="mt-1 text-xs text-neutro-600">Monto minimo: $1.000</p>
+                </div>
+
+                <div>
+                  <label for="terceros-descripcion" class="campo-etiqueta">Descripcion (opcional)</label>
+                  <input id="terceros-descripcion" name="descripcion" type="text" class="campo-control" placeholder="Ej: Pago servicios" maxlength="100">
+                </div>
+
+                <p id="terceros-error-general" class="campo-error hidden"></p>
+
+                <button id="terceros-enviar" type="submit" class="btn-primario mt-2 w-full">
+                  Transferir a terceros
+                  <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                </button>
+              </form>
+            </div>
+
+            <!-- Resumen lateral -->
+            <div class="operacion-resumen">
+              <p class="text-xs font-semibold uppercase tracking-[0.1em] text-neutro-700">Resumen de la operacion</p>
+              <dl class="mt-4 flex flex-col gap-3 text-sm">
+                <div class="flex justify-between">
+                  <dt class="text-neutro-600">Tipo</dt>
+                  <dd class="font-semibold">A terceros</dd>
+                </div>
+                <div class="flex justify-between">
+                  <dt class="text-neutro-600">Origen</dt>
+                  <dd class="font-semibold" id="terceros-resumen-origen">Sin seleccionar</dd>
+                </div>
+                <div class="flex justify-between">
+                  <dt class="text-neutro-600">Destino</dt>
+                  <dd class="font-semibold" id="terceros-resumen-destino">Sin verificar</dd>
+                </div>
+                <div class="flex justify-between">
+                  <dt class="text-neutro-600">Monto</dt>
+                  <dd class="font-semibold" id="terceros-resumen-monto">$ 0</dd>
+                </div>
+                <div class="border-t-2 border-tinta/10 pt-3 flex justify-between">
+                  <dt class="text-neutro-600">Saldo despues</dt>
+                  <dd class="font-extrabold text-acento-700" id="terceros-resumen-saldo">&mdash;</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+
       </main>
     </div>
 
@@ -324,5 +405,6 @@
   <script type="module" src="../src/modules/operaciones/bloqueo-cuentas.js"></script>
   <script type="module" src="../src/modules/operaciones/transferencia.js"></script>
   <script type="module" src="../src/modules/operaciones/retiro.js"></script>
+  <script type="module" src="../src/modules/operaciones/transferencia-terceros.js"></script>
 </body>
 </html>

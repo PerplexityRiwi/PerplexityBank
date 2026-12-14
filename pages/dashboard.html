@@ -208,37 +208,12 @@
               <thead>
                 <tr>
                   <th class="text-left">Fecha</th>
-                  <th class="text-left">Descripcion</th>
+                  <th class="text-left">Descripción</th>
                   <th class="text-left">Cuenta</th>
                   <th class="text-right">Monto</th>
                 </tr>
               </thead>
-              <tbody id="movimientos-recientes">
-                <tr>
-                  <td class="text-neutro-600">10/12/2026</td>
-                  <td>Transferencia recibida</td>
-                  <td class="text-neutro-600">**** 4582</td>
-                  <td class="text-right font-semibold text-green-700">+ $ 500.000</td>
-                </tr>
-                <tr>
-                  <td class="text-neutro-600">09/12/2026</td>
-                  <td>Pago de servicios</td>
-                  <td class="text-neutro-600">**** 7891</td>
-                  <td class="text-right font-semibold text-acento-700">- $ 120.000</td>
-                </tr>
-                <tr>
-                  <td class="text-neutro-600">08/12/2026</td>
-                  <td>Deposito en efectivo</td>
-                  <td class="text-neutro-600">**** 4582</td>
-                  <td class="text-right font-semibold text-green-700">+ $ 1.000.000</td>
-                </tr>
-                <tr>
-                  <td class="text-neutro-600">07/12/2026</td>
-                  <td>Retiro cajero automatico</td>
-                  <td class="text-neutro-600">**** 4582</td>
-                  <td class="text-right font-semibold text-acento-700">- $ 200.000</td>
-                </tr>
-              </tbody>
+              <tbody id="movimientos-recientes" aria-live="polite"></tbody>
             </table>
           </div>
         </section>
@@ -253,6 +228,7 @@
   <script type="module" src="../src/modules/auth/cerrar-sesion.js"></script>
   <script type="module" src="../src/modules/dashboard/saludo.js"></script>
   <script type="module" src="../src/modules/dashboard/saldo-total.js"></script>
+  <script type="module" src="../src/modules/dashboard/movimientos-recientes.js"></script>
 </body>
 
 </html>

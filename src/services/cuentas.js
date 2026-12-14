@@ -16,6 +16,24 @@ export async function obtenerCuentasDelUsuario(usuarioId) {
     return cuentas.filter((cuenta) => String(cuenta.userId) === String(usuarioId));
 }
 
+export async function actualizarEstadoBloqueo(accountId, bloqueada) {
+    if (accountId === undefined || accountId === null || typeof bloqueada !== "boolean") {
+        throw new Error("No se pudo identificar la cuenta y su nuevo estado.");
+    }
+
+    const respuesta = await fetch(`${urlCuentas}/${encodeURIComponent(accountId)}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ bloqueada })
+    });
+
+    if (!respuesta.ok) {
+        throw new Error(`No se pudo actualizar el estado de la cuenta (${respuesta.status}).`);
+    }
+
+    return respuesta.json();
+}
+
 function generarNumeroDisponible(cuentas) {
     const numerosUsados = new Set(cuentas.map((cuenta) => String(cuenta.numero)));
 

@@ -274,4 +274,16 @@ formulario.addEventListener("submit", async (evento) => {
 document.addEventListener("cuentas:retiro-realizado", cargarCuentas);
 
 inicializarPestanas();
+
+const parametros = new URLSearchParams(window.location.search);
+const tipo = parametros.get("tipo");
+
+if (tipo) {
+    const pestana = document.getElementById(`tab-${tipo}`);
+
+    if (pestana) {
+        pestana.click();
+    }
+}
+
 cargarCuentas();

@@ -50,6 +50,20 @@ export async function cargarCuentas() {
             distintivo.classList.toggle("estado-activo", !cuenta.bloqueada);
             tarjeta.querySelector('[data-field="estado-detalle"]').textContent = estado;
 
+            const botonOperar = tarjeta.querySelector('[data-action="operar-cuenta"]');
+            botonOperar.disabled = Boolean(cuenta.bloqueada);
+            if (cuenta.bloqueada) {
+                botonOperar.title = "La cuenta está bloqueada y no puede realizar operaciones.";
+            } else {
+                botonOperar.addEventListener("click", () => {
+                    window.location.href = "./operaciones.html";
+                });
+            }
+
+            const botonBloqueo = tarjeta.querySelector('[data-action="alternar-bloqueo"]');
+            botonBloqueo.textContent = cuenta.bloqueada ? "Desbloquear cuenta" : "Bloquear cuenta";
+            botonBloqueo.setAttribute("aria-label", `${botonBloqueo.textContent} ${cuenta.tipo.toLowerCase()} ${cuenta.numero}`);
+
             tarjetas.append(tarjeta);
             total += Number(cuenta.saldo);
         }

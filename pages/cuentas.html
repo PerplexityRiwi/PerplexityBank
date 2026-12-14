@@ -179,13 +179,16 @@
             </div>
 
             <div class="mt-6 flex flex-wrap gap-3">
-              <a href="./operaciones.html" class="btn-primario min-h-[44px] px-4 text-base">
+              <button type="button" class="btn-primario min-h-[44px] px-4 text-base" data-action="operar-cuenta">
                 Transferir
                 <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14M12 5l7 7-7 7" />
                 </svg>
-              </a>
+              </button>
+              <button type="button" class="btn-secundario min-h-[44px] px-4 text-base" data-action="alternar-bloqueo">
+                Bloquear cuenta
+              </button>
               <button type="button" class="btn-secundario min-h-[44px] px-4 text-base" data-action="ver-movimientos">
                 Ver movimientos
                 <svg class="h-4 w-4 shrink-0 transition-transform duration-200" data-icon="chevron" viewBox="0 0 24 24"
@@ -236,6 +239,7 @@
   <script type="module" src="../src/modules/auth/cerrar-sesion.js"></script>
   <script type="module" src="../src/modules/dashboard/saludo.js"></script>
   <script type="module" src="../src/modules/cuentas/listado.js"></script>
+  <script type="module" src="../src/modules/cuentas/bloqueo.js"></script>
   <script type="module" src="../src/modules/cuentas/detalle.js"></script>
 </body>
 

@@ -241,14 +241,13 @@
             <div class="operacion-formulario">
               <h3 class="text-xl font-extrabold tracking-tight">Transferir entre cuentas</h3>
               <p class="mt-1 text-sm text-neutro-700">Mueve dinero entre tus cuentas propias.</p>
+              <p id="transferencia-mensaje" class="mt-2 text-sm text-neutro-700" role="status" aria-live="polite"></p>
 
               <form id="form-transferencia" class="mt-6 flex flex-col gap-5" novalidate>
                 <div>
                   <label for="transferencia-origen" class="campo-etiqueta">Cuenta origen</label>
                   <select id="transferencia-origen" name="cuenta-origen" class="campo-control" required aria-describedby="transferencia-origen-error">
                     <option value="">Selecciona la cuenta de origen</option>
-                    <option value="4582">Ahorros **** 4582 — $ 2.450.000</option>
-                    <option value="7891">Corriente **** 7891 — $ 850.000</option>
                   </select>
                   <p id="transferencia-origen-error" class="campo-error" hidden></p>
                 </div>
@@ -257,8 +256,6 @@
                   <label for="transferencia-destino" class="campo-etiqueta">Cuenta destino</label>
                   <select id="transferencia-destino" name="cuenta-destino" class="campo-control" required aria-describedby="transferencia-destino-error">
                     <option value="">Selecciona la cuenta de destino</option>
-                    <option value="4582">Ahorros **** 4582</option>
-                    <option value="7891">Corriente **** 7891</option>
                   </select>
                   <p id="transferencia-destino-error" class="campo-error" hidden></p>
                 </div>
@@ -326,5 +323,6 @@
   <script type="module" src="../src/modules/auth/proteger-ruta.js"></script>
   <script type="module" src="../src/modules/auth/cerrar-sesion.js"></script>
   <script type="module" src="../src/modules/operaciones/bloqueo-cuentas.js"></script>
+  <script type="module" src="../src/modules/operaciones/transferencia.js"></script>
 </body>
 </html>

@@ -45,3 +45,41 @@ export async function obtenerTransaccionesPorCuenta(accountId, pagina = 1, porPa
         pagina: 1
     };
 }
+
+/**
+ * Obtiene TODAS las transacciones de varias cuentas (sin paginacion de JSON Server).
+ * Util para el historial global donde se filtra en cliente.
+ *
+ * @param {Array<number|string>} accountIds — ids de las cuentas
+ * @returns {Promise<Array>} — transacciones combinadas, ordenadas por fecha desc
+ */
+export async function obtenerTransaccionesDeVariasCuentas(accountIds) {
+    if (!Array.isArray(accountIds) || accountIds.length === 0) return [];
+
+    const promesas = accountIds.map(async (id) => {
+        const params = new URLSearchParams({
+            accountId: String(id),
+            _sort: "date",
+            _order: "desc"
+        });
+
+        const respuesta = await fetch(`${urlTransacciones}?${params}`);
+
+        if (!respuesta.ok) {
+            throw new Error(`No se pudieron consultar las transacciones de la cuenta ${id} (${respuesta.status}).`);
+        }
+
+        const cuerpo = await respuesta.json();
+
+        // JSON Server con _page devuelve { data }, sin _page devuelve array
+        return Array.isArray(cuerpo) ? cuerpo : (cuerpo.data ?? []);
+    });
+
+    const resultados = await Promise.all(promesas);
+    const todas = resultados.flat();
+
+    // Ordenar por fecha descendente
+    todas.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+    return todas;
+}

@@ -271,5 +271,7 @@ formulario.addEventListener("submit", async (evento) => {
     }
 });
 
+document.addEventListener("cuentas:retiro-realizado", cargarCuentas);
+
 inicializarPestanas();
 cargarCuentas();

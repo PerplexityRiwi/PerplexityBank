@@ -1,6 +1,7 @@
 import { obtenerCuentasDelUsuario } from "../../services/cuentas.js";
 import { obtenerTransaccionesDeVariasCuentas } from "../../services/transacciones.js";
 import { obtenerSesion } from "../../shared/sesion.js";
+import { descargarCsv } from "./exportar.js";
 
 // --- Elementos del DOM ---
 
@@ -25,6 +26,7 @@ const campoPaginaTotal = document.querySelector('[data-field="pagina-total"]');
 const campoTotalRegistros = document.querySelector('[data-field="total-registros"]');
 const botonAnterior = document.getElementById("paginacion-anterior");
 const botonSiguiente = document.getElementById("paginacion-siguiente");
+const botonExportar = document.getElementById("historial-exportar-csv");
 
 // --- Estado ---
 
@@ -142,6 +144,7 @@ function limpiarFiltros() {
 
 function renderizar() {
     const total = transaccionesFiltradas.length;
+    botonExportar.disabled = total === 0;
 
     if (total === 0) {
         mostrarEstado("vacio");
@@ -245,6 +248,30 @@ botonSiguiente.addEventListener("click", () => {
         renderizar();
         window.scrollTo({ top: 0, behavior: "smooth" });
     }
+});
+
+botonExportar.addEventListener("click", () => {
+    if (transaccionesFiltradas.length === 0) return;
+
+    const encabezados = [
+        "Fecha y hora",
+        "Tipo",
+        "Descripción",
+        "Cuenta",
+        "Monto (COP)",
+        "Saldo posterior (COP)"
+    ];
+
+    const movimientos = transaccionesFiltradas.map(tx => [
+        `${formatearFecha(tx.date)} ${formatearHora(tx.date)}`,
+        ETIQUETA_TIPO[tx.type] ?? tx.type,
+        tx.description ?? "",
+        numeroCuentaCorto(tx.accountId),
+        (esIngreso(tx.type) ? 1 : -1) * Number(tx.amount),
+        Number(tx.balanceAfter)
+    ]);
+
+    descargarCsv([encabezados, ...movimientos]);
 });
 
 // --- Inicializacion ---

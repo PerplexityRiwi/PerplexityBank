@@ -30,6 +30,24 @@
     --color-neutro-700: 96 93 93;      /* #605d5d texto secundario */
   }
 
+  /* ---- Modo oscuro ---- */
+  html.dark {
+    --color-fondo: 24 22 21;           /* #181615 */
+    --color-superficie: 38 36 35;      /* #262423 */
+    --color-tinta: 237 235 234;        /* #edebea */
+
+    --color-acento: 240 68 42;         /* #f0442a rojo un poco mas claro para contraste */
+    --color-acento-100: 50 22 18;      /* #321612 tinte rojo oscuro */
+    --color-acento-300: 100 40 30;     /* #64281e */
+    --color-acento-400: 255 151 131;   /* #ff9783 se mantiene */
+    --color-acento-600: 255 90 65;     /* #ff5a41 hover sobre oscuro */
+    --color-acento-700: 255 130 110;   /* #ff826e texto rojo sobre fondo oscuro */
+
+    --color-neutro-300: 62 60 59;      /* #3e3c3b bordes */
+    --color-neutro-600: 155 151 150;   /* #9b9796 iconos */
+    --color-neutro-700: 175 171 170;   /* #afabaa texto secundario */
+  }
+
   body {
     @apply bg-fondo font-sans text-tinta antialiased;
   }
@@ -107,6 +125,10 @@
   /* Sidebar: fija a la izquierda en desktop, drawer en movil */
   .sidebar {
     @apply fixed inset-y-0 left-0 z-40 flex w-[260px] -translate-x-full flex-col bg-tinta text-fondo transition-transform duration-200 lg:static lg:translate-x-0;
+  }
+  /* En dark mode la sidebar se mantiene oscura (un tono mas que el fondo) */
+  html.dark .sidebar {
+    background: rgb(14 13 12);
   }
   .sidebar.sidebar-abierto {
     transform: translateX(0);
@@ -208,11 +230,6 @@
   .operacion-resumen {
     @apply border-2 border-tinta/10 bg-superficie p-6;
   }
-
-  /* Filtros del historial */
-  .historial-filtros {
-    @apply border-2 border-tinta/10 bg-superficie p-5;
-  }
 }
 
 /* ============ 4. Ajustes propios ============ */
@@ -280,7 +297,18 @@
 .registro:has(#paso-3:target) .registro-contador::after { content: '3/4'; }
 .registro:has(#paso-4:target) .registro-contador::after { content: '4/4'; }
 
-/* ============ 5. Movimiento reducido ============
+/* ============ 5. Ajustes de modo oscuro para colores fijos ============ */
+html.dark .text-green-700 {
+  color: rgb(74 222 128); /* green-400 */
+}
+html.dark .text-red-600 {
+  color: rgb(248 113 113); /* red-400 */
+}
+html.dark .border-green-700 {
+  border-color: rgb(74 222 128);
+}
+
+/* ============ 6. Movimiento reducido ============
    Animate.css ya respeta esta preferencia; aquí se cubren las animaciones propias. */
 @media (prefers-reduced-motion: reduce) {
   .cinta-pista {

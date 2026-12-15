@@ -66,14 +66,6 @@
           </svg>
           Historial
         </a>
-        <a href="./simuladores.html" class="nav-enlace">
-          <svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="5" y="2" width="14" height="20" rx="1" />
-            <path d="M8 7h8M8 12h2m4 0h2m-8 4h2m4 0h2" />
-          </svg>
-          Simuladores
-        </a>
         <a href="./perfil.html" class="nav-enlace">
           <svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
@@ -126,7 +118,7 @@
           <h2 class="text-[1.75rem] font-extrabold leading-tight tracking-tight lg:text-[2.25rem]">
             Operaciones
           </h2>
-          <p class="mt-2 text-neutro-700">Realiza depositos, retiros y transferencias.</p>
+          <p class="mt-2 text-neutro-700">Realiza depósitos, retiros, transferencias y pagos de servicios.</p>
         </section>
 
         <!-- Tabs de operacion -->
@@ -164,6 +156,15 @@
               <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
             </svg>
             A terceros
+          </button>
+          <button id="tab-pago-servicios" class="operacion-tab" role="tab" aria-selected="false"
+            aria-controls="panel-pago-servicios" data-tab="pago-servicios">
+            <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="M3 10h18M7 15h3" />
+            </svg>
+            Pago de servicios
           </button>
         </div>
 
@@ -486,21 +487,102 @@
           </div>
         </div>
 
+        <!-- ===== PANEL: PAGO DE SERVICIOS ===== -->
+        <div id="panel-pago-servicios" class="operacion-panel" role="tabpanel"
+          aria-labelledby="tab-pago-servicios" hidden>
+          <div class="operacion-contenedor">
+            <div class="operacion-formulario">
+              <h3 class="text-xl font-extrabold tracking-tight">Pagar un servicio</h3>
+              <p class="mt-1 text-sm text-neutro-700">Selecciona un servicio del catálogo y realiza el pago desde una de tus cuentas.</p>
+              <p id="pago-servicios-mensaje" class="mt-2 text-sm text-neutro-700" role="status" aria-live="polite"></p>
+
+              <form id="form-pago-servicios" class="mt-6 flex flex-col gap-5" novalidate>
+                <div>
+                  <label for="pago-servicios-servicio" class="campo-etiqueta">Servicio</label>
+                  <select id="pago-servicios-servicio" name="servicio" class="campo-control" required>
+                    <option value="">Selecciona un servicio</option>
+                  </select>
+                  <p id="pago-servicios-servicio-error" class="campo-error" hidden></p>
+                  <p id="pago-servicios-descripcion" class="mt-1 text-xs text-neutro-600"></p>
+                </div>
+
+                <div>
+                  <label id="pago-servicios-referencia-label" for="pago-servicios-referencia" class="campo-etiqueta">Referencia de pago</label>
+                  <input id="pago-servicios-referencia" name="referencia" type="text" class="campo-control"
+                    placeholder="Selecciona primero un servicio" maxlength="40" autocomplete="off" required disabled>
+                  <p id="pago-servicios-referencia-error" class="campo-error" hidden></p>
+                </div>
+
+                <div>
+                  <label for="pago-servicios-cuenta" class="campo-etiqueta">Cuenta de pago</label>
+                  <select id="pago-servicios-cuenta" name="cuenta" class="campo-control" required>
+                    <option value="">Selecciona una cuenta</option>
+                  </select>
+                  <p id="pago-servicios-cuenta-error" class="campo-error" hidden></p>
+                </div>
+
+                <div>
+                  <label for="pago-servicios-monto" class="campo-etiqueta">Valor a pagar</label>
+                  <div class="relative">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-lg font-semibold text-neutro-600">$</span>
+                    <input id="pago-servicios-monto" name="monto" type="number" min="1000" step="1000"
+                      class="campo-control pl-8" placeholder="0" required>
+                  </div>
+                  <p id="pago-servicios-monto-error" class="campo-error" hidden></p>
+                  <p class="mt-1 text-xs text-neutro-600">Monto mínimo: $1.000, en múltiplos de $1.000.</p>
+                </div>
+
+                <button id="pago-servicios-enviar" type="submit" class="btn-primario mt-2 w-full" disabled>
+                  Confirmar pago
+                  <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </button>
+              </form>
+            </div>
+
+            <div class="operacion-resumen">
+              <p class="text-xs font-semibold uppercase tracking-[0.1em] text-neutro-700">Resumen del pago</p>
+              <dl class="mt-4 flex flex-col gap-3 text-sm">
+                <div class="flex justify-between gap-4">
+                  <dt class="text-neutro-600">Servicio</dt>
+                  <dd id="pago-servicios-resumen-servicio" class="font-semibold text-right">—</dd>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <dt class="text-neutro-600">Referencia</dt>
+                  <dd id="pago-servicios-resumen-referencia" class="font-semibold text-right">—</dd>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <dt class="text-neutro-600">Cuenta</dt>
+                  <dd id="pago-servicios-resumen-cuenta" class="font-semibold text-right">—</dd>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <dt class="text-neutro-600">Valor</dt>
+                  <dd id="pago-servicios-resumen-monto" class="font-semibold">$ 0</dd>
+                </div>
+                <div class="border-t-2 border-tinta/10 pt-3 flex justify-between gap-4">
+                  <dt class="text-neutro-600">Saldo después del pago</dt>
+                  <dd id="pago-servicios-resumen-saldo" class="font-extrabold text-acento-700 text-right">—</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+
       </main>
     </div>
 
   </div>
 
-  <script type="module" src="../src/modules/dashboard/saludo.js"></script>
   <script type="module" src="../src/modules/auth/proteger-ruta.js"></script>
-  <script type="module" src="../src/shared/menu-lateral.js"></script>
   <script type="module" src="../src/modules/auth/cerrar-sesion.js"></script>
   <script type="module" src="../src/modules/operaciones/bloqueo-cuentas.js"></script>
   <script type="module" src="../src/modules/operaciones/transferencia.js"></script>
   <script type="module" src="../src/modules/operaciones/retiro.js"></script>
   <script type="module" src="../src/modules/operaciones/transferencia-terceros.js"></script>
   <script type="module" src="../src/modules/operaciones/deposito.js"></script>
-  <script type="module" src="../src/shared/tema.js"></script>
+  <script type="module" src="../src/modules/operaciones/pago-servicios.js"></script>
 </body>
 
 </html>

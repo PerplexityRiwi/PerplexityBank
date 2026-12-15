@@ -1,11 +1,17 @@
+
 /** @type {import('tailwindcss').Config} */
 
-// Cada color lee una variable de src/styles/app.css (bloque :root).
-// Para cambiar la marca se edita la variable, no este archivo.
 const color = (variable) => `rgb(var(${variable}) / <alpha-value>)`;
 
 module.exports = {
-  content: ['./*.html', './pages/**/*.html', './src/modules/**/*.js'],
+  darkMode: 'class',
+
+  content: [
+    './*.html',
+    './pages/**/*.html',
+    './src/**/*.js'
+  ],
+
   theme: {
     extend: {
       colors: {
@@ -37,5 +43,6 @@ module.exports = {
       },
     },
   },
+
   plugins: [],
 };

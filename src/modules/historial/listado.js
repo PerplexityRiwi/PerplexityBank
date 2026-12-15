@@ -2,6 +2,7 @@ import { obtenerCuentasDelUsuario } from "../../services/cuentas.js";
 import { obtenerTransaccionesDeVariasCuentas } from "../../services/transacciones.js";
 import { obtenerSesion } from "../../shared/sesion.js";
 import { descargarCsv } from "./exportar.js";
+import { obtenerLimitesFechas, fechaEnIntervalo, renderizarGraficas } from "./graficas.js";
 
 // --- Elementos del DOM ---
 
@@ -27,6 +28,7 @@ const campoTotalRegistros = document.querySelector('[data-field="total-registros
 const botonAnterior = document.getElementById("paginacion-anterior");
 const botonSiguiente = document.getElementById("paginacion-siguiente");
 const botonExportar = document.getElementById("historial-exportar-csv");
+const botonesPeriodo = document.querySelectorAll("[data-periodo-grafica]");
 
 // --- Estado ---
 
@@ -35,6 +37,8 @@ let cuentas = [];
 let todasLasTransacciones = [];
 let transaccionesFiltradas = [];
 let paginaActual = 1;
+let periodoGrafica = 1;
+let historialCargado = false;
 
 const moneda = new Intl.NumberFormat("es-CO", {
     style: "currency",
@@ -110,20 +114,17 @@ function poblarFiltroCuentas() {
 // --- Logica: filtrar ---
 
 function aplicarFiltros() {
+    if (!historialCargado) return;
+
     const cuentaId = filtroCuenta.value;
     const tipo = filtroTipo.value;
-    const desde = filtroDesde.value ? new Date(filtroDesde.value + "T00:00:00") : null;
-    const hasta = filtroHasta.value ? new Date(filtroHasta.value + "T23:59:59") : null;
+    const limites = obtenerLimitesFechas(filtroDesde.value, filtroHasta.value);
 
     transaccionesFiltradas = todasLasTransacciones.filter((tx) => {
         if (cuentaId && String(tx.accountId) !== cuentaId) return false;
         if (tipo && tx.type !== tipo) return false;
 
-        if (desde || hasta) {
-            const fechaTx = new Date(tx.date);
-            if (desde && fechaTx < desde) return false;
-            if (hasta && fechaTx > hasta) return false;
-        }
+        if ((limites.inicio || limites.fin) && !fechaEnIntervalo(tx.date, limites)) return false;
 
         return true;
     });
@@ -132,12 +133,39 @@ function aplicarFiltros() {
     renderizar();
 }
 
+function actualizarGraficas() {
+    if (!historialCargado) return;
+
+    const personalizado = Boolean(filtroDesde.value || filtroHasta.value);
+
+    for (const boton of botonesPeriodo) {
+        const activo = !personalizado && Number(boton.dataset.periodoGrafica) === periodoGrafica;
+        boton.setAttribute("aria-pressed", String(activo));
+    }
+
+    // Usamos el historial completo, no la página ni el filtro por tipo de movimiento.
+    renderizarGraficas({
+        cuentas,
+        transacciones: todasLasTransacciones,
+        cuentaId: filtroCuenta.value,
+        periodo: periodoGrafica,
+        desde: filtroDesde.value,
+        hasta: filtroHasta.value
+    });
+}
+
+function aplicarFiltrosYGraficas() {
+    aplicarFiltros();
+    actualizarGraficas();
+}
+
 function limpiarFiltros() {
     filtroCuenta.value = "";
     filtroTipo.value = "";
     filtroDesde.value = "";
     filtroHasta.value = "";
-    aplicarFiltros();
+    periodoGrafica = 1;
+    aplicarFiltrosYGraficas();
 }
 
 // --- Vista: renderizar tabla y lista ---
@@ -227,11 +255,26 @@ function renderizar() {
 
 // --- Eventos ---
 
-filtroCuenta.addEventListener("change", aplicarFiltros);
+filtroCuenta.addEventListener("change", aplicarFiltrosYGraficas);
 filtroTipo.addEventListener("change", aplicarFiltros);
-filtroDesde.addEventListener("change", aplicarFiltros);
-filtroHasta.addEventListener("change", aplicarFiltros);
+filtroDesde.addEventListener("change", aplicarFiltrosYGraficas);
+filtroHasta.addEventListener("change", aplicarFiltrosYGraficas);
 botonLimpiar.addEventListener("click", limpiarFiltros);
+
+for (const boton of botonesPeriodo) {
+    boton.addEventListener("click", () => {
+        periodoGrafica = Number(boton.dataset.periodoGrafica);
+
+        // Al volver a un período predefinido, quitamos las fechas personalizadas.
+        if (filtroDesde.value || filtroHasta.value) {
+            filtroDesde.value = "";
+            filtroHasta.value = "";
+            aplicarFiltros();
+        }
+
+        actualizarGraficas();
+    });
+}
 
 botonAnterior.addEventListener("click", () => {
     if (paginaActual > 1) {
@@ -293,9 +336,8 @@ async function inicializar() {
 
         const ids = cuentas.map((c) => c.id);
         todasLasTransacciones = await obtenerTransaccionesDeVariasCuentas(ids);
-        transaccionesFiltradas = [...todasLasTransacciones];
-
-        renderizar();
+        historialCargado = true;
+        aplicarFiltrosYGraficas();
     } catch (error) {
         console.error(error);
         mostrarEstado("error");

@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="../assets/css/app.css">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
 </head>
 
 <body hidden>
@@ -91,7 +92,7 @@
     <div id="sidebar-overlay" class="sidebar-overlay" aria-hidden="true"></div>
 
     <!-- ========== AREA PRINCIPAL ========== -->
-    <div class="layout-contenido">
+    <div class="layout-contenido min-w-0">
 
       <!-- Header superior -->
       <header class="header-app">
@@ -232,6 +233,27 @@
           </nav>
         </div>
 
+        <!-- ===== GRAFICAS DE INGRESOS Y GASTOS ===== -->
+        <section id="historial-graficas" class="mt-10 min-w-0 border-t-2 border-tinta/10 pt-6"
+          aria-labelledby="graficas-titulo" hidden>
+          <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <div class="mb-4">
+              <h2 id="graficas-titulo" class="text-xl font-extrabold">Ingresos y gastos</h2>
+              <p id="graficas-rango" class="mt-1 text-sm text-neutro-700" aria-live="polite"></p>
+            </div>
+            <div class="flex w-full gap-1 sm:w-auto mb-4 " role="group" aria-label="Período de las gráficas">
+              <button type="button" data-periodo-grafica="1" aria-pressed="true"
+                class="btn-secundario flex-1 justify-center px-3 text-sm aria-pressed:bg-tinta aria-pressed:text-fondo aria-pressed:hover:bg-tinta">1 mes</button>
+              <button type="button" data-periodo-grafica="6" aria-pressed="false"
+                class="btn-secundario flex-1 justify-center px-3 text-sm aria-pressed:bg-tinta aria-pressed:text-fondo aria-pressed:hover:bg-tinta">6 meses</button>
+              <button type="button" data-periodo-grafica="12" aria-pressed="false"
+                class="btn-secundario flex-1 justify-center px-3 text-sm aria-pressed:bg-tinta aria-pressed:text-fondo aria-pressed:hover:bg-tinta">1 año</button>
+            </div>
+          </div>
+          <p id="graficas-estado" class="mb-4 text-sm text-neutro-700" role="status" hidden></p>
+          <div id="graficas-cuentas" class="grid min-w-0 grid-cols-1 gap-4"></div>
+        </section>
+
       </main>
     </div>
 
@@ -241,7 +263,6 @@
   <script type="module" src="../src/modules/auth/proteger-ruta.js"></script>
   <script type="module" src="../src/modules/auth/cerrar-sesion.js"></script>
   <script type="module" src="../src/modules/historial/listado.js"></script>
-  <script type="module" src="../src/modules/shared/tema.js"></script>
 </body>
 
 </html>

@@ -103,6 +103,37 @@ botonesContinuar.forEach(function (boton) {
     });
 });
 
+function normalizarIdentificador(valor) {
+    return String(valor ?? "").replace(/[\s().-]/g, "");
+}
+
+function normalizarCorreo(valor) {
+    return String(valor ?? "").trim().toLowerCase();
+}
+
+async function buscarCamposRepetidos(usuario) {
+    const respuesta = await fetch(urlUsuarios, { cache: "no-store" });
+
+    if (!respuesta.ok) {
+        throw new Error("No se pudo comprobar si los datos ya están registrados.");
+    }
+
+    const usuarios = await respuesta.json();
+
+    const campos = [
+        { clave: "documento", etiqueta: "documento", paso: 1, normalizar: normalizarIdentificador },
+        { clave: "correo", etiqueta: "correo", paso: 3, normalizar: normalizarCorreo },
+        { clave: "telefono", etiqueta: "teléfono", paso: 3, normalizar: normalizarIdentificador }
+    ];
+
+    return campos.filter(({ clave, normalizar }) => {
+        const valor = normalizar(usuario[clave]);
+        return valor !== "" && usuarios.some(
+            existente => normalizar(existente[clave]) === valor
+        );
+    });
+}
+
 formulario.addEventListener("submit", async function (evento) {
     evento.preventDefault();
 
@@ -130,6 +161,22 @@ formulario.addEventListener("submit", async function (evento) {
     botonRegistrar.disabled = true;
 
     try {
+        const repetidos = await buscarCamposRepetidos(usuario);
+
+        if (repetidos.length > 0) {
+            const campos = repetidos.map(campo => campo.etiqueta).join(", ");
+
+            window.location.hash = `paso-${repetidos[0].paso}`;
+
+            await Swal.fire({
+                icon: "warning",
+                title: "Ya hay datos registrados",
+                text: `Revisa estos campos: ${campos}. No se creó la cuenta.`
+            });
+
+            botonRegistrar.disabled = false;
+            return;
+        }
         const respuesta = await fetch(urlUsuarios, {
             method: "POST",
             headers: { "Content-Type": "application/json" },

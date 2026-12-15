@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simuladores · REVOLUT</title>
+  <meta name="description" content="Prototipo academico de banca en linea. Todos los datos son ficticios.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../assets/css/app.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body hidden>
+  <a href="#contenido-principal"
+    class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-fondo focus:px-4 focus:py-2">Ir
+    al contenido</a>
+
+  <div class="layout-app">
+
+    <!-- ========== SIDEBAR ========== -->
+    <aside id="sidebar" class="sidebar" aria-label="Navegacion principal">
+      <div class="flex items-center justify-between px-5 pt-5 lg:px-6 lg:pt-6">
+        <a href="./dashboard.html" class="marca text-fondo">REVOLUT</a>
+        <button id="sidebar-cerrar" class="lg:hidden p-1 text-fondo/70 hover:text-fondo" aria-label="Cerrar menu">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="mt-8 flex flex-1 flex-col gap-1 px-3 lg:px-4">
+        <a href="./dashboard.html" class="nav-enlace">
+          <svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" />
+            <rect x="14" y="3" width="7" height="7" />
+            <rect x="3" y="14" width="7" height="7" />
+            <rect x="14" y="14" width="7" height="7" />
+          </svg>
+          Inicio
+        </a>
+        <a href="./cuentas.html" class="nav-enlace">
+          <svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="0" />
+            <path d="M2 10h20" />
+          </svg>
+          Cuentas
+        </a>
+        <a href="./operaciones.html" class="nav-enlace">
+          <svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          Operaciones
+        </a>
+        <a href="./historial.html" class="nav-enlace">
+          <svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
+          Historial
+        </a>
+        <a href="./simuladores.html" class="nav-enlace nav-activo" aria-current="page">
+          <svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="5" y="2" width="14" height="20" rx="1" />
+            <path d="M8 7h8M8 12h2m4 0h2m-8 4h2m4 0h2" />
+          </svg>
+          Simuladores
+        </a>
+        <a href="./perfil.html" class="nav-enlace">
+          <svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          Perfil
+        </a>
+      </nav>
+
+      <div class="px-3 pb-5 lg:px-4 lg:pb-6">
+        <button data-action="cerrar-sesion" class="nav-enlace w-full text-acento-400 hover:bg-acento/10">
+          <svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
+          </svg>
+          Cerrar sesion
+        </button>
+      </div>
+    </aside>
+
+    <!-- Overlay movil -->
+    <div id="sidebar-overlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+    <!-- ========== AREA PRINCIPAL ========== -->
+    <div class="layout-contenido min-w-0">
+
+      <!-- Header superior -->
+      <header class="header-app">
+        <button id="sidebar-abrir" class="lg:hidden p-1 text-tinta hover:text-acento" aria-label="Abrir menu">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12h18M3 6h18M3 18h18" />
+          </svg>
+        </button>
+        <div class="hidden lg:block">
+          <h1 class="text-lg font-extrabold tracking-tight">Simuladores</h1>
+        </div>
+        <div class="ml-auto flex items-center gap-4">
+          <p class="text-sm text-neutro-700">Hola, <span data-field="nombre-usuario"
+              class="font-semibold text-tinta">Usuario</span></p>
+        </div>
+      </header>
+
+      <!-- Contenido -->
+      <main id="contenido-principal" class="main-app">
+
+        <section class="mb-8">
+          <h2 class="text-[1.75rem] font-extrabold leading-tight tracking-tight lg:text-[2.25rem]">Simuladores</h2>
+          <p class="mt-2 text-neutro-700">Calcula cuotas de crédito y rendimientos de CDT.</p>
+        </section>
+
+        <!-- ===== TABS ===== -->
+        <div class="operacion-tabs" role="tablist" aria-label="Tipo de simulación">
+          <button id="tab-credito" type="button" class="operacion-tab operacion-tab-activo"
+            role="tab" aria-selected="true" aria-controls="panel-credito" data-simulador="credito">Crédito</button>
+          <button id="tab-cdt" type="button" class="operacion-tab" role="tab" tabindex="-1"
+            aria-selected="false" aria-controls="panel-cdt" data-simulador="cdt">CDT</button>
+        </div>
+
+        <!-- ===== SIMULADOR DE CRÉDITO ===== -->
+        <div id="panel-credito" class="operacion-panel" role="tabpanel" aria-labelledby="tab-credito">
+          <div class="grid min-w-0 gap-6 lg:grid-cols-2">
+            <section class="operacion-formulario min-w-0" aria-labelledby="credito-titulo">
+              <h3 id="credito-titulo" class="text-xl font-extrabold tracking-tight">Simulador de crédito</h3>
+
+              <form id="form-credito" class="mt-6 flex flex-col gap-5" novalidate>
+                <div>
+                  <label for="credito-monto" class="campo-etiqueta">Monto del crédito (COP)</label>
+                  <div class="relative">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-lg font-semibold text-neutro-600" aria-hidden="true">$</span>
+                    <input id="credito-monto" name="monto" type="number" min="1" step="1"
+                      class="campo-control pl-8" inputmode="numeric" placeholder="Ej: 6000000"
+                      required aria-describedby="credito-monto-error">
+                  </div>
+                  <p id="credito-monto-error" class="campo-error" role="alert" hidden></p>
+                </div>
+
+                <div>
+                  <label for="credito-plazo" class="campo-etiqueta">Plazo (meses)</label>
+                  <select id="credito-plazo" name="plazo" class="campo-control" required
+                    aria-describedby="credito-plazo-error">
+                    <option value="">Selecciona un plazo</option>
+                  </select>
+                  <p id="credito-plazo-error" class="campo-error" role="alert" hidden></p>
+                </div>
+
+                <div>
+                  <label for="credito-tasa" class="campo-etiqueta">Tasa efectiva anual (E.A.)</label>
+                  <input id="credito-tasa" name="tasa" type="text" class="campo-control font-semibold"
+                    readonly aria-describedby="credito-tasa-ayuda">
+                  <p id="credito-tasa-ayuda" class="mt-1 text-xs text-neutro-700">
+                    Asignada según el plazo.
+                  </p>
+                </div>
+
+                <button type="submit" class="btn-primario mt-2 w-full">Calcular crédito</button>
+              </form>
+            </section>
+
+            <section class="operacion-resumen flex min-w-0 flex-col" aria-labelledby="credito-resultado-titulo">
+              <h3 id="credito-resultado-titulo" class="text-xl font-extrabold tracking-tight">Resultado de la simulación</h3>
+              <div id="resultado-credito" class="mt-6" aria-live="polite" aria-atomic="true">
+                <p class="text-sm font-semibold text-neutro-700">Cuota mensual estimada</p>
+                <p class="mt-2 break-words text-3xl font-extrabold tracking-tight text-tinta sm:text-4xl"
+                  data-resultado="cuotaMensual">&mdash;</p>
+                <dl class="mt-6 flex flex-col gap-3 border-t-2 border-tinta/10 pt-4 text-sm">
+                  <div class="flex flex-wrap justify-between gap-2 border-b border-tinta/10 pb-3">
+                    <dt class="text-neutro-700">Monto solicitado</dt>
+                    <dd class="break-all text-right font-semibold" data-resultado="monto">&mdash;</dd>
+                  </div>
+                  <div class="flex flex-wrap justify-between gap-2 border-b border-tinta/10 pb-3">
+                    <dt class="text-neutro-700">Intereses totales</dt>
+                    <dd class="break-all text-right font-semibold" data-resultado="interesesTotales">&mdash;</dd>
+                  </div>
+                  <div class="flex flex-wrap justify-between gap-2 border-b border-tinta/10 pb-3">
+                    <dt class="text-neutro-700">Total a pagar</dt>
+                    <dd class="break-all text-right font-semibold" data-resultado="totalPagar">&mdash;</dd>
+                  </div>
+                </dl>
+              </div>
+              <p class="mt-auto pt-6 text-xs leading-relaxed text-neutro-700">
+                Tasas ficticias para uso académico. Cuota fija estimada, sin seguros ni comisiones. No se guardan datos ni se realizan operaciones.
+              </p>
+            </section>
+          </div>
+        </div>
+
+        <!-- ===== SIMULADOR DE CDT ===== -->
+        <div id="panel-cdt" class="operacion-panel" role="tabpanel" aria-labelledby="tab-cdt" hidden>
+          <div class="grid min-w-0 gap-6 lg:grid-cols-2">
+            <section class="operacion-formulario min-w-0" aria-labelledby="cdt-titulo">
+              <h3 id="cdt-titulo" class="text-xl font-extrabold tracking-tight">Simulador de CDT</h3>
+
+              <form id="form-cdt" class="mt-6 flex flex-col gap-5" novalidate>
+                <div>
+                  <label for="cdt-monto" class="campo-etiqueta">Monto del CDT (COP)</label>
+                  <div class="relative">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-lg font-semibold text-neutro-600" aria-hidden="true">$</span>
+                    <input id="cdt-monto" name="monto" type="number" min="1" step="1"
+                      class="campo-control pl-8" inputmode="numeric" placeholder="Ej: 1000000"
+                      required aria-describedby="cdt-monto-error">
+                  </div>
+                  <p id="cdt-monto-error" class="campo-error" role="alert" hidden></p>
+                </div>
+
+                <div>
+                  <label for="cdt-plazo" class="campo-etiqueta">Plazo (meses)</label>
+                  <select id="cdt-plazo" name="plazo" class="campo-control" required
+                    aria-describedby="cdt-plazo-error">
+                    <option value="">Selecciona un plazo</option>
+                  </select>
+                  <p id="cdt-plazo-error" class="campo-error" role="alert" hidden></p>
+                </div>
+
+                <div>
+                  <label for="cdt-tasa" class="campo-etiqueta">Tasa efectiva anual (E.A.)</label>
+                  <input id="cdt-tasa" name="tasa" type="text" class="campo-control font-semibold"
+                    readonly aria-describedby="cdt-tasa-ayuda">
+                  <p id="cdt-tasa-ayuda" class="mt-1 text-xs text-neutro-700">
+                    Asignada según el plazo. Máximo: <span id="cdt-tasa-maxima"></span>.
+                  </p>
+                </div>
+
+                <button type="submit" class="btn-primario mt-2 w-full">Calcular CDT</button>
+              </form>
+            </section>
+
+            <section class="operacion-resumen flex min-w-0 flex-col" aria-labelledby="cdt-resultado-titulo">
+              <h3 id="cdt-resultado-titulo" class="text-xl font-extrabold tracking-tight">Resultado de la simulación</h3>
+              <div id="resultado-cdt" class="mt-6" aria-live="polite" aria-atomic="true">
+                <p class="text-sm font-semibold text-neutro-700">Valor final al vencimiento</p>
+                <p class="mt-2 break-words text-3xl font-extrabold tracking-tight text-tinta sm:text-4xl"
+                  data-resultado="valorFinal">&mdash;</p>
+                <dl class="mt-6 flex flex-col gap-3 border-t-2 border-tinta/10 pt-4 text-sm">
+                  <div class="flex flex-wrap justify-between gap-2 border-b border-tinta/10 pb-3">
+                    <dt class="text-neutro-700">Capital inicial</dt>
+                    <dd class="break-all text-right font-semibold" data-resultado="monto">&mdash;</dd>
+                  </div>
+                  <div class="flex flex-wrap justify-between gap-2 border-b border-tinta/10 pb-3">
+                    <dt class="text-neutro-700">Rendimiento bruto</dt>
+                    <dd class="break-all text-right font-semibold" data-resultado="rendimiento">&mdash;</dd>
+                  </div>
+                </dl>
+              </div>
+              <p class="mt-auto pt-6 text-xs leading-relaxed text-neutro-700">
+                Tasas ficticias para uso académico. Rendimiento estimado antes de impuestos o retenciones. No se guardan datos ni se realizan operaciones.
+              </p>
+            </section>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="../src/modules/auth/proteger-ruta.js"></script>
+  <script type="module" src="../src/shared/menu-lateral.js"></script>
+  <script type="module" src="../src/modules/auth/cerrar-sesion.js"></script>
+  <script type="module" src="../src/modules/dashboard/saludo.js"></script>
+  <script type="module" src="../src/modules/simuladores/simuladores.js"></script>
+</body>
+</html>

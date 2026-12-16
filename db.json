@@ -302,5 +302,20 @@
       "placeholderReferencia": "Ej. 456789123",
       "activo": true
     }
+  ],
+  "savingsGoals": [
+    {
+      "userId": 1,
+      "accountId": 2,
+      "nombre": "PC MasterRace",
+      "descripcion": "Pa comparme una PC buena pe.",
+      "montoObjetivo": 6000000,
+      "montoActual": 0,
+      "fechaLimite": "2027-04-30",
+      "estado": "activa",
+      "createdAt": "2026-12-16T00:36:23.673Z",
+      "updatedAt": "2026-12-16T00:36:23.673Z",
+      "id": 1
+    }
   ]
 }

@@ -7,6 +7,15 @@ const correo = document.getElementById("login-correo");
 const errorCorreo = document.getElementById("login-correo-error");
 const contrasena = document.getElementById("login-contrasena");
 const errorContrasena = document.getElementById("login-contrasena-error");
+const botonMostrar = formulario.querySelector('[data-action="alternar-contrasena"]');
+
+// Alternar visibilidad sin modificar el valor de la contraseña.
+botonMostrar.addEventListener("click", () => {
+    const mostrar = contrasena.type === "password";
+    contrasena.type = mostrar ? "text" : "password";
+    botonMostrar.textContent = mostrar ? "Ocultar" : "Mostrar";
+    botonMostrar.setAttribute("aria-pressed", String(mostrar));
+});
 
 formulario.addEventListener("submit", async (evento) => {
     evento.preventDefault();

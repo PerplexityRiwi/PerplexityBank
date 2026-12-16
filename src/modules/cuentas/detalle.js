@@ -1,4 +1,4 @@
-import { obtenerTransaccionesPorCuenta } from "../../services/transacciones.js";
+import { obtenerTransaccionesDeVariasCuentas } from "../../services/transacciones.js";
 
 const POR_PAGINA = 10;
 
@@ -97,15 +97,9 @@ async function cargarMovimientos(panel, accountId, pagina = 1) {
     mensaje.textContent = "Cargando movimientos…";
 
     try {
-        const resultado = await obtenerTransaccionesPorCuenta(accountId, 1, 5);
-        renderizarMovimientos(panel, resultado.datos);
+        const movimientos = await obtenerTransaccionesDeVariasCuentas([accountId]);
         mensaje.textContent = "";
-        renderizarMovimientos(panel, resultado.datos);
-
-        // Guardar estado de paginacion en el panel
-        panel.dataset.accountId = accountId;
-        panel.dataset.pagina = resultado.pagina;
-        panel.dataset.totalPaginas = resultado.paginas;
+        renderizarMovimientos(panel, movimientos.slice(0, 5));
     } catch (error) {
         console.error(error);
         mensaje.textContent = "No se pudieron cargar los movimientos.";

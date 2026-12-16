@@ -12,8 +12,7 @@ const urlTransacciones = "http://localhost:3000/transactions";
 export async function obtenerTransaccionesPorCuenta(accountId, pagina = 1, porPagina = 10) {
     const params = new URLSearchParams({
         accountId: String(accountId),
-        _sort: "date",
-        _order: "desc",
+        _sort: "-date",
         _page: String(pagina),
         _per_page: String(porPagina)
     });
@@ -59,8 +58,7 @@ export async function obtenerTransaccionesDeVariasCuentas(accountIds) {
     const promesas = accountIds.map(async (id) => {
         const params = new URLSearchParams({
             accountId: String(id),
-            _sort: "date",
-            _order: "desc"
+            _sort: "-date",
         });
 
         const respuesta = await fetch(`${urlTransacciones}?${params}`);

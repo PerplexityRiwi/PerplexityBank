@@ -1,255 +1,304 @@
 {
   "users": [
     {
-      "nombre": "Juan Daniel Ortiz Cadavid",
-      "documento": "12345678",
-      "fechaNacimiento": "2008-01-19",
+      "id": "usr-001",
+      "nombre": "Juan Daniel",
+      "documento": "123456789",
+      "fechaNacimiento": "2000-01-15",
       "correo": "holi@gmail.com",
-      "telefono": "300 1234567",
-      "contrasena": "pbkdf2-sha256$600000$2IqZDZaA+tFRPiyR1Owr+g==$FblsqT66Jr1qZuCOtnQYD+vE9C4TbY8xPdWRxV3Lmxo=",
-      "id": 1
+      "telefono": "3001234567",
+      "contrasena": "pbkdf2-sha256$600000$oysiwqdFD4/YI++/elKBFQ==$M9PaT0QSpiG6PKO6P9GjwkQt38DV4twTPoGAeycxj94="
     }
   ],
   "accounts": [
     {
-      "id": 2,
-      "userId": 1,
+      "id": "acc-001",
+      "userId": "usr-001",
       "tipo": "Ahorros",
       "numero": "00010001",
-      "saldo": 790000,
-      "bloqueada": false
+      "saldo": 730000,
+      "bloqueada": false,
+      "fechaApertura": "2026-11-01T13:00:00.000Z"
     },
     {
-      "id": 2,
-      "userId": 2,
+      "id": "acc-002",
+      "userId": "usr-001",
       "tipo": "Corriente",
       "numero": "00010002",
-      "saldo": 90000,
-      "bloqueada": false
-    },
-    {
-      "userId": 2,
-      "tipo": "Corriente",
-      "numero": "05993990",
-      "saldo": 415000,
+      "saldo": 700000,
       "bloqueada": false,
-      "id": 3
+      "fechaApertura": "2026-11-01T13:00:00.000Z"
     },
     {
-      "userId": 1,
+      "id": "acc-003",
+      "userId": "usr-001",
       "tipo": "Ahorros",
-      "fechaApertura": "2026-12-12T00:19:26.174Z",
-      "numero": "55145614",
-      "saldo": 0,
+      "numero": "00010003",
+      "saldo": 505000,
       "bloqueada": true,
-      "id": 4
+      "fechaApertura": "2026-11-01T13:00:00.000Z"
     }
   ],
   "transactions": [
     {
-      "id": 1,
-      "accountId": 1,
+      "id": "tx-001",
+      "accountId": "acc-001",
       "type": "deposito",
-      "amount": 500000,
-      "description": "Deposito inicial",
+      "amount": 1200000,
+      "description": "Depósito inicial",
       "targetAccount": null,
-      "balanceAfter": 500000,
-      "date": "2026-11-01T08:00:00.000Z"
+      "balanceAfter": 1200000,
+      "date": "2026-11-01T15:00:00.000Z"
     },
     {
-      "id": 2,
-      "accountId": 1,
+      "id": "tx-002",
+      "accountId": "acc-001",
       "type": "deposito",
-      "amount": 200000,
-      "description": "Consignacion nomina",
+      "amount": 350000,
+      "description": "Depósito de nómina",
       "targetAccount": null,
-      "balanceAfter": 700000,
-      "date": "2026-11-05T10:30:00.000Z"
+      "balanceAfter": 1550000,
+      "date": "2026-11-04T15:00:00.000Z"
     },
     {
-      "id": 3,
-      "accountId": 1,
-      "type": "retiro",
-      "amount": 150000,
-      "description": "Retiro cajero",
+      "id": "tx-003",
+      "accountId": "acc-001",
+      "type": "pago_servicio",
+      "amount": 120000,
+      "description": "Pago de servicio: Energía",
       "targetAccount": null,
-      "balanceAfter": 550000,
-      "date": "2026-11-08T14:15:00.000Z"
+      "balanceAfter": 1430000,
+      "date": "2026-11-06T15:00:00.000Z",
+      "serviceId": "1",
+      "serviceName": "Energía",
+      "serviceReference": "1234567890"
     },
     {
-      "id": 4,
-      "accountId": 1,
+      "id": "tx-004",
+      "accountId": "acc-001",
       "type": "transferencia_envio",
-      "amount": 100000,
+      "amount": 200000,
       "description": "Transferencia a cuenta corriente",
-      "targetAccount": "05993990",
-      "balanceAfter": 450000,
-      "date": "2026-11-10T09:00:00.000Z"
+      "targetAccount": "00010002",
+      "balanceAfter": 1230000,
+      "date": "2026-11-08T15:00:00.000Z"
     },
     {
-      "id": 5,
-      "accountId": 3,
-      "type": "transferencia_recepcion",
+      "id": "tx-005",
+      "accountId": "acc-001",
+      "type": "pago_servicio",
+      "amount": 62000,
+      "description": "Pago de servicio: Agua",
+      "targetAccount": null,
+      "balanceAfter": 1168000,
+      "date": "2026-11-12T15:00:00.000Z",
+      "serviceId": "2",
+      "serviceName": "Agua",
+      "serviceReference": "2234567890"
+    },
+    {
+      "id": "tx-006",
+      "accountId": "acc-001",
+      "type": "retiro",
       "amount": 100000,
-      "description": "Transferencia desde cuenta de ahorros",
-      "targetAccount": "00010001",
-      "balanceAfter": 100000,
-      "date": "2026-11-10T09:00:00.000Z"
-    },
-    {
-      "id": 6,
-      "accountId": 1,
-      "type": "deposito",
-      "amount": 300000,
-      "description": "Abono extraordinario",
-      "targetAccount": null,
-      "balanceAfter": 750000,
-      "date": "2026-11-15T11:00:00.000Z"
-    },
-    {
-      "id": 7,
-      "accountId": 1,
-      "type": "retiro",
-      "amount": 80000,
-      "description": "Pago servicios publicos",
-      "targetAccount": null,
-      "balanceAfter": 670000,
-      "date": "2026-11-18T16:45:00.000Z"
-    },
-    {
-      "id": 8,
-      "accountId": 3,
-      "type": "deposito",
-      "amount": 250000,
-      "description": "Deposito efectivo",
-      "targetAccount": null,
-      "balanceAfter": 350000,
-      "date": "2026-11-12T08:30:00.000Z"
-    },
-    {
-      "id": 9,
-      "accountId": 3,
-      "type": "retiro",
-      "amount": 50000,
-      "description": "Compra en tienda",
-      "targetAccount": null,
-      "balanceAfter": 300000,
-      "date": "2026-11-20T13:20:00.000Z"
-    },
-    {
-      "id": 10,
-      "accountId": 3,
-      "type": "transferencia_envio",
-      "amount": 75000,
-      "description": "Pago a tercero",
-      "targetAccount": "00010002",
-      "balanceAfter": 225000,
-      "date": "2026-11-22T10:10:00.000Z"
-    },
-    {
-      "id": 11,
-      "accountId": 1,
-      "type": "deposito",
-      "amount": 180000,
-      "description": "Devolucion compra",
-      "targetAccount": null,
-      "balanceAfter": 850000,
-      "date": "2026-11-25T09:30:00.000Z"
-    },
-    {
-      "id": 12,
-      "accountId": 1,
-      "type": "retiro",
-      "amount": 200000,
-      "description": "Retiro sucursal",
-      "targetAccount": null,
-      "balanceAfter": 650000,
-      "date": "2026-11-28T15:00:00.000Z"
-    },
-    {
-      "id": 13,
-      "accountId": 1,
-      "type": "transferencia_envio",
-      "amount": 120000,
-      "description": "Pago arriendo",
-      "targetAccount": "00010002",
-      "balanceAfter": 530000,
-      "date": "2026-12-01T08:00:00.000Z"
-    },
-    {
-      "id": 14,
-      "accountId": 1,
-      "type": "deposito",
-      "amount": 400000,
-      "description": "Consignacion nomina diciembre",
-      "targetAccount": null,
-      "balanceAfter": 930000,
-      "date": "2026-12-05T10:00:00.000Z"
-    },
-    {
-      "id": 15,
-      "accountId": 1,
-      "type": "retiro",
-      "amount": 60000,
-      "description": "Pago internet",
-      "targetAccount": null,
-      "balanceAfter": 870000,
-      "date": "2026-12-08T14:30:00.000Z"
-    },
-    {
-      "id": 16,
-      "accountId": 3,
-      "type": "deposito",
-      "amount": 180000,
-      "description": "Transferencia recibida",
-      "targetAccount": null,
-      "balanceAfter": 405000,
-      "date": "2026-12-03T11:45:00.000Z"
-    },
-    {
-      "id": 17,
-      "accountId": 1,
-      "type": "transferencia_recepcion",
-      "amount": 50000,
-      "description": "Devolucion prestamo",
-      "targetAccount": "05993990",
-      "balanceAfter": 920000,
-      "date": "2026-12-10T09:15:00.000Z"
-    },
-    {
-      "accountId": 2,
-      "type": "retiro",
-      "amount": 120000,
       "description": "Retiro de cuenta propia",
       "targetAccount": null,
-      "balanceAfter": 800000,
-      "date": "2026-12-14T22:19:00.354Z",
-      "id": 18
+      "balanceAfter": 1068000,
+      "date": "2026-11-15T15:00:00.000Z"
     },
     {
-      "accountId": 2,
-      "type": "transferencia_envio",
-      "amount": 10000,
-      "description": "Holi",
-      "targetAccount": "05993990",
-      "balanceAfter": 790000,
-      "date": "2026-12-14T22:22:58.775Z",
-      "id": 19
+      "id": "tx-007",
+      "accountId": "acc-001",
+      "type": "retiro",
+      "amount": 250000,
+      "description": "Aporte a meta de ahorro: Computador",
+      "targetAccount": null,
+      "balanceAfter": 818000,
+      "date": "2026-12-02T15:00:00.000Z"
     },
     {
-      "accountId": 3,
+      "id": "tx-008",
+      "accountId": "acc-001",
+      "type": "pago_servicio",
+      "amount": 88000,
+      "description": "Pago de servicio: Internet",
+      "targetAccount": null,
+      "balanceAfter": 730000,
+      "date": "2026-12-12T15:00:00.000Z",
+      "serviceId": "4",
+      "serviceName": "Internet",
+      "serviceReference": "987654321"
+    },
+    {
+      "id": "tx-009",
+      "accountId": "acc-002",
+      "type": "deposito",
+      "amount": 750000,
+      "description": "Depósito inicial",
+      "targetAccount": null,
+      "balanceAfter": 750000,
+      "date": "2026-11-01T15:00:00.000Z"
+    },
+    {
+      "id": "tx-010",
+      "accountId": "acc-002",
       "type": "transferencia_recepcion",
-      "amount": 10000,
-      "description": "Holi",
+      "amount": 200000,
+      "description": "Transferencia desde cuenta de ahorros",
       "targetAccount": "00010001",
-      "balanceAfter": 415000,
-      "date": "2026-12-14T22:22:58.775Z",
-      "id": 20
+      "balanceAfter": 950000,
+      "date": "2026-11-08T15:00:00.000Z"
+    },
+    {
+      "id": "tx-011",
+      "accountId": "acc-002",
+      "type": "pago_servicio",
+      "amount": 45000,
+      "description": "Pago de servicio: Gas",
+      "targetAccount": null,
+      "balanceAfter": 905000,
+      "date": "2026-11-10T15:00:00.000Z",
+      "serviceId": "3",
+      "serviceName": "Gas",
+      "serviceReference": "3234567890"
+    },
+    {
+      "id": "tx-012",
+      "accountId": "acc-002",
+      "type": "deposito",
+      "amount": 150000,
+      "description": "Depósito a cuenta propia",
+      "targetAccount": null,
+      "balanceAfter": 1055000,
+      "date": "2026-11-20T15:00:00.000Z"
+    },
+    {
+      "id": "tx-013",
+      "accountId": "acc-002",
+      "type": "pago_servicio",
+      "amount": 55000,
+      "description": "Pago de servicio: Telefonía móvil",
+      "targetAccount": null,
+      "balanceAfter": 1000000,
+      "date": "2026-11-25T15:00:00.000Z",
+      "serviceId": "5",
+      "serviceName": "Telefonía móvil",
+      "serviceReference": "3005550101"
+    },
+    {
+      "id": "tx-014",
+      "accountId": "acc-002",
+      "type": "retiro",
+      "amount": 50000,
+      "description": "Retiro de cuenta propia",
+      "targetAccount": null,
+      "balanceAfter": 950000,
+      "date": "2026-11-27T15:00:00.000Z"
+    },
+    {
+      "id": "tx-015",
+      "accountId": "acc-002",
+      "type": "retiro",
+      "amount": 150000,
+      "description": "Aporte a meta de ahorro: Viaje",
+      "targetAccount": null,
+      "balanceAfter": 800000,
+      "date": "2026-12-03T15:00:00.000Z"
+    },
+    {
+      "id": "tx-016",
+      "accountId": "acc-002",
+      "type": "transferencia_envio",
+      "amount": 100000,
+      "description": "Transferencia a cuenta de ahorros",
+      "targetAccount": "00010003",
+      "balanceAfter": 700000,
+      "date": "2026-12-09T15:00:00.000Z"
+    },
+    {
+      "id": "tx-017",
+      "accountId": "acc-003",
+      "type": "deposito",
+      "amount": 300000,
+      "description": "Depósito inicial",
+      "targetAccount": null,
+      "balanceAfter": 300000,
+      "date": "2026-11-01T15:00:00.000Z"
+    },
+    {
+      "id": "tx-018",
+      "accountId": "acc-003",
+      "type": "deposito",
+      "amount": 200000,
+      "description": "Depósito a cuenta propia",
+      "targetAccount": null,
+      "balanceAfter": 500000,
+      "date": "2026-11-03T15:00:00.000Z"
+    },
+    {
+      "id": "tx-019",
+      "accountId": "acc-003",
+      "type": "retiro",
+      "amount": 50000,
+      "description": "Retiro de cuenta propia",
+      "targetAccount": null,
+      "balanceAfter": 450000,
+      "date": "2026-11-11T15:00:00.000Z"
+    },
+    {
+      "id": "tx-020",
+      "accountId": "acc-003",
+      "type": "deposito",
+      "amount": 50000,
+      "description": "Depósito a cuenta propia",
+      "targetAccount": null,
+      "balanceAfter": 500000,
+      "date": "2026-11-14T15:00:00.000Z"
+    },
+    {
+      "id": "tx-021",
+      "accountId": "acc-003",
+      "type": "retiro",
+      "amount": 100000,
+      "description": "Retiro de cuenta propia",
+      "targetAccount": null,
+      "balanceAfter": 400000,
+      "date": "2026-11-22T15:00:00.000Z"
+    },
+    {
+      "id": "tx-022",
+      "accountId": "acc-003",
+      "type": "transferencia_recepcion",
+      "amount": 100000,
+      "description": "Transferencia desde cuenta corriente",
+      "targetAccount": "00010002",
+      "balanceAfter": 500000,
+      "date": "2026-12-09T15:00:00.000Z"
+    },
+    {
+      "id": "tx-023",
+      "accountId": "acc-003",
+      "type": "deposito",
+      "amount": 25000,
+      "description": "Depósito a cuenta propia",
+      "targetAccount": null,
+      "balanceAfter": 525000,
+      "date": "2026-12-10T15:00:00.000Z"
+    },
+    {
+      "id": "tx-024",
+      "accountId": "acc-003",
+      "type": "retiro",
+      "amount": 20000,
+      "description": "Retiro de cuenta propia",
+      "targetAccount": null,
+      "balanceAfter": 505000,
+      "date": "2026-12-11T15:00:00.000Z"
     }
   ],
   "services": [
     {
-      "id": 1,
+      "id": "1",
       "nombre": "Energía",
       "categoria": "Hogar",
       "descripcion": "Pago de factura de energía eléctrica.",
@@ -258,7 +307,7 @@
       "activo": true
     },
     {
-      "id": 2,
+      "id": "2",
       "nombre": "Agua",
       "categoria": "Hogar",
       "descripcion": "Pago de factura de acueducto y alcantarillado.",
@@ -267,7 +316,7 @@
       "activo": true
     },
     {
-      "id": 3,
+      "id": "3",
       "nombre": "Gas",
       "categoria": "Hogar",
       "descripcion": "Pago de factura de gas domiciliario.",
@@ -276,7 +325,7 @@
       "activo": true
     },
     {
-      "id": 4,
+      "id": "4",
       "nombre": "Internet",
       "categoria": "Telecomunicaciones",
       "descripcion": "Pago del servicio de internet hogar.",
@@ -285,7 +334,7 @@
       "activo": true
     },
     {
-      "id": 5,
+      "id": "5",
       "nombre": "Telefonía móvil",
       "categoria": "Telecomunicaciones",
       "descripcion": "Pago de factura de telefonía móvil.",
@@ -294,7 +343,7 @@
       "activo": true
     },
     {
-      "id": 6,
+      "id": "6",
       "nombre": "Televisión",
       "categoria": "Telecomunicaciones",
       "descripcion": "Pago del servicio de televisión.",
@@ -305,17 +354,31 @@
   ],
   "savingsGoals": [
     {
-      "userId": 1,
-      "accountId": 2,
-      "nombre": "PC MasterRace",
-      "descripcion": "Pa comparme una PC buena pe.",
-      "montoObjetivo": 6000000,
-      "montoActual": 0,
+      "id": "meta-001",
+      "userId": "usr-001",
+      "accountId": "acc-001",
+      "nombre": "Computador",
+      "descripcion": "Ahorrar para comprar un computador.",
+      "montoObjetivo": 3000000,
+      "montoActual": 250000,
       "fechaLimite": "2027-04-30",
       "estado": "activa",
-      "createdAt": "2026-12-16T00:36:23.673Z",
-      "updatedAt": "2026-12-16T00:36:23.673Z",
-      "id": 1
+      "createdAt": "2026-11-30T15:00:00.000Z",
+      "updatedAt": "2026-12-02T15:00:00.000Z"
+    },
+    {
+      "id": "meta-002",
+      "userId": "usr-001",
+      "accountId": "acc-002",
+      "nombre": "Viaje",
+      "descripcion": "Ahorrar para vacaciones.",
+      "montoObjetivo": 1500000,
+      "montoActual": 150000,
+      "fechaLimite": "2027-06-30",
+      "estado": "activa",
+      "createdAt": "2026-12-01T15:00:00.000Z",
+      "updatedAt": "2026-12-03T15:00:00.000Z"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

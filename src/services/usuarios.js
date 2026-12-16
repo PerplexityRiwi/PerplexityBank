@@ -1,3 +1,5 @@
+import { coincideContrasena, hashearContrasena } from "../shared/contrasenas.js";
+
 const urlUsuarios = "http://localhost:3000/users";
 
 export async function obtenerUsuarioPorId(usuarioId) {
@@ -11,35 +13,36 @@ export async function obtenerUsuarioPorId(usuarioId) {
 }
 
 export async function validarCredenciales(correo, contrasena) {
-    const respuesta = await fetch(urlUsuarios);
+    const correoIngresado = correo.trim().toLowerCase();
+    const respuesta = await fetch(`${urlUsuarios}?correo=${encodeURIComponent(correoIngresado)}`);
 
     if (!respuesta.ok) {
         throw new Error(`JSON Server respondió con ${respuesta.status}`);
     }
 
     const usuarios = await respuesta.json();
-    const correoIngresado = correo.trim().toLowerCase();
+    const usuario = usuarios.find(usuario => usuario.correo === correoIngresado);
+    if (!usuario || !(await coincideContrasena(contrasena, usuario.contrasena))) return null;
 
-    const usuario = usuarios.find(
-        (usuario) =>
-            usuario.correo === correoIngresado &&
-            usuario.contrasena === contrasena
-    );
-
-    return usuario ? { id: usuario.id } : null;
+    return { id: usuario.id };
 }
 
 /**
  * Actualiza parcialmente los datos de un usuario (PATCH).
  * @param {number|string} usuarioId
- * @param {Object} datos - campos a actualizar (nombre, fechaNacimiento, correo, telefono)
+ * @param {Object} datos - campos de perfil o una nueva contraseña
  * @returns {Promise<Object>} usuario actualizado
  */
 export async function actualizarUsuario(usuarioId, datos) {
+    const cambios = { ...datos };
+    if (Object.hasOwn(cambios, "contrasena")) {
+        cambios.contrasena = await hashearContrasena(cambios.contrasena);
+    }
+
     const respuesta = await fetch(`${urlUsuarios}/${encodeURIComponent(usuarioId)}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(datos),
+        body: JSON.stringify(cambios),
     });
 
     if (!respuesta.ok) {
@@ -57,7 +60,7 @@ export async function actualizarUsuario(usuarioId, datos) {
  */
 export async function verificarContrasena(usuarioId, contrasenaActual) {
     const usuario = await obtenerUsuarioPorId(usuarioId);
-    return usuario.contrasena === contrasenaActual;
+    return coincideContrasena(contrasenaActual, usuario.contrasena);
 }
 
 /**

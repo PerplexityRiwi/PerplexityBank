@@ -1,4 +1,6 @@
 // PERP-11 | Registro y verificación de edad. Solo para datos ficticios.
+import { hashearContrasena } from "../../shared/contrasenas.js";
+
 const formulario = document.getElementById("form-registro");
 const nombre = document.getElementById("registro-nombre");
 const documento = document.getElementById("registro-documento");
@@ -163,9 +165,9 @@ formulario.addEventListener("submit", async function (evento) {
         documento: documento.value.trim(),
         fechaNacimiento: fechaNacimiento.value,
         correo: correo.value.trim().toLowerCase(),
-        telefono: telefono.value.trim(),
-        contrasena: contrasena.value
+        telefono: telefono.value.trim()
     };
+    const contrasenaIngresada = contrasena.value;
 
     botonRegistrar.disabled = true;
 
@@ -186,6 +188,7 @@ formulario.addEventListener("submit", async function (evento) {
             botonRegistrar.disabled = false;
             return;
         }
+        usuario.contrasena = await hashearContrasena(contrasenaIngresada);
         const respuesta = await fetch(urlUsuarios, {
             method: "POST",
             headers: { "Content-Type": "application/json" },

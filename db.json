@@ -6,7 +6,7 @@
       "fechaNacimiento": "2008-01-19",
       "correo": "holi@gmail.com",
       "telefono": "300 1234567",
-      "contrasena": "123456789",
+      "contrasena": "pbkdf2-sha256$600000$2IqZDZaA+tFRPiyR1Owr+g==$FblsqT66Jr1qZuCOtnQYD+vE9C4TbY8xPdWRxV3Lmxo=",
       "id": 1
     }
   ],

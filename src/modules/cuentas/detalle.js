@@ -46,11 +46,11 @@ function renderizarMovimientos(panel, datos) {
 
         const fechaFormateada = tx.date
             ? new Date(tx.date).toLocaleDateString("es-CO", {
-                  day: "2-digit",
-                  month: "short",
-                  year: "numeric",
-                  timeZone: "America/Bogota"
-              })
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+                timeZone: "America/Bogota"
+            })
             : "—";
 
         fila.innerHTML = `
@@ -97,10 +97,10 @@ async function cargarMovimientos(panel, accountId, pagina = 1) {
     mensaje.textContent = "Cargando movimientos…";
 
     try {
-        const resultado = await obtenerTransaccionesPorCuenta(accountId, pagina, POR_PAGINA);
+        const resultado = await obtenerTransaccionesPorCuenta(accountId, 1, 5);
+        renderizarMovimientos(panel, resultado.datos);
         mensaje.textContent = "";
         renderizarMovimientos(panel, resultado.datos);
-        actualizarPaginacion(panel, resultado.pagina, resultado.paginas);
 
         // Guardar estado de paginacion en el panel
         panel.dataset.accountId = accountId;

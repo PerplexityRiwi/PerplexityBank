@@ -164,9 +164,9 @@
     @apply flex flex-1 flex-col;
   }
 
-  /* Header superior */
+  /* Header superior: permanece visible en movil, sin cubrir el menu lateral. */
   .header-app {
-    @apply flex items-center gap-4 border-b-2 border-tinta/10 px-5 py-3 sm:px-8 lg:px-10;
+    @apply sticky top-0 z-20 flex items-center gap-4 border-b-2 border-tinta/10 bg-fondo px-5 py-3 sm:px-8 lg:static lg:z-auto lg:px-10;
   }
 
   /* Area de contenido principal */

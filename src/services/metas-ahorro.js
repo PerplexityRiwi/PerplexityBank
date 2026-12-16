@@ -143,7 +143,7 @@ async function ejecutarMovimiento({ cuenta, meta, monto, tipo, descripcion, mont
 
 export async function obtenerMetasDeAhorro(usuarioId) {
     if (!usuarioId) throw new Error("Inicia sesión para consultar tus metas.");
-    const consulta = new URLSearchParams({ userId: String(usuarioId), _sort: "createdAt", _order: "desc" });
+    const consulta = new URLSearchParams({ userId: String(usuarioId), _sort: "-createdAt"});
     const resultado = await solicitar(`/savingsGoals?${consulta}`, {}, "No se pudieron consultar las metas");
     const metas = Array.isArray(resultado) ? resultado : (resultado?.data ?? []);
     return metas.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));

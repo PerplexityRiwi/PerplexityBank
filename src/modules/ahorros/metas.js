@@ -1,3 +1,4 @@
+import { leerMontoCOP, esMontoOperacionValido, ERROR_MONTO_OPERACION } from "../../shared/montos.js";
 import { obtenerCuentasDelUsuario } from "../../services/cuentas.js";
 import {
     obtenerMetasDeAhorro,
@@ -11,6 +12,7 @@ import { obtenerSesion } from "../../shared/sesion.js";
 const formulario = document.getElementById("form-crear-meta");
 const selectorCuenta = document.getElementById("meta-cuenta");
 const campoFecha = document.getElementById("meta-fecha");
+const campoObjetivo = document.getElementById("meta-objetivo");
 const botonCrear = document.getElementById("meta-crear");
 const mensajeFormulario = document.getElementById("meta-form-mensaje");
 const mensajeMetas = document.getElementById("metas-mensaje");
@@ -176,18 +178,18 @@ async function solicitarMonto(meta, accion) {
         text: esAporte
             ? `El aporte se descontará de la cuenta asociada. Te faltan ${moneda.format(disponible)} para alcanzar el objetivo.`
             : `El dinero regresará a la cuenta bancaria asociada. Tienes ${moneda.format(disponible)} ahorrados.`,
-        input: "number",
+        input: "text",
         inputLabel: "Monto en pesos colombianos",
-        inputAttributes: { min: "1000", step: "1000", max: String(disponible) },
-        inputPlaceholder: "Ej. 50000",
+        inputAttributes: { inputmode: "numeric" },
+        inputPlaceholder: "Ej. 451.323",
         showCancelButton: true,
         confirmButtonText: esAporte ? "Continuar con el aporte" : "Continuar con el retiro",
         cancelButtonText: "Volver",
         reverseButtons: true,
         inputValidator: (valor) => {
-            const monto = Number(valor);
-            if (!Number.isSafeInteger(monto) || monto < 1000 || monto % 1000 !== 0) {
-                return "Ingresa un valor de al menos $1.000 y en múltiplos de $1.000.";
+            const monto = leerMontoCOP(valor);
+            if (!esMontoOperacionValido(monto)) {
+                return ERROR_MONTO_OPERACION;
             }
             if (monto > disponible) return "El monto supera el dinero disponible.";
             return undefined;
@@ -200,7 +202,7 @@ async function solicitarMonto(meta, accion) {
     try {
         const usuarioId = obtenerSesion();
         if (!usuarioId) throw new Error("La sesión expiró. Inicia sesión nuevamente.");
-        const monto = Number(decision.value);
+        const monto = leerMontoCOP(decision.value);
         const resultado = esAporte
             ? await aportarAMeta(usuarioId, meta.id, monto)
             : await retirarDeMeta(usuarioId, meta.id, monto);
@@ -263,6 +265,13 @@ formulario.addEventListener("submit", async (evento) => {
     evento.preventDefault();
     if (procesando || !formulario.reportValidity()) return;
 
+    const montoObjetivo = leerMontoCOP(campoObjetivo.value);
+    if (!esMontoOperacionValido(montoObjetivo)) {
+        await mostrarError(new Error(ERROR_MONTO_OPERACION), "Monto inválido");
+        campoObjetivo.focus();
+        return;
+    }
+
     const usuarioId = obtenerSesion();
     if (!usuarioId) {
         await mostrarError(new Error("Inicia sesión para crear una meta."));
@@ -276,7 +285,7 @@ formulario.addEventListener("submit", async (evento) => {
         await crearMetaDeAhorro(usuarioId, {
             nombre: document.getElementById("meta-nombre").value,
             descripcion: document.getElementById("meta-descripcion").value,
-            montoObjetivo: document.getElementById("meta-objetivo").valueAsNumber,
+            montoObjetivo,
             cuentaId: selectorCuenta.value,
             fechaLimite: campoFecha.value
         });

@@ -1,3 +1,4 @@
+import { leerMontoCOP, esMontoOperacionValido, ERROR_MONTO_OPERACION } from "../shared/montos.js";
 const api = "http://localhost:3000";
 
 function enviarJson(url, metodo, datos) {
@@ -32,15 +33,16 @@ export async function depositarEnCuenta(usuarioId, cuentaId, monto, descripcion 
         throw new Error("La cuenta está bloqueada.");
     }
 
-    if (!Number.isFinite(monto) || monto <= 0) {
-        throw new Error("El monto debe ser mayor a cero.");
+    const montoNumerico = leerMontoCOP(monto);
+    if (!esMontoOperacionValido(montoNumerico)) {
+        throw new Error(ERROR_MONTO_OPERACION);
     }
 
     if (!Number.isSafeInteger(cuenta.saldo) || cuenta.saldo < 0) {
         throw new Error("El saldo de la cuenta no es válido.");
     }
 
-    const saldoNuevo = cuenta.saldo + monto;
+    const saldoNuevo = cuenta.saldo + montoNumerico;
 
     if (!Number.isSafeInteger(saldoNuevo)) {
         throw new Error("El saldo resultante no es válido.");
@@ -49,7 +51,7 @@ export async function depositarEnCuenta(usuarioId, cuentaId, monto, descripcion 
     const movimiento = {
         accountId: cuenta.id,
         type: "deposito",
-        amount: monto,
+        amount: montoNumerico,
         description: descripcion || "Depósito a cuenta propia",
         targetAccount: null,
         balanceAfter: saldoNuevo,

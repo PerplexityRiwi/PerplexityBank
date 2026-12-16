@@ -1,3 +1,4 @@
+import { leerMontoCOP, esMontoOperacionValido, ERROR_MONTO_OPERACION } from "../../shared/montos.js";
 import { obtenerSesion } from "../../shared/sesion.js";
 import { obtenerCuentasDelUsuario } from "../../services/cuentas.js";
 import { buscarCuentaPorNumero, transferirATerceros } from "../../services/transferencias.js";
@@ -181,7 +182,8 @@ function actualizarResumen() {
 
     const cuentaOrigenId = selectorOrigen?.value;
     const cuentaOrigen = cuentasUsuario.find((c) => String(c.id) === String(cuentaOrigenId));
-    const monto = Number(inputMonto?.value) || 0;
+    const valor = leerMontoCOP(inputMonto?.value);
+    const monto = esMontoOperacionValido(valor) ? valor : 0;
 
     if (montoEl) {
         montoEl.textContent = monto > 0 ? formatoMoneda.format(monto) : "$ 0";
@@ -225,7 +227,7 @@ async function enviarTransferencia(evento) {
     const botonEnviar = document.getElementById("terceros-enviar");
 
     const cuentaOrigenId = selectorOrigen?.value;
-    const monto = Number(inputMonto?.value);
+    const monto = leerMontoCOP(inputMonto?.value);
     const descripcion = inputDescripcion?.value.trim() || "";
 
     // Validaciones
@@ -239,8 +241,8 @@ async function enviarTransferencia(evento) {
         return;
     }
 
-    if (!Number.isSafeInteger(monto) || monto < 1000 || monto % 1000 !== 0) {
-        mostrarError("terceros-error-general", "El monto debe ser de al menos $1.000 y en múltiplos de $1.000.");
+    if (!esMontoOperacionValido(monto)) {
+        mostrarError("terceros-error-general", ERROR_MONTO_OPERACION);
         return;
     }
 

@@ -1,3 +1,4 @@
+import { leerMontoCOP, esMontoOperacionValido, MONTO_MINIMO_OPERACION } from "../shared/montos.js";
 const API = "http://localhost:3000";
 
 async function solicitar(ruta, opciones = {}, mensajeError = "No se pudo completar la operación.") {
@@ -29,8 +30,8 @@ async function solicitar(ruta, opciones = {}, mensajeError = "No se pudo complet
 }
 
 function validarMonto(monto, etiqueta = "El monto") {
-    if (!Number.isSafeInteger(monto) || monto < 1000 || monto % 1000 !== 0) {
-        throw new Error(`${etiqueta} debe ser de al menos $1.000 y en múltiplos de $1.000.`);
+    if (!esMontoOperacionValido(monto)) {
+        throw new Error(etiqueta + " debe ser un valor entero de al menos $" + MONTO_MINIMO_OPERACION + ".");
     }
 }
 
@@ -153,7 +154,7 @@ export async function crearMetaDeAhorro(usuarioId, datos) {
     if (!usuarioId) throw new Error("Inicia sesión para crear una meta.");
     const nombre = String(datos.nombre ?? "").trim();
     const descripcion = String(datos.descripcion ?? "").trim();
-    const montoObjetivo = Number(datos.montoObjetivo);
+    const montoObjetivo = leerMontoCOP(datos.montoObjetivo);
     const cuentaId = datos.cuentaId;
     const fechaLimite = String(datos.fechaLimite ?? "").trim();
 

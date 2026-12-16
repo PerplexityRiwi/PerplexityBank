@@ -1,8 +1,9 @@
+import { esMontoRetiroValido, ERROR_MONTO_RETIRO } from "../shared/montos.js";
 const api = "http://localhost:3000";
 
 export function errorDelMonto(monto, saldo) {
-    if (!Number.isSafeInteger(monto) || monto < 10000 || monto % 10000 !== 0) {
-        return "Ingresa al menos $10.000, en múltiplos de $10.000.";
+    if (!esMontoRetiroValido(monto)) {
+        return ERROR_MONTO_RETIRO;
     }
     if (!Number.isSafeInteger(saldo) || saldo < 0) return "No se pudo validar el saldo.";
     if (monto > saldo) return "El monto supera el saldo disponible.";

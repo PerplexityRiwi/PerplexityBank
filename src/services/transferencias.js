@@ -1,3 +1,4 @@
+import { leerMontoCOP, esMontoOperacionValido, ERROR_MONTO_OPERACION } from "../shared/montos.js";
 import { obtenerCuentasDelUsuario } from "./cuentas.js";
 
 const urlCuentas = "http://localhost:3000/accounts";
@@ -94,9 +95,9 @@ export async function transferirEntreCuentas({
         throw new Error("Las cuentas de origen y destino deben ser diferentes.");
     }
 
-    const montoNumerico = Number(monto);
-    if (!Number.isSafeInteger(montoNumerico) || montoNumerico < 1000 || montoNumerico % 1000 !== 0) {
-        throw new Error("El monto debe ser un valor entero de al menos $1.000 y en múltiplos de $1.000.");
+    const montoNumerico = leerMontoCOP(monto);
+    if (!esMontoOperacionValido(montoNumerico)) {
+        throw new Error(ERROR_MONTO_OPERACION);
     }
 
     const detalle = String(descripcion).trim();
@@ -228,9 +229,9 @@ export async function transferirATerceros({
         throw new Error("Ingresa el número de la cuenta destino.");
     }
 
-    const montoNumerico = Number(monto);
-    if (!Number.isSafeInteger(montoNumerico) || montoNumerico < 1000 || montoNumerico % 1000 !== 0) {
-        throw new Error("El monto debe ser un valor entero de al menos $1.000 y en múltiplos de $1.000.");
+    const montoNumerico = leerMontoCOP(monto);
+    if (!esMontoOperacionValido(montoNumerico)) {
+        throw new Error(ERROR_MONTO_OPERACION);
     }
 
     const detalle = String(descripcion).trim();
@@ -272,7 +273,8 @@ export async function transferirATerceros({
     const saldoOrigen = Number(cuentaOrigen.saldo);
     const saldoDestino = Number(cuentaDestino.saldo);
 
-    if (!Number.isSafeInteger(saldoOrigen) || !Number.isSafeInteger(saldoDestino)) {
+    if (!Number.isSafeInteger(saldoOrigen) || !Number.isSafeInteger(saldoDestino)
+        || !Number.isSafeInteger(saldoDestino + montoNumerico)) {
         throw new Error("No se pudieron validar los saldos de las cuentas.");
     }
 

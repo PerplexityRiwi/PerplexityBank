@@ -199,11 +199,11 @@
                   <div class="relative">
                     <span
                       class="absolute left-3 top-1/2 -translate-y-1/2 text-lg font-semibold text-neutro-600">$</span>
-                    <input id="deposito-monto" name="monto" type="number" min="1000" step="1000"
+                    <input id="deposito-monto" name="monto" type="text" inputmode="numeric"
                       class="campo-control pl-8" placeholder="0" required aria-describedby="deposito-monto-error">
                   </div>
                   <p id="deposito-monto-error" class="campo-error" hidden></p>
-                  <p class="mt-1 text-xs text-neutro-600">Monto minimo: $1.000</p>
+                  <p class="mt-1 text-xs text-neutro-600">Monto mínimo: $1. Ej. 451.323</p>
                 </div>
 
                 <div>
@@ -274,11 +274,11 @@
                   <div class="relative">
                     <span
                       class="absolute left-3 top-1/2 -translate-y-1/2 text-lg font-semibold text-neutro-600">$</span>
-                    <input id="retiro-monto" name="monto" type="number" min="10000" step="10000"
+                    <input id="retiro-monto" name="monto" type="text" inputmode="numeric"
                       class="campo-control pl-8" placeholder="0" required aria-describedby="retiro-monto-error">
                   </div>
                   <p id="retiro-monto-error" class="campo-error" hidden></p>
-                  <p class="mt-1 text-xs text-neutro-600">Monto minimo: $10.000 · Multiplos de $10.000</p>
+                  <p class="mt-1 text-xs text-neutro-600">Monto mínimo: $100 · Múltiplos de $100 (ej. $4.500)</p>
                 </div>
 
                 <button id="retiro-enviar" type="submit" class="btn-primario mt-2 w-full">
@@ -353,11 +353,11 @@
                   <div class="relative">
                     <span
                       class="absolute left-3 top-1/2 -translate-y-1/2 text-lg font-semibold text-neutro-600">$</span>
-                    <input id="transferencia-monto" name="monto" type="number" min="1000" step="1000"
+                    <input id="transferencia-monto" name="monto" type="text" inputmode="numeric"
                       class="campo-control pl-8" placeholder="0" required aria-describedby="transferencia-monto-error">
                   </div>
                   <p id="transferencia-monto-error" class="campo-error" hidden></p>
-                  <p class="mt-1 text-xs text-neutro-600">Monto minimo: $1.000</p>
+                  <p class="mt-1 text-xs text-neutro-600">Monto mínimo: $1. Ej. 451.323</p>
                 </div>
 
                 <div>
@@ -442,10 +442,10 @@
                   <div class="relative">
                     <span
                       class="absolute left-3 top-1/2 -translate-y-1/2 text-lg font-semibold text-neutro-600">$</span>
-                    <input id="terceros-monto" name="monto" type="number" min="1000" step="1000"
+                    <input id="terceros-monto" name="monto" type="text" inputmode="numeric"
                       class="campo-control pl-8" placeholder="0" required>
                   </div>
-                  <p class="mt-1 text-xs text-neutro-600">Monto minimo: $1.000</p>
+                  <p class="mt-1 text-xs text-neutro-600">Monto mínimo: $1. Ej. 451.323</p>
                 </div>
 
                 <div>
@@ -533,11 +533,11 @@
                   <label for="pago-servicios-monto" class="campo-etiqueta">Valor a pagar</label>
                   <div class="relative">
                     <span class="absolute left-3 top-1/2 -translate-y-1/2 text-lg font-semibold text-neutro-600">$</span>
-                    <input id="pago-servicios-monto" name="monto" type="number" min="1000" step="1000"
+                    <input id="pago-servicios-monto" name="monto" type="text" inputmode="numeric"
                       class="campo-control pl-8" placeholder="0" required>
                   </div>
                   <p id="pago-servicios-monto-error" class="campo-error" hidden></p>
-                  <p class="mt-1 text-xs text-neutro-600">Monto mínimo: $1.000, en múltiplos de $1.000.</p>
+                  <p class="mt-1 text-xs text-neutro-600">Monto mínimo: $1. Ej. 451.323</p>
                 </div>
 
                 <button id="pago-servicios-enviar" type="submit" class="btn-primario mt-2 w-full" disabled>

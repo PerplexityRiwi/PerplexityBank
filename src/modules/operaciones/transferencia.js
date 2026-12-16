@@ -1,3 +1,4 @@
+import { leerMontoCOP, esMontoOperacionValido, ERROR_MONTO_OPERACION } from "../../shared/montos.js";
 import { obtenerCuentasDelUsuario } from "../../services/cuentas.js";
 import { transferirEntreCuentas } from "../../services/transferencias.js";
 import { obtenerSesion } from "../../shared/sesion.js";
@@ -106,16 +107,16 @@ function limpiarErrores() {
 function actualizarResumen() {
     const cuentaOrigen = cuentaPorId(selectorOrigen.value);
     const cuentaDestino = cuentaPorId(selectorDestino.value);
-    const monto = Number(campoMonto.value);
+    const monto = leerMontoCOP(campoMonto.value);
 
     campoResumenOrigen.textContent = cuentaOrigen ? nombreCuenta(cuentaOrigen) : "—";
     campoResumenDestino.textContent = cuentaDestino ? nombreCuenta(cuentaDestino) : "—";
-    campoResumenMonto.textContent = Number.isFinite(monto) && monto > 0 ? moneda.format(monto) : moneda.format(0);
+    campoResumenMonto.textContent = esMontoOperacionValido(monto) ? moneda.format(monto) : moneda.format(0);
     campoResumenSaldoOrigen.textContent = cuentaOrigen
-        ? moneda.format(Number(cuentaOrigen.saldo) - (Number.isFinite(monto) ? monto : 0))
+        ? moneda.format(Number(cuentaOrigen.saldo) - (esMontoOperacionValido(monto) ? monto : 0))
         : "—";
     campoResumenSaldoDestino.textContent = cuentaDestino
-        ? moneda.format(Number(cuentaDestino.saldo) + (Number.isFinite(monto) ? monto : 0))
+        ? moneda.format(Number(cuentaDestino.saldo) + (esMontoOperacionValido(monto) ? monto : 0))
         : "—";
 }
 
@@ -124,7 +125,7 @@ function validarFormulario() {
 
     const cuentaOrigen = cuentaPorId(selectorOrigen.value);
     const cuentaDestino = cuentaPorId(selectorDestino.value);
-    const monto = Number(campoMonto.value);
+    const monto = leerMontoCOP(campoMonto.value);
 
     if (!cuentaOrigen) {
         mostrarError(selectorOrigen, "Selecciona una cuenta de origen.");
@@ -146,8 +147,8 @@ function validarFormulario() {
         return null;
     }
 
-    if (!Number.isSafeInteger(monto) || monto < 1000 || monto % 1000 !== 0) {
-        mostrarError(campoMonto, "Ingresa un monto entero de al menos $1.000 y en múltiplos de $1.000.");
+    if (!esMontoOperacionValido(monto)) {
+        mostrarError(campoMonto, ERROR_MONTO_OPERACION);
         return null;
     }
 

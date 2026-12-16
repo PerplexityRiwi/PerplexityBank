@@ -1,3 +1,4 @@
+import { leerMontoCOP, esMontoOperacionValido, ERROR_MONTO_OPERACION } from "../../shared/montos.js";
 import { obtenerCuentasDelUsuario } from "../../services/cuentas.js";
 import { obtenerServiciosDisponibles, pagarServicio } from "../../services/pagos-servicios.js";
 import { obtenerSesion } from "../../shared/sesion.js";
@@ -125,8 +126,8 @@ function actualizarServicio() {
 function actualizarResumen() {
     const servicio = servicioSeleccionado();
     const cuenta = cuentaSeleccionada();
-    const monto = campoMonto.valueAsNumber;
-    const montoValido = Number.isSafeInteger(monto) && monto >= 1000 && monto % 1000 === 0;
+    const monto = leerMontoCOP(campoMonto.value);
+    const montoValido = esMontoOperacionValido(monto);
 
     resumenServicio.textContent = servicio?.nombre || "—";
     resumenReferencia.textContent = campoReferencia.value.trim() || "—";
@@ -141,7 +142,7 @@ function validarFormulario() {
     const servicio = servicioSeleccionado();
     const cuenta = cuentaSeleccionada();
     const referencia = campoReferencia.value.trim();
-    const monto = campoMonto.valueAsNumber;
+    const monto = leerMontoCOP(campoMonto.value);
     let valido = true;
 
     if (!servicio) {
@@ -165,9 +166,9 @@ function validarFormulario() {
         valido = false;
     } else limpiarError("pago-servicios-cuenta");
 
-    if (campoMonto.value === "" || !Number.isSafeInteger(monto) || monto < 1000 || monto % 1000 !== 0) {
+    if (!esMontoOperacionValido(monto)) {
         if (intentoEnvio || camposTocados.has("pago-servicios-monto")) {
-            mostrarError("pago-servicios-monto", "Ingresa un monto válido de al menos $1.000 y en múltiplos de $1.000.");
+            mostrarError("pago-servicios-monto", ERROR_MONTO_OPERACION);
         }
         valido = false;
     } else if (cuenta && monto > Number(cuenta.saldo)) {
@@ -211,7 +212,7 @@ formulario.addEventListener("submit", async (evento) => {
     const servicio = servicioSeleccionado();
     const cuenta = cuentaSeleccionada();
     const referencia = campoReferencia.value.trim();
-    const monto = campoMonto.valueAsNumber;
+    const monto = leerMontoCOP(campoMonto.value);
     const usuarioId = obtenerSesion();
     const saldoNuevo = Number(cuenta.saldo) - monto;
 

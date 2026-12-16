@@ -1,3 +1,4 @@
+import { leerMontoCOP, esMontoRetiroValido } from "../../shared/montos.js";
 import { obtenerCuentasDelUsuario } from "../../services/cuentas.js";
 import { errorDelMonto, retirarDeCuenta } from "../../services/retiros.js";
 import { obtenerSesion } from "../../shared/sesion.js";
@@ -24,9 +25,9 @@ function escribirResumen(campo, texto) {
 
 function actualizarResumen() {
     const cuenta = cuentaSeleccionada();
-    const valor = monto.valueAsNumber;
+    const valor = leerMontoCOP(monto.value);
     escribirResumen("cuenta", cuenta ? `${cuenta.tipo} · ${cuenta.numero}` : "—");
-    escribirResumen("monto", pesos.format(Number.isFinite(valor) && valor > 0 ? valor : 0));
+    escribirResumen("monto", pesos.format(esMontoRetiroValido(valor) ? valor : 0));
     escribirResumen("saldo", cuenta ? pesos.format(cuenta.saldo) : "—");
     const proyeccionValida = cuenta && !errorDelMonto(valor, cuenta.saldo);
     escribirResumen("saldo-nuevo", proyeccionValida ? pesos.format(cuenta.saldo - valor) : "—");
@@ -82,7 +83,7 @@ async function confirmarRetiro(evento) {
 
     const usuarioId = obtenerSesion();
     const cuenta = cuentaSeleccionada();
-    const valor = monto.valueAsNumber;
+    const valor = leerMontoCOP(monto.value);
     const errorCuenta = !cuenta || cuenta.bloqueada ? "Selecciona una cuenta propia activa." : "";
     mostrarError(selector, errorCuenta);
     const errorMonto = cuenta ? errorDelMonto(valor, cuenta.saldo) : "";

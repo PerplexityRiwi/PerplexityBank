@@ -1,3 +1,4 @@
+import { leerMontoCOP, esMontoOperacionValido, ERROR_MONTO_OPERACION } from "../shared/montos.js";
 const api = "http://localhost:3000";
 
 async function solicitar(url, opciones, mensajeError) {
@@ -36,9 +37,9 @@ async function ejecutarPago({ usuarioId, cuentaId, servicioId, referencia, monto
         throw new Error("Selecciona una cuenta para realizar el pago.");
     }
 
-    const montoNumerico = Number(monto);
-    if (!Number.isSafeInteger(montoNumerico) || montoNumerico < 1000 || montoNumerico % 1000 !== 0) {
-        throw new Error("El monto debe ser un valor entero de al menos $1.000 y en múltiplos de $1.000.");
+    const montoNumerico = leerMontoCOP(monto);
+    if (!esMontoOperacionValido(montoNumerico)) {
+        throw new Error(ERROR_MONTO_OPERACION);
     }
 
     const referenciaNormalizada = String(referencia ?? "").trim();

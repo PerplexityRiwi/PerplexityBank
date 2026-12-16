@@ -1,3 +1,4 @@
+import { leerMontoCOP, esMontoOperacionValido, ERROR_MONTO_OPERACION } from "../../shared/montos.js";
 import { obtenerCuentasDelUsuario } from "../../services/cuentas.js";
 import { obtenerSesion } from "../../shared/sesion.js";
 import { depositarEnCuenta } from "../../services/depositos.js";
@@ -82,7 +83,7 @@ formulario.addEventListener("submit", async (evento) => {
     if (enviando || !validarDeposito()) return;
 
     const cuenta = obtenerCuentaSeleccionada();
-    const valor = monto.valueAsNumber;
+    const valor = leerMontoCOP(monto.value);
     const numero = String(cuenta.numero).slice(-4);
     const saldoNuevo = Number(cuenta.saldo) + valor;
     const usuarioId = obtenerSesion();
@@ -170,18 +171,14 @@ function obtenerCuentaSeleccionada() {
 
 function validarDeposito() {
     const cuenta = obtenerCuentaSeleccionada();
-    const valor = monto.valueAsNumber;
+    const valor = leerMontoCOP(monto.value);
 
     let error = "";
 
-    if (monto.validity.badInput) {
-        error = "Ingresa un monto numérico válido.";
-    } else if (monto.value === "") {
+    if (monto.value.trim() === "") {
         error = "Ingresa el monto a depositar.";
-    } else if (!Number.isFinite(valor) || valor <= 0) {
-        error = "El monto debe ser mayor a cero.";
-    } else if (!monto.validity.valid) {
-        error = monto.validationMessage;
+    } else if (!esMontoOperacionValido(valor)) {
+        error = ERROR_MONTO_OPERACION;
     }
 
     errorMonto.textContent = error;
@@ -196,11 +193,9 @@ function validarDeposito() {
 
 function actualizarResumen() {
     const cuenta = obtenerCuentaSeleccionada();
-    const valor = monto.valueAsNumber;
+    const valor = leerMontoCOP(monto.value);
 
-    const montoValido = Number.isFinite(valor)
-        && valor > 0
-        && monto.validity.valid;
+    const montoValido = esMontoOperacionValido(valor);
 
     resumenMonto.textContent = montoValido
         ? formatoMoneda.format(valor)

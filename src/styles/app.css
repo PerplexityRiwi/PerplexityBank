@@ -353,3 +353,33 @@ html.dark .sidebar .nav-enlace.nav-activo {
 html.dark .sidebar #sidebar-cerrar {
     color: #ffffff;
 }
+
+.operaciones-selector {
+  @apply mb-6 grid grid-cols-2 gap-2 xl:grid-cols-5;
+}
+
+.operaciones-selector > .operacion-tab {
+  @apply m-0 min-h-[56px] min-w-0 flex-col justify-center gap-1 rounded-lg
+    border border-tinta/10 bg-superficie px-2 py-2 text-center text-xs
+    normal-case tracking-normal hover:border-tinta/40
+    focus-visible:outline focus-visible:outline-2 focus-visible:outline-acento
+    sm:flex-row sm:gap-2 sm:text-sm;
+}
+
+.operaciones-selector > .operacion-tab[aria-selected="true"] {
+  @apply border-acento bg-acento/10 text-tinta;
+}
+
+.operaciones-selector > #tab-pago-servicios {
+  @apply col-span-2 xl:col-span-1;
+}
+
+@media (450px <= width < 1024px) {
+  .operaciones-selector {
+    grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+  }
+
+  .operaciones-selector > #tab-pago-servicios {
+    grid-column: auto;
+  }
+}

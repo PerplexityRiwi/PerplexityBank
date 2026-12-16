@@ -6,6 +6,15 @@ const fechaNacimiento = document.getElementById("registro-fecha-nacimiento");
 const correo = document.getElementById("registro-correo");
 const telefono = document.getElementById("registro-telefono");
 const contrasena = document.getElementById("registro-contrasena");
+const botonMostrar = formulario.querySelector('[data-action="alternar-contrasena"]');
+
+// Alternar visibilidad sin modificar el valor de la contraseña.
+botonMostrar.addEventListener("click", () => {
+    const mostrar = contrasena.type === "password";
+    contrasena.type = mostrar ? "text" : "password";
+    botonMostrar.textContent = mostrar ? "Ocultar" : "Mostrar";
+    botonMostrar.setAttribute("aria-pressed", String(mostrar));
+});
 
 const botonesContinuar = formulario.querySelectorAll('[data-action="paso-siguiente"]');
 const botonRegistrar = document.getElementById("registro-enviar");

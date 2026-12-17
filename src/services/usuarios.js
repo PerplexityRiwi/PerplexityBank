@@ -1,4 +1,5 @@
 import { coincideContrasena, hashearContrasena } from "../shared/contrasenas.js";
+import { obtenerSesion } from "../shared/sesion.js";
 
 const urlUsuarios = "http://localhost:3000/users";
 
@@ -24,7 +25,11 @@ export async function validarCredenciales(correo, contrasena) {
     const usuario = usuarios.find(usuario => usuario.correo === correoIngresado);
     if (!usuario || !(await coincideContrasena(contrasena, usuario.contrasena))) return null;
 
-    return { id: usuario.id };
+    return {
+        id: usuario.id,
+        rol: usuario.rol ?? "cliente",
+        bloqueado: Boolean(usuario.bloqueado)
+    };
 }
 
 /**
@@ -34,6 +39,27 @@ export async function validarCredenciales(correo, contrasena) {
  * @returns {Promise<Object>} usuario actualizado
  */
 export async function actualizarUsuario(usuarioId, datos) {
+    const usuarioSesion = obtenerSesion();
+
+    if (!usuarioSesion || String(usuarioId) !== String(usuarioSesion)) {
+        throw new Error("Solo puedes modificar tu propio perfil.");
+    }
+
+    const camposPermitidos = [
+        "nombre",
+        "fechaNacimiento",
+        "correo",
+        "telefono",
+        "contrasena"
+    ];
+
+    const camposInvalidos = Object.keys(datos).some(
+        campo => !camposPermitidos.includes(campo)
+    );
+
+    if (camposInvalidos) {
+        throw new Error("Estás intentando modificar campos restringidos.");
+    }
     const cambios = { ...datos };
     if (Object.hasOwn(cambios, "contrasena")) {
         cambios.contrasena = await hashearContrasena(cambios.contrasena);
@@ -71,4 +97,111 @@ export async function verificarContrasena(usuarioId, contrasenaActual) {
  */
 export async function cambiarContrasena(usuarioId, nuevaContrasena) {
     return actualizarUsuario(usuarioId, { contrasena: nuevaContrasena });
+}
+
+export async function cambiarRolUsuario(usuarioId, nuevoRol) {
+    const usuarioSesion = obtenerSesion();
+
+    if (!usuarioSesion) {
+        throw new Error("Debes iniciar sesión.");
+    }
+
+    const administrador = await obtenerUsuarioPorId(usuarioSesion);
+
+    if (administrador.rol !== "admin" || administrador.bloqueado) {
+        throw new Error("No tienes permisos de administrador.");
+    }
+
+    if (!["cliente", "admin"].includes(nuevoRol)) {
+        throw new Error("El rol seleccionado no es válido.");
+    }
+
+    const respuesta = await fetch(
+        `${urlUsuarios}/${encodeURIComponent(usuarioId)}`,
+        {
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                rol: nuevoRol
+            })
+        }
+    );
+
+    if (!respuesta.ok) {
+        throw new Error("No se pudo actualizar el rol.");
+    }
+
+    return respuesta.json();
+}
+
+export async function obtenerUsuariosAdmin() {
+    const usuarioId = obtenerSesion();
+
+    if (!usuarioId) {
+        throw new Error("Debes iniciar sesión.");
+    }
+
+    const administrador = await obtenerUsuarioPorId(usuarioId);
+
+    if (administrador.rol !== "admin" || administrador.bloqueado) {
+        throw new Error("No tienes permisos de administrador.");
+    }
+
+    const respuesta = await fetch(urlUsuarios);
+
+    if (!respuesta.ok) {
+        throw new Error("No se pudieron consultar los usuarios.");
+    }
+
+    const usuarios = await respuesta.json();
+
+    return usuarios.map(usuario => ({
+        id: usuario.id,
+        nombre: usuario.nombre,
+        documento: usuario.documento,
+        correo: usuario.correo,
+        rol: usuario.rol ?? "cliente",
+        bloqueado: Boolean(usuario.bloqueado)
+    }));
+}
+
+export async function cambiarBloqueoUsuario(usuarioId, bloqueado) {
+    const usuarioSesion = obtenerSesion();
+
+    if (!usuarioSesion) {
+        throw new Error("Debes iniciar sesión.");
+    }
+
+    const administrador = await obtenerUsuarioPorId(usuarioSesion);
+
+    if (administrador.rol !== "admin" || administrador.bloqueado) {
+        throw new Error("No tienes permisos de administrador.");
+    }
+
+    if (String(usuarioId) === String(usuarioSesion)) {
+        throw new Error("No puedes bloquear tu propio usuario.");
+    }
+
+    if (typeof bloqueado !== "boolean") {
+        throw new Error("El estado de bloqueo no es válido.");
+    }
+
+    const respuesta = await fetch(
+        `${urlUsuarios}/${encodeURIComponent(usuarioId)}`,
+        {
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ bloqueado })
+        }
+    );
+
+    if (!respuesta.ok) {
+        throw new Error("No se pudo actualizar el estado del usuario.");
+    }
+
+    return respuesta.json();
 }

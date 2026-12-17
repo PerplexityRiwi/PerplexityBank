@@ -7,7 +7,20 @@
       "fechaNacimiento": "2000-01-15",
       "correo": "holi@gmail.com",
       "telefono": "3001234567",
-      "contrasena": "pbkdf2-sha256$600000$oysiwqdFD4/YI++/elKBFQ==$M9PaT0QSpiG6PKO6P9GjwkQt38DV4twTPoGAeycxj94="
+      "contrasena": "pbkdf2-sha256$600000$oysiwqdFD4/YI++/elKBFQ==$M9PaT0QSpiG6PKO6P9GjwkQt38DV4twTPoGAeycxj94=",
+      "rol": "cliente",
+      "bloqueado": false
+    },
+    {
+      "id": "usr-002",
+      "nombre": "Juan Daniel",
+      "documento": "1000000043",
+      "fechaNacimiento": "1990-01-15",
+      "correo": "admin@gmail.com",
+      "telefono": "3005550143",
+      "contrasena": "pbkdf2-sha256$600000$JdQOya42DiXw7uZuODwoQA==$0Z3BlQhXZInU1bkUo8k7iCcq00/Eo+fZBeQQw7lQF3A=",
+      "rol": "admin",
+      "bloqueado": false
     }
   ],
   "accounts": [
@@ -37,6 +50,15 @@
       "saldo": 505000,
       "bloqueada": true,
       "fechaApertura": "2026-11-01T13:00:00.000Z"
+    },
+    {
+      "id": "acc-004",
+      "userId": "usr-002",
+      "tipo": "Ahorros",
+      "numero": "00010004",
+      "saldo": 770000,
+      "bloqueada": false,
+      "fechaApertura": "2026-12-01T13:00:00.000Z"
     }
   ],
   "transactions": [
@@ -294,6 +316,59 @@
       "targetAccount": null,
       "balanceAfter": 505000,
       "date": "2026-12-11T15:00:00.000Z"
+    },
+    {
+      "id": "tx-25",
+      "accountId": "acc-004",
+      "type": "deposito",
+      "amount": 1000000,
+      "description": "Depósito inicial",
+      "date": "2026-12-01T15:00:00.000Z",
+      "targetAccount": null,
+      "balanceAfter": 1000000
+    },
+    {
+      "id": "tx-26",
+      "accountId": "acc-004",
+      "type": "retiro",
+      "amount": 100000,
+      "description": "Retiro de cuenta propia",
+      "date": "2026-12-03T15:00:00.000Z",
+      "targetAccount": null,
+      "balanceAfter": 900000
+    },
+    {
+      "id": "tx-27",
+      "accountId": "acc-004",
+      "type": "deposito",
+      "amount": 150000,
+      "description": "Depósito a cuenta propia",
+      "date": "2026-12-05T15:00:00.000Z",
+      "targetAccount": null,
+      "balanceAfter": 1050000
+    },
+    {
+      "id": "tx-28",
+      "accountId": "acc-004",
+      "type": "pago_servicio",
+      "amount": 80000,
+      "description": "Pago de servicio: Internet",
+      "date": "2026-12-08T15:00:00.000Z",
+      "serviceId": "4",
+      "serviceName": "Internet",
+      "serviceReference": "900000043",
+      "targetAccount": null,
+      "balanceAfter": 970000
+    },
+    {
+      "id": "tx-29",
+      "accountId": "acc-004",
+      "type": "retiro",
+      "amount": 200000,
+      "description": "Aporte a meta de ahorro: Fondo de emergencia",
+      "date": "2026-12-10T15:00:00.000Z",
+      "targetAccount": null,
+      "balanceAfter": 770000
     }
   ],
   "services": [
@@ -378,6 +453,19 @@
       "estado": "activa",
       "createdAt": "2026-12-01T15:00:00.000Z",
       "updatedAt": "2026-12-03T15:00:00.000Z"
+    },
+    {
+      "id": "meta-003",
+      "userId": "usr-002",
+      "accountId": "acc-004",
+      "nombre": "Fondo de emergencia",
+      "descripcion": "Reserva personal para imprevistos.",
+      "montoObjetivo": 2000000,
+      "montoActual": 200000,
+      "fechaLimite": "2027-06-30",
+      "estado": "activa",
+      "createdAt": "2026-12-09T15:00:00.000Z",
+      "updatedAt": "2026-12-10T15:00:00.000Z"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

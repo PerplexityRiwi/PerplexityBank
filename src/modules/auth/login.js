@@ -43,8 +43,18 @@ formulario.addEventListener("submit", async (evento) => {
             return;
         }
 
+        if (usuario.bloqueado) {
+            mensaje.textContent =
+                "Tu usuario está bloqueado. Contacta al administrador.";
+            return;
+        }
+
         guardarSesion(usuario.id);
-        window.location.href = "./pages/dashboard.html";
+
+        window.location.href = usuario.rol === "admin"
+            ? "./pages/admin.html"
+            : "./pages/dashboard.html";
+
     } catch {
         mensaje.textContent = "No se pudo verificar el inicio de sesión. Intenta de nuevo.";
     } finally {

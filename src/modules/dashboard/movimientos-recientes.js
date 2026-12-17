@@ -20,7 +20,8 @@ const tipos = new Map([
     ["deposito", { nombre: "Depósito", esIngreso: true }],
     ["retiro", { nombre: "Retiro", esIngreso: false }],
     ["transferencia_envio", { nombre: "Transferencia enviada", esIngreso: false }],
-    ["transferencia_recepcion", { nombre: "Transferencia recibida", esIngreso: true }]
+    ["transferencia_recepcion", { nombre: "Transferencia recibida", esIngreso: true }],
+    ["pago_servicio", { nombre: "Pago de servicio", esIngreso: false }]
 ]);
 
 function mostrarMensaje(texto) {

@@ -517,6 +517,5 @@
       "createdAt": "2026-12-09T15:00:00.000Z",
       "updatedAt": "2026-12-10T15:00:00.000Z"
     }
-  ],
-  "$schema": "./node_modules/json-server/schema.json"
+  ]
 }

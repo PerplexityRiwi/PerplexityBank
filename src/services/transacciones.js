@@ -1,6 +1,7 @@
 import { obtenerUsuariosAdmin } from "./usuarios.js";
+import { API_URL } from "./config.js";
 
-const urlTransacciones = "http://localhost:3000/transactions";
+const urlTransacciones = `${API_URL}/transactions`;
 
 /**
  * Obtiene las transacciones de una cuenta, ordenadas de la mas reciente
@@ -89,7 +90,7 @@ export async function obtenerHistorialAdmin() {
 
     const [respuestaCuentas, respuestaTransacciones] =
         await Promise.all([
-            fetch("http://localhost:3000/accounts"),
+            fetch(`${API_URL}/accounts`),
             fetch(`${urlTransacciones}?_sort=-date`)
         ]);
 

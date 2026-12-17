@@ -1,7 +1,8 @@
 import { obtenerCuentasDelUsuario } from "./cuentas.js";
+import { API_URL } from "./config.js";
 
-const urlCuentas = "http://localhost:3000/accounts";
-const urlTransacciones = "http://localhost:3000/transactions";
+const urlCuentas = `${API_URL}/accounts`;
+const urlTransacciones = `${API_URL}/transactions`;
 
 async function solicitar(url, opciones, mensajeError) {
     const respuesta = await fetch(url, opciones);

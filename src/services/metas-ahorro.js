@@ -1,4 +1,4 @@
-const API = "http://localhost:3000";
+import { API_URL as API } from "./config.js";
 
 async function solicitar(ruta, opciones = {}, mensajeError = "No se pudo completar la operación.") {
     let respuesta;

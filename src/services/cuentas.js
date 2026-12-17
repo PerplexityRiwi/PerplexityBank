@@ -1,5 +1,7 @@
-const urlCuentas = "http://localhost:3000/accounts";
-const urlUsuarios = "http://localhost:3000/users";
+import { API_URL } from "./config.js";
+
+const urlCuentas = `${API_URL}/accounts`;
+const urlUsuarios = `${API_URL}/users`;
 
 async function consultarCuentas() {
     const respuesta = await fetch(urlCuentas);

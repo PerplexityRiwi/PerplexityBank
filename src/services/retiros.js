@@ -1,4 +1,4 @@
-const api = "http://localhost:3000";
+import { API_URL as api } from "./config.js";
 
 export function errorDelMonto(monto, saldo) {
     if (!Number.isSafeInteger(monto) || monto < 10000 || monto % 10000 !== 0) {

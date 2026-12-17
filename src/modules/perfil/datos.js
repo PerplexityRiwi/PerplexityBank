@@ -1,4 +1,8 @@
-import { obtenerUsuarioPorId, actualizarUsuario } from "../../services/usuarios.js";
+import {
+    obtenerUsuarioPorId,
+    actualizarUsuario,
+    correoYaExiste
+} from "../../services/usuarios.js";
 import { obtenerSesion } from "../../shared/sesion.js";
 
 const formDatos = document.getElementById("form-datos");
@@ -145,19 +149,6 @@ function validarFormulario() {
     }
 
     return true;
-}
-
-// ── Verificar unicidad de correo ──────────────────────────────
-
-async function correoYaExiste(correo, usuarioId) {
-    try {
-        const respuesta = await fetch(`http://localhost:3000/users?correo=${encodeURIComponent(correo)}`);
-        if (!respuesta.ok) return false;
-        const usuarios = await respuesta.json();
-        return usuarios.some((u) => String(u.id) !== String(usuarioId));
-    } catch {
-        return false;
-    }
 }
 
 // ── Guardar cambios ───────────────────────────────────────────

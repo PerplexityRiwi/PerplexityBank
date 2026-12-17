@@ -1,4 +1,4 @@
-const api = "http://localhost:3000";
+import { API_URL as api } from "./config.js";
 
 function enviarJson(url, metodo, datos) {
     return fetch(url, {

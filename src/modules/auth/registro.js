@@ -1,5 +1,8 @@
 // PERP-11 | Registro y verificación de edad. Solo para datos ficticios.
-import { hashearContrasena } from "../../shared/contrasenas.js";
+import {
+    obtenerUsuarios,
+    registrarUsuario
+} from "../../services/usuarios.js";
 
 const formulario = document.getElementById("form-registro");
 const nombre = document.getElementById("registro-nombre");
@@ -20,7 +23,6 @@ botonMostrar.addEventListener("click", () => {
 
 const botonesContinuar = formulario.querySelectorAll('[data-action="paso-siguiente"]');
 const botonRegistrar = document.getElementById("registro-enviar");
-const urlUsuarios = "http://localhost:3000/users";
 
 // Cada grupo corresponde a un paso del HTML.
 const camposPorPaso = [
@@ -123,13 +125,7 @@ function normalizarCorreo(valor) {
 }
 
 async function buscarCamposRepetidos(usuario) {
-    const respuesta = await fetch(urlUsuarios, { cache: "no-store" });
-
-    if (!respuesta.ok) {
-        throw new Error("No se pudo comprobar si los datos ya están registrados.");
-    }
-
-    const usuarios = await respuesta.json();
+    const usuarios = await obtenerUsuarios();
 
     const campos = [
         { clave: "documento", etiqueta: "documento", paso: 1, normalizar: normalizarIdentificador },
@@ -190,16 +186,7 @@ formulario.addEventListener("submit", async function (evento) {
             botonRegistrar.disabled = false;
             return;
         }
-        usuario.contrasena = await hashearContrasena(contrasenaIngresada);
-        const respuesta = await fetch(urlUsuarios, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(usuario)
-        });
-
-        if (!respuesta.ok) {
-            throw new Error("El servidor rechazó el registro.");
-        }
+        await registrarUsuario(usuario, contrasenaIngresada);
     } catch {
         botonRegistrar.disabled = false;
         await Swal.fire("No se pudo confirmar el registro", "Revisa la conexión con JSON Server.", "error");

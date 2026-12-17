@@ -1,4 +1,4 @@
-const api = "http://localhost:3000";
+import { API_URL as api } from "./config.js";
 
 async function solicitar(url, opciones, mensajeError) {
     const respuesta = await fetch(url, opciones);

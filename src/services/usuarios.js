@@ -1,7 +1,8 @@
+import { API_URL } from "./config.js";
 import { coincideContrasena, hashearContrasena } from "../shared/contrasenas.js";
 import { obtenerSesion } from "../shared/sesion.js";
 
-const urlUsuarios = "http://localhost:3000/users";
+const urlUsuarios = `${API_URL}/users`;
 
 export async function obtenerUsuarioPorId(usuarioId) {
     const respuesta = await fetch(`${urlUsuarios}/${encodeURIComponent(usuarioId)}`);
@@ -204,4 +205,55 @@ export async function cambiarBloqueoUsuario(usuarioId, bloqueado) {
     }
 
     return respuesta.json();
+}
+
+export async function obtenerUsuarios() {
+    const respuesta = await fetch(urlUsuarios, {
+        cache: "no-store"
+    });
+
+    if (!respuesta.ok) {
+        throw new Error("No se pudieron consultar los usuarios.");
+    }
+
+    return respuesta.json();
+}
+
+export async function registrarUsuario(usuario, contrasena) {
+    const datos = {
+        ...usuario,
+        contrasena: await hashearContrasena(contrasena),
+        rol: "cliente",
+        bloqueado: false
+    };
+
+    const respuesta = await fetch(urlUsuarios, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(datos)
+    });
+
+    if (!respuesta.ok) {
+        throw new Error("No se pudo registrar el usuario.");
+    }
+
+    return respuesta.json();
+}
+
+export async function correoYaExiste(correo, usuarioId) {
+    const respuesta = await fetch(
+        `${urlUsuarios}?correo=${encodeURIComponent(correo)}`
+    );
+
+    if (!respuesta.ok) {
+        throw new Error("No se pudo verificar el correo.");
+    }
+
+    const usuarios = await respuesta.json();
+
+    return usuarios.some(
+        usuario => String(usuario.id) !== String(usuarioId)
+    );
 }

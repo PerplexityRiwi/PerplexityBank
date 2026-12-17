@@ -156,12 +156,12 @@ npm run build:css
 En la raíz del proyecto, abrir una terminal y ejecutar:
 
 ```bash
-npx json-server@1.0.0-beta.15 db.json --port 3000
+npx json-server db.json --port 3000
 ```
 
 La API estará disponible en `http://localhost:3000`. Para comprobar que funciona, abrir [http://localhost:3000/users](http://localhost:3000/users) en el navegador.
 
-> Se utiliza la versión `1.0.0-beta.15`, confirmada por el equipo, porque la sintaxis de filtros, ordenamiento y paginación cambia entre versiones. Actualmente JSON Server se ejecuta mediante `npx`; queda pendiente incorporarlo como dependencia exacta en `package.json` y actualizar `package-lock.json`. Para hacerlo: `npm install --save-dev --save-exact json-server@1.0.0-beta.15`.
+> Se utiliza JSON Server `1.0.0-beta.15`, fijado como dependencia de desarrollo en `package.json` y registrado en `package-lock.json`. Es importante conservar esta versión porque la sintaxis de filtros, ordenamiento y paginación cambia entre versiones. `npm ci` instala la versión documentada.
 
 ### 3. Levantar el frontend
 
@@ -195,7 +195,8 @@ Las siguientes credenciales pertenecen exclusivamente a la base de datos de demo
 
 | Rol | Correo | Contraseña de prueba | Estado |
 | --- | --- | --- | --- |
-| Cliente | `holi@gmail.com` | `123456789` | Activo |
+| Cliente 1 | `holi@gmail.com` | `123456789` | Activo |
+| Cliente 2 | `cliente3@example.com` | `cliente123456` | Activo |
 | Administrador | `admin@gmail.com` | `admin123456789` | Activo |
 
 Al iniciar sesión como cliente, se abre el dashboard. Al iniciar sesión como administrador, se abre el panel administrativo, desde donde se puede gestionar a los demás usuarios y consultar las transacciones globales.
@@ -219,22 +220,23 @@ El resultado esperado es una advertencia de SweetAlert2 indicando que debe acerc
 
 | Colección | Registros actuales | Observación |
 | --- | ---: | --- |
-| `users` | 2 | Un cliente y un administrador. |
-| `accounts` | 4 | Tres activas y una bloqueada. |
-| `transactions` | 29 | Depósitos, retiros, transferencias y seis pagos de servicios. |
+| `users` | 3 | Dos clientes y un administrador. |
+| `accounts` | 5 | Cuatro activas y una bloqueada. |
+| `transactions` | 32 | Depósitos, retiros, transferencias y seis pagos de servicios. |
 | `services` | 6 | Catálogo de servicios. |
 | `savingsGoals` | 3 | Metas de ahorro de los usuarios. |
 
 | Número de cuenta | Titular de prueba | Tipo | Saldo inicial de demostración | Estado |
 | --- | --- | --- | ---: | --- |
-| `00010001` | Cliente | Ahorros | $730.000 | Activa |
-| `00010002` | Cliente | Corriente | $700.000 | Activa |
-| `00010003` | Cliente | Ahorros | $505.000 | Bloqueada |
+| `00010001` | Cliente 1 | Ahorros | $730.000 | Activa |
+| `00010002` | Cliente 1 | Corriente | $700.000 | Activa |
+| `00010003` | Cliente 1 | Ahorros | $505.000 | Bloqueada |
 | `00010004` | Administrador | Ahorros | $770.000 | Activa |
+| `00010005` | Cliente 2 | Ahorros | $550.000 | Activa |
 
-El saldo activo consolidado del cliente, antes de ejecutar operaciones nuevas, es de $1.430.000 COP. La cuenta bloqueada permanece visible en el listado de cuentas, pero no se incluye en ese saldo disponible.
+El saldo activo consolidado del cliente 1, antes de ejecutar operaciones nuevas, es de $1.430.000 COP. La cuenta bloqueada permanece visible en el listado de cuentas, pero no se incluye en ese saldo disponible. El cliente 2 cuenta con $550.000 COP y tres movimientos propios; su cuenta permite probar transferencias a terceros.
 
-> **Pendiente para el entregable E3:** el enunciado requiere como mínimo tres usuarios, cinco cuentas y quince transacciones. La base actual supera el mínimo de movimientos, pero requiere agregar un tercer usuario adulto ficticio y una quinta cuenta vinculada a ese usuario. El caso del menor no debe insertarse como un usuario que pueda iniciar sesión. Actualizar esta sección con los nuevos datos cuando se incorporen.
+> **Entregable E3 cumplido:** la base de datos contiene tres usuarios, cinco cuentas y treinta y dos transacciones. Cumple o supera los mínimos de la rúbrica (3 usuarios, 5 cuentas y 15 transacciones). El caso de registro de un menor de edad se prueba mediante el formulario y no corresponde a un usuario registrado, ya que la aplicación debe rechazarlo.
 
 ## Estructura del proyecto
 
@@ -265,6 +267,7 @@ PerplexityBank/
 │   │   ├── simuladores/             # Cálculos y formularios de simulación
 │   │   └── admin/                   # Acceso, clientes y transacciones globales
 │   ├── services/
+│   │   ├── config.js                # URL base de la API
 │   │   ├── usuarios.js
 │   │   ├── cuentas.js
 │   │   ├── depositos.js
@@ -403,7 +406,7 @@ El modo oscuro se activa mediante la clase `dark` en el elemento `html`. Las var
 ### Arquitectura modular y vistas independientes
 
 - Cada vista cuenta con su archivo HTML y carga módulos JavaScript mediante `type="module"`. Se utilizan imports y exports para reutilizar funcionalidades.
-- La lógica de interfaz se agrupa por funcionalidad. Las consultas REST se encuentran principalmente en `src/services`; todavía existen consultas directas en el registro y el perfil.
+- La lógica de interfaz se agrupa por funcionalidad. Todas las peticiones HTTP están centralizadas en `src/services/` y la URL del backend se define exclusivamente en `src/services/config.js`. Los módulos de registro y perfil consumen los servicios sin realizar peticiones directas.
 - Los IDs descriptivos y atributos `data-field`, `data-action` y `data-tab` permiten conectar el JavaScript al DOM sin depender de clases de presentación.
 - Se utilizan `fetch`, promesas, `async/await` y manejo de errores para comunicarse con la API y actualizar las vistas.
 
@@ -494,7 +497,7 @@ La siguiente lista permite reproducir los flujos principales antes de entregar o
 | M1 | Iniciar sesión con una contraseña incorrecta. | Error y permanencia en login. |
 | M1 | Iniciar sesión, recargar una vista privada y cerrar sesión. | Sesión persistente; confirmación y redirección al finalizar. |
 | M1 | Abrir una vista privada sin sesión. | Redirección a `index.html`. |
-| M2 | Entrar como cliente con los datos semilla. | Saludo, tarjetas, cinco últimos movimientos y saldo activo de $1.430.000. |
+| M2 | Entrar como cliente 1 o cliente 2 con los datos semilla. | Saludo, tarjetas y hasta cinco últimos movimientos; saldo activo de $1.430.000 para el cliente 1 y $550.000 para el cliente 2. |
 | M3 | Abrir una cuenta y consultar el detalle de otra. | Número generado automáticamente; máximo cinco movimientos visibles en el detalle. |
 | M3/M4 | Bloquear una cuenta e intentar operar con ella. | Operación impedida hasta desbloquear la cuenta. |
 | M4 | Depositar $10.000 en `00010001`. | Saldo incrementado y transacción de depósito registrada. |
@@ -554,7 +557,7 @@ El enunciado requiere una captura del tablero al cierre de cada uno de los tres 
 | --- | --- | --- |
 | E1 | Repositorio en GitHub | Repositorio e historial disponibles; verificar acceso para el evaluador y versión de entrega en `main`. |
 | E2 | README.md | Documentación funcional, guía de instalación, estructura y modelo de datos preparados; completar capturas y enlaces pendientes. |
-| E3 | Datos semilla (`db.json`) | 2 usuarios, 4 cuentas y 29 transacciones; agregar 1 usuario adulto y 1 cuenta para alcanzar el mínimo. |
+| E3 | Datos semilla (`db.json`) | Cumplido: 3 usuarios, 5 cuentas y 32 transacciones. |
 | E4 | Aplicación funcional | Módulos obligatorios implementados; ejecutar revisión final de los flujos. |
 | E5 | Guía de marca | Incluida en este README. |
 | E6 | Proyecto en Jira | [Proyecto PERP](https://perplexityriwi.atlassian.net/jira/software/projects/PERP/summary) enlazado; verificar acceso docente. |

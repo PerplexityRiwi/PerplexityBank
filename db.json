@@ -21,6 +21,17 @@
       "contrasena": "pbkdf2-sha256$600000$JdQOya42DiXw7uZuODwoQA==$0Z3BlQhXZInU1bkUo8k7iCcq00/Eo+fZBeQQw7lQF3A=",
       "rol": "admin",
       "bloqueado": false
+    },
+    {
+      "id": "usr-003",
+      "nombre": "Cliente de Prueba",
+      "documento": "900000004",
+      "fechaNacimiento": "1998-06-12",
+      "correo": "cliente3@example.com",
+      "telefono": "3005550183",
+      "contrasena": "pbkdf2-sha256$600000$951liHib18b1wBvslT8tXw==$hpKxlijHoouI6TLov70MjzmYZCtglP+Emrat+iKXiqY=",
+      "rol": "cliente",
+      "bloqueado": false
     }
   ],
   "accounts": [
@@ -59,6 +70,15 @@
       "saldo": 770000,
       "bloqueada": false,
       "fechaApertura": "2026-12-01T13:00:00.000Z"
+    },
+    {
+      "id": "acc-005",
+      "userId": "usr-003",
+      "tipo": "Ahorros",
+      "numero": "00010005",
+      "saldo": 550000,
+      "bloqueada": false,
+      "fechaApertura": "2026-12-12T13:00:00.000Z"
     }
   ],
   "transactions": [
@@ -369,6 +389,36 @@
       "date": "2026-12-10T15:00:00.000Z",
       "targetAccount": null,
       "balanceAfter": 770000
+    },
+    {
+      "id": "tx-30",
+      "accountId": "acc-005",
+      "type": "deposito",
+      "amount": 500000,
+      "description": "Depósito inicial",
+      "targetAccount": null,
+      "balanceAfter": 500000,
+      "date": "2026-12-12T15:00:00.000Z"
+    },
+    {
+      "id": "tx-31",
+      "accountId": "acc-005",
+      "type": "retiro",
+      "amount": 100000,
+      "description": "Retiro de cuenta propia",
+      "targetAccount": null,
+      "balanceAfter": 400000,
+      "date": "2026-12-13T15:00:00.000Z"
+    },
+    {
+      "id": "tx-32",
+      "accountId": "acc-005",
+      "type": "deposito",
+      "amount": 150000,
+      "description": "Depósito a cuenta propia",
+      "targetAccount": null,
+      "balanceAfter": 550000,
+      "date": "2026-12-15T15:00:00.000Z"
     }
   ],
   "services": [

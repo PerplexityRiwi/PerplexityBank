@@ -165,7 +165,9 @@ formulario.addEventListener("submit", async function (evento) {
         documento: documento.value.trim(),
         fechaNacimiento: fechaNacimiento.value,
         correo: correo.value.trim().toLowerCase(),
-        telefono: telefono.value.trim()
+        telefono: telefono.value.trim(),
+        rol: "cliente",
+        bloqueado: false
     };
     const contrasenaIngresada = contrasena.value;
 

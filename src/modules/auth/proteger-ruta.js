@@ -1,16 +1,51 @@
-import { obtenerSesion } from "../../shared/sesion.js";
+import {
+    obtenerSesion,
+    eliminarSesion
+} from "../../shared/sesion.js";
 
-let haySesion = false;
+import { obtenerUsuarioPorId } from "../../services/usuarios.js";
 
-try {
-    haySesion = Boolean(obtenerSesion()?.trim());
-} catch {
-    haySesion = false;
+let verificando = false;
+
+function cerrarAcceso() {
+    eliminarSesion();
+    document.body.hidden = true;
+    window.location.replace("../index.html");
 }
 
-if (haySesion) {
-    document.body.hidden = false;
-} else {
-    const rutaLogin = new URL("../index.html", window.location.href);
-    window.location.replace(rutaLogin.href);
+async function verificarSesion() {
+    if (verificando) return;
+
+    verificando = true;
+
+    try {
+        const usuarioId = obtenerSesion();
+
+        if (!usuarioId) {
+            cerrarAcceso();
+            return;
+        }
+
+        const usuario = await obtenerUsuarioPorId(usuarioId);
+
+        if (usuario.bloqueado) {
+            cerrarAcceso();
+            return;
+        }
+
+        document.body.hidden = false;
+
+    } catch (error) {
+        console.error(error);
+        cerrarAcceso();
+
+    } finally {
+        verificando = false;
+    }
 }
+
+verificarSesion();
+
+window.addEventListener("focus", verificarSesion);
+
+setInterval(verificarSesion, 15000);

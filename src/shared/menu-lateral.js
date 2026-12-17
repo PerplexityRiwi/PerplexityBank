@@ -1,3 +1,6 @@
+import { obtenerSesion } from "./sesion.js";
+import { obtenerUsuarioPorId } from "../services/usuarios.js";
+
 // Control compartido del menú lateral en pantallas pequeñas.
 
 const sidebar = document.getElementById("sidebar");
@@ -57,3 +60,37 @@ if (sidebar && overlay && botonAbrir && botonCerrar) {
     escritorio.addEventListener("change", () => mostrarMenu(false));
     mostrarMenu(false);
 }
+
+
+// Mostrar un acceso al panel administrativo solo al usuario con ese rol.
+async function agregarEnlaceAdministracion() {
+    const nav = document.querySelector("#sidebar nav");
+
+    if (!nav || nav.querySelector("[data-admin-link]")) return;
+
+    const usuarioId = obtenerSesion();
+    if (!usuarioId) return;
+
+    try {
+        const usuario = await obtenerUsuarioPorId(usuarioId);
+
+        if (usuario.rol !== "admin" || usuario.bloqueado) return;
+
+        const enlace = document.createElement("a");
+        enlace.href = "./admin.html";
+        enlace.className = "nav-enlace";
+        enlace.dataset.adminLink = "";
+        enlace.innerHTML = `
+            <svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-11V6l-8-4-8 4v5c0 7 8 11 8 11z" />
+                <path d="m9 12 2 2 4-4" />
+            </svg>
+            Administración
+        `;
+
+        nav.append(enlace);
+    } catch (error) {
+        console.error("No se pudo verificar el acceso administrativo.", error);
+    }
+}
+agregarEnlaceAdministracion();

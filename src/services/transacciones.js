@@ -1,3 +1,5 @@
+import { obtenerUsuariosAdmin } from "./usuarios.js";
+
 const urlTransacciones = "http://localhost:3000/transactions";
 
 /**
@@ -80,4 +82,27 @@ export async function obtenerTransaccionesDeVariasCuentas(accountIds) {
     todas.sort((a, b) => new Date(b.date) - new Date(a.date));
 
     return todas;
+}
+
+export async function obtenerHistorialAdmin() {
+    const usuarios = await obtenerUsuariosAdmin();
+
+    const [respuestaCuentas, respuestaTransacciones] =
+        await Promise.all([
+            fetch("http://localhost:3000/accounts"),
+            fetch(`${urlTransacciones}?_sort=-date`)
+        ]);
+
+    if (!respuestaCuentas.ok || !respuestaTransacciones.ok) {
+        throw new Error("No se pudo consultar el historial general.");
+    }
+
+    const cuentas = await respuestaCuentas.json();
+    const transacciones = await respuestaTransacciones.json();
+
+    return {
+        usuarios,
+        cuentas,
+        transacciones
+    };
 }
